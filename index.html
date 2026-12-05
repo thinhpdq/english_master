@@ -899,14 +899,18 @@ header h1 { font-family: 'Outfit', sans-serif; font-size: 1.7rem; color: #0284c7
     .grammar-mc-opts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
 
     .grammar-mc-btn { padding: 11px 14px; border: 2px solid #bae6fd; background: #f0f9ff; color: #0369a1; border-radius: 14px; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-align: left; transition: all 0.18s; }
-    .grammar-mc-btn:hover:not(:disabled) { border-color: #0284c7; background: #e0f2fe; transform: translateY(-1px); }
-    .grammar-mc-btn.correct { background: linear-gradient(135deg, #4ade80, #16a34a) !important; border-color: #15803d !important; color: #fff !important; }
-    .grammar-mc-btn.wrong { background: linear-gradient(135deg, #fca5a5, #dc2626) !important; border-color: #b91c1c !important; color: #fff !important; }
+    .grammar-mc-btn:hover:not(:disabled):not(.correct):not(.wrong) { border-color: #0284c7; background: #e0f2fe; transform: translateY(-1px); }
+    .grammar-mc-btn.correct,
+    .grammar-mc-btn.correct:disabled { background: linear-gradient(135deg, #4ade80, #16a34a) !important; border-color: #15803d !important; color: #fff !important; box-shadow: 0 4px 12px rgba(21,128,61,0.3) !important; opacity: 1 !important; -webkit-text-fill-color: #fff !important; }
+    .grammar-mc-btn.wrong,
+    .grammar-mc-btn.wrong:disabled { background: linear-gradient(135deg, #fca5a5, #dc2626) !important; border-color: #b91c1c !important; color: #fff !important; box-shadow: 0 4px 12px rgba(220,38,38,0.3) !important; opacity: 1 !important; -webkit-text-fill-color: #fff !important; }
     .grammar-fill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .grammar-fill-input { flex: 1 1 160px; min-width: 0; padding: 10px 14px; border: 2px solid #bae6fd; border-radius: 12px; font-size: 0.95rem; font-weight: 700; color: #0369a1; background: #f0f9ff; outline: none; transition: border-color 0.15s; }
-    .grammar-fill-input:focus { border-color: #0284c7; box-shadow: 0 0 0 3px rgba(2,132,199,0.12); }
-    .grammar-fill-input.correct { border-color: #16a34a; background: #dcfce7; color: #14532d; }
-    .grammar-fill-input.wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+    .grammar-fill-input:focus:not(.correct):not(.wrong) { border-color: #0284c7; box-shadow: 0 0 0 3px rgba(2,132,199,0.12); }
+    .grammar-fill-input.correct,
+    .grammar-fill-input.correct:disabled { border-color: #16a34a !important; background: #dcfce7 !important; color: #14532d !important; box-shadow: none !important; opacity: 1 !important; -webkit-text-fill-color: #14532d !important; }
+    .grammar-fill-input.wrong,
+    .grammar-fill-input.wrong:disabled { border-color: #dc2626 !important; background: #fee2e2 !important; color: #7f1d1d !important; box-shadow: none !important; opacity: 1 !important; -webkit-text-fill-color: #7f1d1d !important; }
     .grammar-check-btn { flex-shrink: 0; padding: 10px 16px; border: none; border-radius: 12px; background: #0284c7; color: #fff; font-weight: 800; font-size: 0.88rem; cursor: pointer; transition: all 0.15s; }
     .grammar-check-btn:hover:not(:disabled) { background: #0369a1; transform: translateY(-1px); }
     .grammar-check-btn:disabled { opacity: 0.5; cursor: default; }
@@ -979,6 +983,1412 @@ header h1 { font-family: 'Outfit', sans-serif; font-size: 1.7rem; color: #0284c7
     @keyframes fadeInUp { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0); } }
 
     </style>
+
+<!-- ══════════════════════════════════════════════════════
+     🎨 THEME SYSTEM — Thêm theme override, không sửa CSS gốc
+     Mỗi theme override body background + accent color
+     Dùng [data-theme="X"] trên <body> để activate
+     ══════════════════════════════════════════════════════ -->
+<style id="em-theme-styles">
+
+/* ── 🌿 Emerald ──────────────────────────────────────── */
+body[data-theme="emerald"] {
+    background-color: #f0fdf4 !important;
+    color: #065f46 !important;
+}
+body[data-theme="emerald"] h1,
+body[data-theme="emerald"] .word-en,
+body[data-theme="emerald"] .quiz-question,
+body[data-theme="emerald"] .timer-text { color: #059669 !important; }
+body[data-theme="emerald"] .subtitle { color: #6b7280 !important; }
+body[data-theme="emerald"] .mode-btn { background: #ffffff !important; border-color: #059669 !important; color: #059669 !important; }
+body[data-theme="emerald"] .mode-btn.active { background: #059669 !important; color: #ffffff !important; box-shadow: 0 4px 10px rgba(5,150,105,0.25) !important; }
+body[data-theme="emerald"] .cat-btn { border-color: #6ee7b7 !important; color: #065f46 !important; background: #ffffff !important; }
+body[data-theme="emerald"] .cat-btn.active { background: #059669 !important; border-color: #059669 !important; color: #ffffff !important; }
+body[data-theme="emerald"] .ctrl-btn,
+body[data-theme="emerald"] .audio-btn,
+body[data-theme="emerald"] .submit-btn { background-color: #059669 !important; }
+body[data-theme="emerald"] .option-btn,
+body[data-theme="emerald"] .quiz-option-btn { background: #f0fdf4 !important; border-color: #6ee7b7 !important; color: #065f46 !important; box-shadow: 0 3px 8px rgba(5,150,105,0.08) !important; }
+body[data-theme="emerald"] .option-btn:hover:not(.correct):not(.wrong),
+body[data-theme="emerald"] .quiz-option-btn:hover:not(.correct):not(.wrong) { border-color: #059669 !important; background: #d1fae5 !important; }
+body[data-theme="emerald"] .stats-bar { background: #ffffff !important; }
+body[data-theme="emerald"] .filter-chip { border-color: #6ee7b7 !important; color: #065f46 !important; background: #ffffff !important; }
+body[data-theme="emerald"] .progress-fill { background-color: #059669 !important; }
+body[data-theme="emerald"] .timer-circle-progress { stroke: #059669 !important; }
+body[data-theme="emerald"] .tool-btn { border-color: #059669 !important; color: #059669 !important; background: #ffffff !important; }
+body[data-theme="emerald"] .quiz-box { border-color: #6ee7b7 !important; }
+body[data-theme="emerald"] .sentence-translation { color: #065f46 !important; background: #d1fae5 !important; border-left-color: #059669 !important; }
+body[data-theme="emerald"] .example-en { color: #065f46 !important; }
+body[data-theme="emerald"] .phonetic,
+body[data-theme="emerald"] .example-vi { color: #6b7280 !important; }
+
+/* ── 💜 Violet ──────────────────────────────────────── */
+body[data-theme="violet"] {
+    background-color: #f5f3ff !important;
+    color: #4c1d95 !important;
+}
+body[data-theme="violet"] h1,
+body[data-theme="violet"] .word-en,
+body[data-theme="violet"] .quiz-question,
+body[data-theme="violet"] .timer-text { color: #7c3aed !important; }
+body[data-theme="violet"] .subtitle { color: #6b7280 !important; }
+body[data-theme="violet"] .mode-btn { background: #ffffff !important; border-color: #7c3aed !important; color: #7c3aed !important; }
+body[data-theme="violet"] .mode-btn.active { background: #7c3aed !important; color: #ffffff !important; box-shadow: 0 4px 10px rgba(124,58,237,0.25) !important; }
+body[data-theme="violet"] .cat-btn { border-color: #c4b5fd !important; color: #4c1d95 !important; background: #ffffff !important; }
+body[data-theme="violet"] .cat-btn.active { background: #7c3aed !important; border-color: #7c3aed !important; color: #ffffff !important; }
+body[data-theme="violet"] .ctrl-btn,
+body[data-theme="violet"] .audio-btn,
+body[data-theme="violet"] .submit-btn { background-color: #7c3aed !important; }
+body[data-theme="violet"] .option-btn,
+body[data-theme="violet"] .quiz-option-btn { background: #f5f3ff !important; border-color: #c4b5fd !important; color: #4c1d95 !important; box-shadow: 0 3px 8px rgba(124,58,237,0.08) !important; }
+body[data-theme="violet"] .option-btn:hover:not(.correct):not(.wrong),
+body[data-theme="violet"] .quiz-option-btn:hover:not(.correct):not(.wrong) { border-color: #7c3aed !important; background: #ede9fe !important; }
+body[data-theme="violet"] .stats-bar { background: #ffffff !important; }
+body[data-theme="violet"] .filter-chip { border-color: #c4b5fd !important; color: #4c1d95 !important; background: #ffffff !important; }
+body[data-theme="violet"] .progress-fill { background-color: #7c3aed !important; }
+body[data-theme="violet"] .timer-circle-progress { stroke: #7c3aed !important; }
+body[data-theme="violet"] .tool-btn { border-color: #7c3aed !important; color: #7c3aed !important; background: #ffffff !important; }
+body[data-theme="violet"] .quiz-box { border-color: #c4b5fd !important; }
+body[data-theme="violet"] .sentence-translation { color: #4c1d95 !important; background: #ede9fe !important; border-left-color: #7c3aed !important; }
+body[data-theme="violet"] .example-en { color: #4c1d95 !important; }
+body[data-theme="violet"] .phonetic,
+body[data-theme="violet"] .example-vi { color: #6b7280 !important; }
+
+/* ── 🌸 Rose ─────────────────────────────────────────── */
+body[data-theme="rose"] {
+    background-color: #fff1f2 !important;
+    color: #881337 !important;
+}
+body[data-theme="rose"] h1,
+body[data-theme="rose"] .word-en,
+body[data-theme="rose"] .quiz-question,
+body[data-theme="rose"] .timer-text { color: #e11d48 !important; }
+body[data-theme="rose"] .subtitle { color: #6b7280 !important; }
+body[data-theme="rose"] .mode-btn { background: #ffffff !important; border-color: #e11d48 !important; color: #e11d48 !important; }
+body[data-theme="rose"] .mode-btn.active { background: #e11d48 !important; color: #ffffff !important; box-shadow: 0 4px 10px rgba(225,29,72,0.25) !important; }
+body[data-theme="rose"] .cat-btn { border-color: #fda4af !important; color: #881337 !important; background: #ffffff !important; }
+body[data-theme="rose"] .cat-btn.active { background: #e11d48 !important; border-color: #e11d48 !important; color: #ffffff !important; }
+body[data-theme="rose"] .ctrl-btn,
+body[data-theme="rose"] .audio-btn,
+body[data-theme="rose"] .submit-btn { background-color: #e11d48 !important; }
+body[data-theme="rose"] .option-btn,
+body[data-theme="rose"] .quiz-option-btn { background: #fff1f2 !important; border-color: #fda4af !important; color: #881337 !important; box-shadow: 0 3px 8px rgba(225,29,72,0.08) !important; }
+body[data-theme="rose"] .option-btn:hover:not(.correct):not(.wrong),
+body[data-theme="rose"] .quiz-option-btn:hover:not(.correct):not(.wrong) { border-color: #e11d48 !important; background: #ffe4e6 !important; }
+body[data-theme="rose"] .stats-bar { background: #ffffff !important; }
+body[data-theme="rose"] .filter-chip { border-color: #fda4af !important; color: #881337 !important; background: #ffffff !important; }
+body[data-theme="rose"] .progress-fill { background-color: #e11d48 !important; }
+body[data-theme="rose"] .timer-circle-progress { stroke: #e11d48 !important; }
+body[data-theme="rose"] .tool-btn { border-color: #e11d48 !important; color: #e11d48 !important; background: #ffffff !important; }
+body[data-theme="rose"] .quiz-box { border-color: #fda4af !important; }
+body[data-theme="rose"] .sentence-translation { color: #881337 !important; background: #ffe4e6 !important; border-left-color: #e11d48 !important; }
+body[data-theme="rose"] .example-en { color: #881337 !important; }
+body[data-theme="rose"] .phonetic,
+body[data-theme="rose"] .example-vi { color: #6b7280 !important; }
+
+/* ── 🌙 Midnight ─────────────────────────────────────── */
+body[data-theme="midnight"] {
+    background-color: #0f172a !important;
+    color: #e2e8f0 !important;
+}
+body[data-theme="midnight"] h1,
+body[data-theme="midnight"] .word-en,
+body[data-theme="midnight"] .quiz-question,
+body[data-theme="midnight"] .timer-text { color: #38bdf8 !important; }
+body[data-theme="midnight"] .subtitle { color: #94a3b8 !important; }
+body[data-theme="midnight"] .mode-btn { background: #1e293b !important; border-color: #38bdf8 !important; color: #38bdf8 !important; }
+body[data-theme="midnight"] .mode-btn.active { background: #0284c7 !important; color: #ffffff !important; box-shadow: 0 4px 10px rgba(56,189,248,0.3) !important; }
+body[data-theme="midnight"] .cat-btn { border-color: #334155 !important; color: #94a3b8 !important; background: #1e293b !important; }
+body[data-theme="midnight"] .cat-btn.active { background: #0284c7 !important; border-color: #38bdf8 !important; color: #ffffff !important; }
+body[data-theme="midnight"] .ctrl-btn,
+body[data-theme="midnight"] .audio-btn,
+body[data-theme="midnight"] .submit-btn { background-color: #0284c7 !important; }
+body[data-theme="midnight"] .option-btn,
+body[data-theme="midnight"] .quiz-option-btn { background: #1e293b !important; border-color: #334155 !important; color: #e2e8f0 !important; box-shadow: 0 3px 8px rgba(0,0,0,0.3) !important; }
+body[data-theme="midnight"] .option-btn:hover:not(.correct):not(.wrong),
+body[data-theme="midnight"] .quiz-option-btn:hover:not(.correct):not(.wrong) { border-color: #38bdf8 !important; background: #1e3a5f !important; }
+body[data-theme="midnight"] .stats-bar { background: #1e293b !important; color: #e2e8f0 !important; }
+body[data-theme="midnight"] .filter-chip { border-color: #334155 !important; color: #94a3b8 !important; background: #1e293b !important; }
+body[data-theme="midnight"] .progress-fill { background-color: #38bdf8 !important; }
+body[data-theme="midnight"] .progress-wrapper { background-color: #334155 !important; }
+body[data-theme="midnight"] .timer-circle-bg { stroke: #334155 !important; }
+body[data-theme="midnight"] .timer-circle-progress { stroke: #38bdf8 !important; }
+body[data-theme="midnight"] .tool-btn { border-color: #38bdf8 !important; color: #38bdf8 !important; background: #1e293b !important; }
+body[data-theme="midnight"] .quiz-box { background: #1e293b !important; border-color: #334155 !important; box-shadow: 0 8px 24px rgba(0,0,0,0.4) !important; }
+body[data-theme="midnight"] .card-front { background: #1e293b !important; }
+body[data-theme="midnight"] .card-back { background: #1e3a5f !important; color: #e2e8f0 !important; }
+body[data-theme="midnight"] .sentence-translation { color: #93c5fd !important; background: #1e3a5f !important; border-left-color: #38bdf8 !important; }
+body[data-theme="midnight"] .example-box { background: rgba(30,41,59,0.95) !important; }
+body[data-theme="midnight"] .example-en { color: #93c5fd !important; }
+body[data-theme="midnight"] .phonetic,
+body[data-theme="midnight"] .example-vi { color: #94a3b8 !important; }
+body[data-theme="midnight"] .writing-textbox { background: #1e293b !important; color: #e2e8f0 !important; border-color: #334155 !important; }
+body[data-theme="midnight"] .progress-text { color: #94a3b8 !important; }
+
+/* ── 🍂 Amber ─────────────────────────────────────────── */
+body[data-theme="amber"] {
+    background-color: #fffbeb !important;
+    color: #78350f !important;
+}
+body[data-theme="amber"] h1,
+body[data-theme="amber"] .word-en,
+body[data-theme="amber"] .quiz-question,
+body[data-theme="amber"] .timer-text { color: #d97706 !important; }
+body[data-theme="amber"] .subtitle { color: #6b7280 !important; }
+body[data-theme="amber"] .mode-btn { background: #ffffff !important; border-color: #d97706 !important; color: #d97706 !important; }
+body[data-theme="amber"] .mode-btn.active { background: #d97706 !important; color: #ffffff !important; box-shadow: 0 4px 10px rgba(217,119,6,0.25) !important; }
+body[data-theme="amber"] .cat-btn { border-color: #fcd34d !important; color: #78350f !important; background: #ffffff !important; }
+body[data-theme="amber"] .cat-btn.active { background: #d97706 !important; border-color: #d97706 !important; color: #ffffff !important; }
+body[data-theme="amber"] .ctrl-btn,
+body[data-theme="amber"] .audio-btn,
+body[data-theme="amber"] .submit-btn { background-color: #d97706 !important; }
+body[data-theme="amber"] .option-btn,
+body[data-theme="amber"] .quiz-option-btn { background: #fffbeb !important; border-color: #fcd34d !important; color: #78350f !important; box-shadow: 0 3px 8px rgba(217,119,6,0.08) !important; }
+body[data-theme="amber"] .option-btn:hover:not(.correct):not(.wrong),
+body[data-theme="amber"] .quiz-option-btn:hover:not(.correct):not(.wrong) { border-color: #d97706 !important; background: #fef3c7 !important; }
+body[data-theme="amber"] .stats-bar { background: #ffffff !important; }
+body[data-theme="amber"] .filter-chip { border-color: #fcd34d !important; color: #78350f !important; background: #ffffff !important; }
+body[data-theme="amber"] .progress-fill { background-color: #d97706 !important; }
+body[data-theme="amber"] .timer-circle-progress { stroke: #d97706 !important; }
+body[data-theme="amber"] .tool-btn { border-color: #d97706 !important; color: #d97706 !important; background: #ffffff !important; }
+body[data-theme="amber"] .quiz-box { border-color: #fcd34d !important; }
+body[data-theme="amber"] .sentence-translation { color: #78350f !important; background: #fef3c7 !important; border-left-color: #d97706 !important; }
+body[data-theme="amber"] .example-en { color: #78350f !important; }
+body[data-theme="amber"] .phonetic,
+body[data-theme="amber"] .example-vi { color: #6b7280 !important; }
+
+/* ── 📐 Học Ngữ Pháp — Theme Overrides ──────────────────── */
+/* Áp dụng accent color cho TẤT CẢ themes (trừ sky = default) */
+
+/* ─── Helper mixin theo từng theme ─── */
+
+/* 🌿 Emerald */
+body[data-theme="emerald"] .grammar-lesson-wrap,
+body[data-theme="emerald"] .grammar-ex-wrap { border-color: #6ee7b7 !important; box-shadow: 0 6px 20px rgba(5,150,105,0.1) !important; }
+body[data-theme="emerald"] .grammar-back-btn { border-color: #6ee7b7 !important; color: #059669 !important; }
+body[data-theme="emerald"] .grammar-back-btn:hover { background: #d1fae5 !important; border-color: #059669 !important; }
+body[data-theme="emerald"] .grammar-lesson-title { color: #047857 !important; }
+body[data-theme="emerald"] .grammar-concept { background: linear-gradient(135deg, #f0fdf4, #d1fae5) !important; border-left-color: #059669 !important; }
+body[data-theme="emerald"] .grammar-section-label { color: #059669 !important; }
+body[data-theme="emerald"] .grammar-formula-table th { background: #047857 !important; }
+body[data-theme="emerald"] .grammar-formula-table tr:nth-child(even) { background: #f0fdf4 !important; }
+body[data-theme="emerald"] .grammar-formula-table .ftype { color: #059669 !important; }
+body[data-theme="emerald"] .grammar-pathway-line { background: linear-gradient(to bottom, #059669, #6ee7b7) !important; }
+body[data-theme="emerald"] .grammar-pathway-row { border-color: #6ee7b7 !important; }
+body[data-theme="emerald"] .grammar-pathway-row:hover { border-color: #059669 !important; box-shadow: 0 6px 20px rgba(5,150,105,0.14) !important; }
+body[data-theme="emerald"] .grammar-pathway-row:hover .gpr-arrow { color: #059669 !important; }
+body[data-theme="emerald"] .grammar-mc-btn:not(.correct):not(.wrong) { border-color: #6ee7b7 !important; background: #f0fdf4 !important; color: #047857 !important; }
+body[data-theme="emerald"] .grammar-mc-btn:hover:not(:disabled) { border-color: #059669 !important; background: #d1fae5 !important; }
+body[data-theme="emerald"] .grammar-fill-input:not(.correct):not(.wrong) { border-color: #6ee7b7 !important; color: #047857 !important; background: #f0fdf4 !important; }
+body[data-theme="emerald"] .grammar-fill-input:focus:not(.correct):not(.wrong) { border-color: #059669 !important; box-shadow: 0 0 0 3px rgba(5,150,105,0.12) !important; }
+body[data-theme="emerald"] .grammar-check-btn { background: #059669 !important; }
+body[data-theme="emerald"] .grammar-check-btn:hover:not(:disabled) { background: #047857 !important; }
+body[data-theme="emerald"] .grammar-ex-bar { background: #d1fae5 !important; }
+body[data-theme="emerald"] .grammar-ex-bar-fill { background: linear-gradient(90deg, #059669, #6ee7b7) !important; }
+body[data-theme="emerald"] .grammar-ex-counter { color: #059669 !important; }
+body[data-theme="emerald"] .grammar-ex-hint { color: #059669 !important; }
+body[data-theme="emerald"] .grammar-next-btn { background: linear-gradient(135deg, #34d399, #059669) !important; }
+body[data-theme="emerald"] .grammar-start-btn { background: linear-gradient(135deg, #047857, #059669) !important; }
+body[data-theme="emerald"] .grammar-finish-screen h3 { color: #047857 !important; }
+body[data-theme="emerald"] .grammar-finish-screen .gfs-score { color: #059669 !important; }
+body[data-theme="emerald"] .grammar-hero { background: linear-gradient(135deg, #064e3b 0%, #059669 55%, #34d399 100%) !important; }
+body[data-theme="emerald"] .grammar-hero-bar-fill { background: linear-gradient(90deg, #34d399, #86efac) !important; }
+body[data-theme="emerald"] .grammar-hero-bar-pct { color: #6ee7b7 !important; }
+body[data-theme="emerald"] .gpr-num { border-color: #6ee7b7 !important; box-shadow: 0 4px 14px rgba(5,150,105,0.22) !important; }
+body[data-theme="emerald"] .grammar-pathway-row:hover .gpr-num { border-color: #059669 !important; box-shadow: 0 6px 20px rgba(5,150,105,0.32), 0 0 0 5px rgba(110,231,183,0.15) !important; }
+body[data-theme="emerald"] .gpr-bar-fill.fill-progress { background: linear-gradient(90deg, #059669, #34d399) !important; }
+body[data-theme="emerald"] .gpr-title { color: #047857 !important; }
+body[data-theme="emerald"] .gpr-bar { background: #d1fae5 !important; }
+body[data-theme="emerald"] .gpr-bar-fill.fill-none { background: #6ee7b7 !important; }
+body[data-theme="emerald"] .grammar-ex-type-badge { background: #d1fae5 !important; color: #047857 !important; }
+body[data-theme="emerald"] .gpr-badge.badge-new { background: #d1fae5 !important; color: #047857 !important; }
+
+/* 💜 Violet */
+body[data-theme="violet"] .grammar-lesson-wrap,
+body[data-theme="violet"] .grammar-ex-wrap { border-color: #c4b5fd !important; box-shadow: 0 6px 20px rgba(124,58,237,0.1) !important; }
+body[data-theme="violet"] .grammar-back-btn { border-color: #c4b5fd !important; color: #7c3aed !important; }
+body[data-theme="violet"] .grammar-back-btn:hover { background: #ede9fe !important; border-color: #7c3aed !important; }
+body[data-theme="violet"] .grammar-lesson-title { color: #5b21b6 !important; }
+body[data-theme="violet"] .grammar-concept { background: linear-gradient(135deg, #f5f3ff, #ede9fe) !important; border-left-color: #7c3aed !important; }
+body[data-theme="violet"] .grammar-section-label { color: #7c3aed !important; }
+body[data-theme="violet"] .grammar-formula-table th { background: #5b21b6 !important; }
+body[data-theme="violet"] .grammar-formula-table tr:nth-child(even) { background: #f5f3ff !important; }
+body[data-theme="violet"] .grammar-formula-table .ftype { color: #7c3aed !important; }
+body[data-theme="violet"] .grammar-pathway-line { background: linear-gradient(to bottom, #7c3aed, #c4b5fd) !important; }
+body[data-theme="violet"] .grammar-pathway-row { border-color: #c4b5fd !important; }
+body[data-theme="violet"] .grammar-pathway-row:hover { border-color: #7c3aed !important; box-shadow: 0 6px 20px rgba(124,58,237,0.14) !important; }
+body[data-theme="violet"] .grammar-pathway-row:hover .gpr-arrow { color: #7c3aed !important; }
+body[data-theme="violet"] .grammar-mc-btn:not(.correct):not(.wrong) { border-color: #c4b5fd !important; background: #f5f3ff !important; color: #5b21b6 !important; }
+body[data-theme="violet"] .grammar-mc-btn:hover:not(:disabled) { border-color: #7c3aed !important; background: #ede9fe !important; }
+body[data-theme="violet"] .grammar-fill-input:not(.correct):not(.wrong) { border-color: #c4b5fd !important; color: #5b21b6 !important; background: #f5f3ff !important; }
+body[data-theme="violet"] .grammar-fill-input:focus:not(.correct):not(.wrong) { border-color: #7c3aed !important; box-shadow: 0 0 0 3px rgba(124,58,237,0.12) !important; }
+body[data-theme="violet"] .grammar-check-btn { background: #7c3aed !important; }
+body[data-theme="violet"] .grammar-check-btn:hover:not(:disabled) { background: #5b21b6 !important; }
+body[data-theme="violet"] .grammar-ex-bar { background: #ede9fe !important; }
+body[data-theme="violet"] .grammar-ex-bar-fill { background: linear-gradient(90deg, #7c3aed, #c4b5fd) !important; }
+body[data-theme="violet"] .grammar-ex-counter { color: #7c3aed !important; }
+body[data-theme="violet"] .grammar-ex-hint { color: #7c3aed !important; }
+body[data-theme="violet"] .grammar-next-btn { background: linear-gradient(135deg, #a78bfa, #7c3aed) !important; }
+body[data-theme="violet"] .grammar-start-btn { background: linear-gradient(135deg, #5b21b6, #7c3aed) !important; }
+body[data-theme="violet"] .grammar-finish-screen h3 { color: #5b21b6 !important; }
+body[data-theme="violet"] .grammar-finish-screen .gfs-score { color: #7c3aed !important; }
+body[data-theme="violet"] .grammar-hero { background: linear-gradient(135deg, #2e1065 0%, #7c3aed 55%, #a78bfa 100%) !important; }
+body[data-theme="violet"] .grammar-hero-bar-fill { background: linear-gradient(90deg, #a78bfa, #c4b5fd) !important; }
+body[data-theme="violet"] .grammar-hero-bar-pct { color: #c4b5fd !important; }
+body[data-theme="violet"] .gpr-num { border-color: #c4b5fd !important; box-shadow: 0 4px 14px rgba(124,58,237,0.22) !important; }
+body[data-theme="violet"] .grammar-pathway-row:hover .gpr-num { border-color: #7c3aed !important; box-shadow: 0 6px 20px rgba(124,58,237,0.32), 0 0 0 5px rgba(196,181,253,0.15) !important; }
+body[data-theme="violet"] .gpr-bar-fill.fill-progress { background: linear-gradient(90deg, #7c3aed, #a78bfa) !important; }
+body[data-theme="violet"] .gpr-title { color: #5b21b6 !important; }
+body[data-theme="violet"] .gpr-bar { background: #ede9fe !important; }
+body[data-theme="violet"] .gpr-bar-fill.fill-none { background: #c4b5fd !important; }
+body[data-theme="violet"] .grammar-ex-type-badge { background: #ede9fe !important; color: #5b21b6 !important; }
+body[data-theme="violet"] .gpr-badge.badge-new { background: #ede9fe !important; color: #5b21b6 !important; }
+
+/* 🌸 Rose */
+body[data-theme="rose"] .grammar-lesson-wrap,
+body[data-theme="rose"] .grammar-ex-wrap { border-color: #fda4af !important; box-shadow: 0 6px 20px rgba(225,29,72,0.1) !important; }
+body[data-theme="rose"] .grammar-back-btn { border-color: #fda4af !important; color: #e11d48 !important; }
+body[data-theme="rose"] .grammar-back-btn:hover { background: #ffe4e6 !important; border-color: #e11d48 !important; }
+body[data-theme="rose"] .grammar-lesson-title { color: #9f1239 !important; }
+body[data-theme="rose"] .grammar-concept { background: linear-gradient(135deg, #fff1f2, #ffe4e6) !important; border-left-color: #e11d48 !important; }
+body[data-theme="rose"] .grammar-section-label { color: #e11d48 !important; }
+body[data-theme="rose"] .grammar-formula-table th { background: #9f1239 !important; }
+body[data-theme="rose"] .grammar-formula-table tr:nth-child(even) { background: #fff1f2 !important; }
+body[data-theme="rose"] .grammar-formula-table .ftype { color: #e11d48 !important; }
+body[data-theme="rose"] .grammar-pathway-line { background: linear-gradient(to bottom, #e11d48, #fda4af) !important; }
+body[data-theme="rose"] .grammar-pathway-row { border-color: #fda4af !important; }
+body[data-theme="rose"] .grammar-pathway-row:hover { border-color: #e11d48 !important; box-shadow: 0 6px 20px rgba(225,29,72,0.14) !important; }
+body[data-theme="rose"] .grammar-pathway-row:hover .gpr-arrow { color: #e11d48 !important; }
+body[data-theme="rose"] .grammar-mc-btn:not(.correct):not(.wrong) { border-color: #fda4af !important; background: #fff1f2 !important; color: #9f1239 !important; }
+body[data-theme="rose"] .grammar-mc-btn:hover:not(:disabled) { border-color: #e11d48 !important; background: #ffe4e6 !important; }
+body[data-theme="rose"] .grammar-fill-input:not(.correct):not(.wrong) { border-color: #fda4af !important; color: #9f1239 !important; background: #fff1f2 !important; }
+body[data-theme="rose"] .grammar-fill-input:focus { border-color: #e11d48 !important; box-shadow: 0 0 0 3px rgba(225,29,72,0.12) !important; }
+body[data-theme="rose"] .grammar-check-btn { background: #e11d48 !important; }
+body[data-theme="rose"] .grammar-check-btn:hover:not(:disabled) { background: #9f1239 !important; }
+body[data-theme="rose"] .grammar-ex-bar { background: #ffe4e6 !important; }
+body[data-theme="rose"] .grammar-ex-bar-fill { background: linear-gradient(90deg, #e11d48, #fda4af) !important; }
+body[data-theme="rose"] .grammar-ex-counter { color: #e11d48 !important; }
+body[data-theme="rose"] .grammar-ex-hint { color: #e11d48 !important; }
+body[data-theme="rose"] .grammar-next-btn { background: linear-gradient(135deg, #fb7185, #e11d48) !important; }
+body[data-theme="rose"] .grammar-start-btn { background: linear-gradient(135deg, #9f1239, #e11d48) !important; }
+body[data-theme="rose"] .grammar-finish-screen h3 { color: #9f1239 !important; }
+body[data-theme="rose"] .grammar-finish-screen .gfs-score { color: #e11d48 !important; }
+body[data-theme="rose"] .grammar-hero { background: linear-gradient(135deg, #881337 0%, #e11d48 55%, #fb7185 100%) !important; }
+body[data-theme="rose"] .grammar-hero-bar-fill { background: linear-gradient(90deg, #fb7185, #fda4af) !important; }
+body[data-theme="rose"] .grammar-hero-bar-pct { color: #fda4af !important; }
+body[data-theme="rose"] .gpr-num { border-color: #fda4af !important; box-shadow: 0 4px 14px rgba(225,29,72,0.22) !important; }
+body[data-theme="rose"] .grammar-pathway-row:hover .gpr-num { border-color: #e11d48 !important; box-shadow: 0 6px 20px rgba(225,29,72,0.32), 0 0 0 5px rgba(253,164,175,0.15) !important; }
+body[data-theme="rose"] .gpr-bar-fill.fill-progress { background: linear-gradient(90deg, #e11d48, #fb7185) !important; }
+body[data-theme="rose"] .gpr-title { color: #9f1239 !important; }
+body[data-theme="rose"] .gpr-bar { background: #ffe4e6 !important; }
+body[data-theme="rose"] .gpr-bar-fill.fill-none { background: #fda4af !important; }
+body[data-theme="rose"] .grammar-ex-type-badge { background: #ffe4e6 !important; color: #9f1239 !important; }
+body[data-theme="rose"] .gpr-badge.badge-new { background: #ffe4e6 !important; color: #9f1239 !important; }
+
+/* 🌙 Midnight */
+body[data-theme="midnight"] .grammar-lesson-wrap,
+body[data-theme="midnight"] .grammar-ex-wrap { background: #1e293b !important; border-color: #334155 !important; box-shadow: 0 6px 20px rgba(0,0,0,0.4) !important; }
+body[data-theme="midnight"] .grammar-back-btn { border-color: #38bdf8 !important; color: #38bdf8 !important; }
+body[data-theme="midnight"] .grammar-back-btn:hover { background: #1e3a5f !important; border-color: #38bdf8 !important; }
+body[data-theme="midnight"] .grammar-lesson-title { color: #38bdf8 !important; }
+body[data-theme="midnight"] .grammar-concept { background: linear-gradient(135deg, #1e293b, #0f2240) !important; border-left-color: #38bdf8 !important; color: #e2e8f0 !important; }
+body[data-theme="midnight"] .grammar-section-label { color: #38bdf8 !important; }
+body[data-theme="midnight"] .grammar-formula-table th { background: #0f172a !important; color: #38bdf8 !important; }
+body[data-theme="midnight"] .grammar-formula-table tr:nth-child(even) { background: #1e293b !important; }
+body[data-theme="midnight"] .grammar-formula-table tr:nth-child(odd) { background: #0f172a !important; }
+body[data-theme="midnight"] .grammar-formula-table td { color: #e2e8f0 !important; border-top-color: #334155 !important; }
+body[data-theme="midnight"] .grammar-formula-table .ftype { color: #38bdf8 !important; }
+body[data-theme="midnight"] .grammar-formula-table .fexample { color: #94a3b8 !important; }
+body[data-theme="midnight"] .grammar-pathway-row { background: #1e293b !important; border-color: #334155 !important; }
+body[data-theme="midnight"] .grammar-pathway-row:hover { border-color: #38bdf8 !important; box-shadow: 0 6px 20px rgba(56,189,248,0.14) !important; }
+body[data-theme="midnight"] .grammar-pathway-row:hover .gpr-arrow { color: #38bdf8 !important; }
+body[data-theme="midnight"] .grammar-pathway-row.gpr-done { background: #0f2a1e !important; border-color: #166534 !important; }
+body[data-theme="midnight"] .grammar-pathway-row.gpr-inprogress { background: #1c1a0f !important; border-color: #854d0e !important; }
+body[data-theme="midnight"] .grammar-pathway-line { background: linear-gradient(to bottom, #0284c7, #38bdf8) !important; }
+body[data-theme="midnight"] .grammar-mc-btn:not(.correct):not(.wrong) { border-color: #334155 !important; background: #1e293b !important; color: #e2e8f0 !important; }
+body[data-theme="midnight"] .grammar-mc-btn:hover:not(:disabled) { border-color: #38bdf8 !important; background: #1e3a5f !important; }
+body[data-theme="midnight"] .grammar-fill-input:not(.correct):not(.wrong) { border-color: #334155 !important; color: #e2e8f0 !important; background: #1e293b !important; }
+body[data-theme="midnight"] .grammar-fill-input:focus { border-color: #38bdf8 !important; box-shadow: 0 0 0 3px rgba(56,189,248,0.15) !important; }
+body[data-theme="midnight"] .grammar-check-btn { background: #0284c7 !important; }
+body[data-theme="midnight"] .grammar-check-btn:hover:not(:disabled) { background: #0369a1 !important; }
+body[data-theme="midnight"] .grammar-ex-bar { background: #334155 !important; }
+body[data-theme="midnight"] .grammar-ex-bar-fill { background: linear-gradient(90deg, #0284c7, #38bdf8) !important; }
+body[data-theme="midnight"] .grammar-ex-counter { color: #38bdf8 !important; }
+body[data-theme="midnight"] .grammar-ex-hint { color: #38bdf8 !important; }
+body[data-theme="midnight"] .grammar-ex-prompt { color: #e2e8f0 !important; }
+body[data-theme="midnight"] .grammar-note-item { background: #1c1a0f !important; color: #fef3c7 !important; }
+body[data-theme="midnight"] .grammar-next-btn { background: linear-gradient(135deg, #0ea5e9, #0284c7) !important; }
+body[data-theme="midnight"] .grammar-start-btn { background: linear-gradient(135deg, #0369a1, #0284c7) !important; }
+body[data-theme="midnight"] .grammar-finish-screen h3 { color: #38bdf8 !important; }
+body[data-theme="midnight"] .grammar-finish-screen .gfs-score { color: #38bdf8 !important; }
+body[data-theme="midnight"] .grammar-finish-screen .gfs-label { color: #94a3b8 !important; }
+body[data-theme="midnight"] .grammar-hero { background: linear-gradient(135deg, #020b18, #0c2a45, #0f172a) !important; }
+body[data-theme="midnight"] .grammar-hero-bar-fill { background: linear-gradient(90deg, #0284c7, #38bdf8) !important; }
+body[data-theme="midnight"] .grammar-hero-bar-pct { color: #7dd3fc !important; }
+body[data-theme="midnight"] .gpr-num { border-color: #334155 !important; background: #1e293b !important; box-shadow: 0 4px 14px rgba(56,189,248,0.15) !important; }
+body[data-theme="midnight"] .grammar-pathway-row:hover .gpr-num { border-color: #38bdf8 !important; box-shadow: 0 6px 20px rgba(56,189,248,0.32), 0 0 0 5px rgba(56,189,248,0.12) !important; }
+body[data-theme="midnight"] .gpr-bar-fill.fill-progress { background: linear-gradient(90deg, #0284c7, #38bdf8) !important; }
+body[data-theme="midnight"] .gpr-title { color: #38bdf8 !important; }
+body[data-theme="midnight"] .gpr-bar { background: #0f2240 !important; }
+body[data-theme="midnight"] .gpr-bar-fill.fill-none { background: #1e4a7a !important; }
+body[data-theme="midnight"] .grammar-ex-type-badge { background: #1e3a5f !important; color: #38bdf8 !important; }
+body[data-theme="midnight"] .gpr-badge.badge-new { background: #1e3a5f !important; color: #38bdf8 !important; }
+
+/* 🍂 Amber */
+body[data-theme="amber"] .grammar-lesson-wrap,
+body[data-theme="amber"] .grammar-ex-wrap { border-color: #fcd34d !important; box-shadow: 0 6px 20px rgba(217,119,6,0.1) !important; }
+body[data-theme="amber"] .grammar-back-btn { border-color: #fcd34d !important; color: #d97706 !important; }
+body[data-theme="amber"] .grammar-back-btn:hover { background: #fef3c7 !important; border-color: #d97706 !important; }
+body[data-theme="amber"] .grammar-lesson-title { color: #92400e !important; }
+body[data-theme="amber"] .grammar-concept { background: linear-gradient(135deg, #fffbeb, #fef3c7) !important; border-left-color: #d97706 !important; }
+body[data-theme="amber"] .grammar-section-label { color: #d97706 !important; }
+body[data-theme="amber"] .grammar-formula-table th { background: #92400e !important; }
+body[data-theme="amber"] .grammar-formula-table tr:nth-child(even) { background: #fffbeb !important; }
+body[data-theme="amber"] .grammar-formula-table .ftype { color: #d97706 !important; }
+body[data-theme="amber"] .grammar-pathway-line { background: linear-gradient(to bottom, #d97706, #fcd34d) !important; }
+body[data-theme="amber"] .grammar-pathway-row { border-color: #fcd34d !important; }
+body[data-theme="amber"] .grammar-pathway-row:hover { border-color: #d97706 !important; box-shadow: 0 6px 20px rgba(217,119,6,0.14) !important; }
+body[data-theme="amber"] .grammar-pathway-row:hover .gpr-arrow { color: #d97706 !important; }
+body[data-theme="amber"] .grammar-mc-btn:not(.correct):not(.wrong) { border-color: #fcd34d !important; background: #fffbeb !important; color: #92400e !important; }
+body[data-theme="amber"] .grammar-mc-btn:hover:not(:disabled) { border-color: #d97706 !important; background: #fef3c7 !important; }
+body[data-theme="amber"] .grammar-fill-input:not(.correct):not(.wrong) { border-color: #fcd34d !important; color: #92400e !important; background: #fffbeb !important; }
+body[data-theme="amber"] .grammar-fill-input:focus { border-color: #d97706 !important; box-shadow: 0 0 0 3px rgba(217,119,6,0.12) !important; }
+body[data-theme="amber"] .grammar-check-btn { background: #d97706 !important; }
+body[data-theme="amber"] .grammar-check-btn:hover:not(:disabled) { background: #92400e !important; }
+body[data-theme="amber"] .grammar-ex-bar { background: #fef3c7 !important; }
+body[data-theme="amber"] .grammar-ex-bar-fill { background: linear-gradient(90deg, #d97706, #fcd34d) !important; }
+body[data-theme="amber"] .grammar-ex-counter { color: #d97706 !important; }
+body[data-theme="amber"] .grammar-ex-hint { color: #d97706 !important; }
+body[data-theme="amber"] .grammar-next-btn { background: linear-gradient(135deg, #fbbf24, #d97706) !important; }
+body[data-theme="amber"] .grammar-start-btn { background: linear-gradient(135deg, #92400e, #d97706) !important; }
+body[data-theme="amber"] .grammar-finish-screen h3 { color: #92400e !important; }
+body[data-theme="amber"] .grammar-finish-screen .gfs-score { color: #d97706 !important; }
+body[data-theme="amber"] .grammar-hero { background: linear-gradient(135deg, #451a03 0%, #d97706 55%, #fbbf24 100%) !important; }
+body[data-theme="amber"] .grammar-hero-bar-fill { background: linear-gradient(90deg, #fbbf24, #fcd34d) !important; }
+body[data-theme="amber"] .grammar-hero-bar-pct { color: #fcd34d !important; }
+body[data-theme="amber"] .gpr-num { border-color: #fcd34d !important; box-shadow: 0 4px 14px rgba(217,119,6,0.22) !important; }
+body[data-theme="amber"] .grammar-pathway-row:hover .gpr-num { border-color: #d97706 !important; box-shadow: 0 6px 20px rgba(217,119,6,0.32), 0 0 0 5px rgba(252,211,77,0.15) !important; }
+body[data-theme="amber"] .gpr-bar-fill.fill-progress { background: linear-gradient(90deg, #d97706, #fbbf24) !important; }
+body[data-theme="amber"] .gpr-title { color: #92400e !important; }
+body[data-theme="amber"] .gpr-bar { background: #fef3c7 !important; }
+body[data-theme="amber"] .gpr-bar-fill.fill-none { background: #fcd34d !important; }
+body[data-theme="amber"] .grammar-ex-type-badge { background: #fef3c7 !important; color: #92400e !important; }
+body[data-theme="amber"] .gpr-badge.badge-new { background: #fef3c7 !important; color: #92400e !important; }
+
+/* ── ✅❌ Màu Đúng/Sai Quiz — Luôn hiển thị đúng ở mọi Theme ── */
+/* Đặt sau tất cả theme blocks để có độ ưu tiên cao nhất */
+body[data-theme] .option-btn.correct,
+body[data-theme] .quiz-option-btn.correct {
+    background: #86efac !important;
+    border-color: #15803d !important;
+    color: #14532d !important;
+    box-shadow: 0 4px 12px rgba(21,128,61,0.25) !important;
+}
+body[data-theme] .option-btn.wrong,
+body[data-theme] .quiz-option-btn.wrong {
+    background: #fecaca !important;
+    border-color: #dc2626 !important;
+    color: #7f1d1d !important;
+    box-shadow: 0 4px 12px rgba(220,38,38,0.25) !important;
+}
+/* Midnight theme: màu nền tối hơn nhưng vẫn rõ ràng */
+body[data-theme="midnight"] .option-btn.correct,
+body[data-theme="midnight"] .quiz-option-btn.correct {
+    background: #166534 !important;
+    border-color: #4ade80 !important;
+    color: #bbf7d0 !important;
+    box-shadow: 0 4px 12px rgba(74,222,128,0.3) !important;
+}
+body[data-theme="midnight"] .option-btn.wrong,
+body[data-theme="midnight"] .quiz-option-btn.wrong {
+    background: #7f1d1d !important;
+    border-color: #f87171 !important;
+    color: #fecaca !important;
+    box-shadow: 0 4px 12px rgba(248,113,113,0.3) !important;
+}
+
+/* ── ✅❌ Màu Đúng/Sai Ngữ Pháp — Luôn hiển thị đúng ở mọi Theme ── */
+/* Áp dụng cho grammar-mc-btn (trắc nghiệm) và grammar-fill-input (điền từ) */
+/* Dùng specificity cao nhất có thể để không bị override bởi theme colors */
+body[data-theme] .grammar-mc-btn.correct,
+body[data-theme] .grammar-mc-btn.correct:disabled {
+    background: linear-gradient(135deg, #4ade80, #16a34a) !important;
+    border-color: #15803d !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    box-shadow: 0 4px 12px rgba(21,128,61,0.3) !important;
+    opacity: 1 !important;
+}
+body[data-theme] .grammar-mc-btn.wrong,
+body[data-theme] .grammar-mc-btn.wrong:disabled {
+    background: linear-gradient(135deg, #fca5a5, #dc2626) !important;
+    border-color: #b91c1c !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    box-shadow: 0 4px 12px rgba(220,38,38,0.3) !important;
+    opacity: 1 !important;
+}
+body[data-theme] .grammar-fill-input.correct,
+body[data-theme] .grammar-fill-input.correct:disabled {
+    border-color: #16a34a !important;
+    background: #dcfce7 !important;
+    color: #14532d !important;
+    -webkit-text-fill-color: #14532d !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+}
+body[data-theme] .grammar-fill-input.wrong,
+body[data-theme] .grammar-fill-input.wrong:disabled {
+    border-color: #dc2626 !important;
+    background: #fee2e2 !important;
+    color: #7f1d1d !important;
+    -webkit-text-fill-color: #7f1d1d !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+}
+/* Midnight: contrast tốt hơn trên nền tối */
+body[data-theme="midnight"] .grammar-mc-btn.correct,
+body[data-theme="midnight"] .grammar-mc-btn.correct:disabled {
+    background: linear-gradient(135deg, #166534, #15803d) !important;
+    border-color: #4ade80 !important;
+    color: #bbf7d0 !important;
+    -webkit-text-fill-color: #bbf7d0 !important;
+    opacity: 1 !important;
+}
+body[data-theme="midnight"] .grammar-mc-btn.wrong,
+body[data-theme="midnight"] .grammar-mc-btn.wrong:disabled {
+    background: linear-gradient(135deg, #7f1d1d, #991b1b) !important;
+    border-color: #f87171 !important;
+    color: #fecaca !important;
+    -webkit-text-fill-color: #fecaca !important;
+    opacity: 1 !important;
+}
+body[data-theme="midnight"] .grammar-fill-input.correct,
+body[data-theme="midnight"] .grammar-fill-input.correct:disabled {
+    border-color: #4ade80 !important;
+    background: #052e16 !important;
+    color: #bbf7d0 !important;
+    -webkit-text-fill-color: #bbf7d0 !important;
+    opacity: 1 !important;
+}
+body[data-theme="midnight"] .grammar-fill-input.wrong,
+body[data-theme="midnight"] .grammar-fill-input.wrong:disabled {
+    border-color: #f87171 !important;
+    background: #450a0a !important;
+    color: #fecaca !important;
+    -webkit-text-fill-color: #fecaca !important;
+    opacity: 1 !important;
+}
+
+/* ── Semantic strong/weak h4 colors ── */
+.pdash-sw-h4-good { font-size:0.72rem; font-weight:800; margin:0 0 6px; color:#16a34a; }
+.pdash-sw-h4-bad  { font-size:0.72rem; font-weight:800; margin:0 0 6px; color:#dc2626; }
+.pdash-placeholder { color:#94a3b8; font-size:0.72rem; }
+
+/* ── 📊 Theo Dõi Học Tập — Theme Overrides ───────────────── */
+
+/* 🌿 Emerald */
+body[data-theme="emerald"] .parent-dash-panel,
+body[data-theme="emerald"] .parent-pin-box { box-shadow: 0 24px 72px rgba(5,150,105,0.18) !important; }
+body[data-theme="emerald"] .pdash-header { background: linear-gradient(135deg, #059669, #34d399) !important; }
+body[data-theme="emerald"] .pdash-section { background: #f0fdf4 !important; border-color: #bbf7d0 !important; }
+body[data-theme="emerald"] .pdash-section-title { color: #047857 !important; }
+body[data-theme="emerald"] .pdash-stat-card { border-color: #bbf7d0 !important; }
+body[data-theme="emerald"] .pdash-stat-val { color: #059669 !important; }
+body[data-theme="emerald"] .pdash-chart-tab.active { background: #059669 !important; }
+body[data-theme="emerald"] .pdash-chart-tab { color: #047857 !important; }
+body[data-theme="emerald"] .pdash-day-detail { background: #f0fdf4 !important; border-color: #6ee7b7 !important; }
+body[data-theme="emerald"] .pdash-day-detail-title { color: #065f46 !important; }
+body[data-theme="emerald"] .pdash-day-session-mode { color: #047857 !important; }
+body[data-theme="emerald"] .pdash-sw-card { border-color: #bbf7d0 !important; }
+body[data-theme="emerald"] .pdash-day-fc-chip { background: #d1fae5 !important; color: #065f46 !important; }
+body[data-theme="emerald"] .pdash-day-fc-chip:hover { background: #a7f3d0 !important; }
+body[data-theme="emerald"] .pdash-fcword-chip { background: #d1fae5 !important; color: #065f46 !important; }
+body[data-theme="emerald"] .pdash-fcword-chip:hover { background: #a7f3d0 !important; }
+body[data-theme="emerald"] .pdash-fc-toggle { color: #059669 !important; }
+body[data-theme="emerald"] .pdash-prog-card { background: linear-gradient(135deg, #f0fdf4, #d1fae5) !important; border-color: #6ee7b7 !important; }
+body[data-theme="emerald"] .pdash-prog-val { color: #047857 !important; }
+body[data-theme="emerald"] .pdash-rec { background: linear-gradient(135deg, #f0fdf4, #d1fae5) !important; border-left-color: #059669 !important; }
+body[data-theme="emerald"] .pdash-rec-title { color: #047857 !important; }
+body[data-theme="emerald"] .pdash-storage-fill { background: linear-gradient(90deg, #059669, #34d399) !important; }
+body[data-theme="emerald"] .pdash-chart-tab:not(.active) { background: #d1fae5 !important; color: #047857 !important; }
+body[data-theme="emerald"] .pin-dot.active { border-color: #059669 !important; background: #d1fae5 !important; }
+body[data-theme="emerald"] .cdlg-confirm { background: #059669 !important; }
+body[data-theme="emerald"] .cdlg-confirm:hover { background: #047857 !important; }
+
+/* 💜 Violet */
+body[data-theme="violet"] .parent-dash-panel,
+body[data-theme="violet"] .parent-pin-box { box-shadow: 0 24px 72px rgba(124,58,237,0.18) !important; }
+body[data-theme="violet"] .pdash-header { background: linear-gradient(135deg, #7c3aed, #a855f7) !important; }
+body[data-theme="violet"] .pdash-section { background: #f5f3ff !important; border-color: #ddd6fe !important; }
+body[data-theme="violet"] .pdash-section-title { color: #5b21b6 !important; }
+body[data-theme="violet"] .pdash-stat-card { border-color: #ddd6fe !important; }
+body[data-theme="violet"] .pdash-stat-val { color: #7c3aed !important; }
+body[data-theme="violet"] .pdash-chart-tab.active { background: #7c3aed !important; }
+body[data-theme="violet"] .pdash-chart-tab { color: #5b21b6 !important; }
+body[data-theme="violet"] .pdash-day-detail { background: #f5f3ff !important; border-color: #c4b5fd !important; }
+body[data-theme="violet"] .pdash-day-detail-title { color: #4c1d95 !important; }
+body[data-theme="violet"] .pdash-day-session-mode { color: #5b21b6 !important; }
+body[data-theme="violet"] .pdash-sw-card { border-color: #ddd6fe !important; }
+body[data-theme="violet"] .pdash-day-fc-chip { background: #ede9fe !important; color: #4c1d95 !important; }
+body[data-theme="violet"] .pdash-day-fc-chip:hover { background: #ddd6fe !important; }
+body[data-theme="violet"] .pdash-fcword-chip { background: #ede9fe !important; color: #4c1d95 !important; }
+body[data-theme="violet"] .pdash-fcword-chip:hover { background: #ddd6fe !important; }
+body[data-theme="violet"] .pdash-fc-toggle { color: #7c3aed !important; }
+body[data-theme="violet"] .pdash-prog-card { background: linear-gradient(135deg, #f5f3ff, #ede9fe) !important; border-color: #c4b5fd !important; }
+body[data-theme="violet"] .pdash-prog-val { color: #5b21b6 !important; }
+body[data-theme="violet"] .pdash-rec { background: linear-gradient(135deg, #f5f3ff, #ede9fe) !important; border-left-color: #7c3aed !important; }
+body[data-theme="violet"] .pdash-rec-title { color: #5b21b6 !important; }
+body[data-theme="violet"] .pdash-storage-fill { background: linear-gradient(90deg, #7c3aed, #a78bfa) !important; }
+body[data-theme="violet"] .pdash-chart-tab:not(.active) { background: #ede9fe !important; color: #5b21b6 !important; }
+body[data-theme="violet"] .pin-dot.active { border-color: #7c3aed !important; background: #ede9fe !important; }
+body[data-theme="violet"] .cdlg-confirm { background: #7c3aed !important; }
+body[data-theme="violet"] .cdlg-confirm:hover { background: #5b21b6 !important; }
+
+/* 🌸 Rose */
+body[data-theme="rose"] .parent-dash-panel,
+body[data-theme="rose"] .parent-pin-box { box-shadow: 0 24px 72px rgba(225,29,72,0.15) !important; }
+body[data-theme="rose"] .pdash-header { background: linear-gradient(135deg, #e11d48, #fb7185) !important; }
+body[data-theme="rose"] .pdash-section { background: #fff1f2 !important; border-color: #fecdd3 !important; }
+body[data-theme="rose"] .pdash-section-title { color: #9f1239 !important; }
+body[data-theme="rose"] .pdash-stat-card { border-color: #fecdd3 !important; }
+body[data-theme="rose"] .pdash-stat-val { color: #e11d48 !important; }
+body[data-theme="rose"] .pdash-chart-tab.active { background: #e11d48 !important; }
+body[data-theme="rose"] .pdash-chart-tab { color: #9f1239 !important; }
+body[data-theme="rose"] .pdash-day-detail { background: #fff1f2 !important; border-color: #fda4af !important; }
+body[data-theme="rose"] .pdash-day-detail-title { color: #881337 !important; }
+body[data-theme="rose"] .pdash-day-session-mode { color: #9f1239 !important; }
+body[data-theme="rose"] .pdash-sw-card { border-color: #fecdd3 !important; }
+body[data-theme="rose"] .pdash-day-fc-chip { background: #ffe4e6 !important; color: #881337 !important; }
+body[data-theme="rose"] .pdash-day-fc-chip:hover { background: #fecdd3 !important; }
+body[data-theme="rose"] .pdash-fcword-chip { background: #ffe4e6 !important; color: #881337 !important; }
+body[data-theme="rose"] .pdash-fcword-chip:hover { background: #fecdd3 !important; }
+body[data-theme="rose"] .pdash-fc-toggle { color: #e11d48 !important; }
+body[data-theme="rose"] .pdash-prog-card { background: linear-gradient(135deg, #fff1f2, #ffe4e6) !important; border-color: #fda4af !important; }
+body[data-theme="rose"] .pdash-prog-val { color: #9f1239 !important; }
+body[data-theme="rose"] .pdash-rec { background: linear-gradient(135deg, #fff1f2, #ffe4e6) !important; border-left-color: #e11d48 !important; }
+body[data-theme="rose"] .pdash-rec-title { color: #9f1239 !important; }
+body[data-theme="rose"] .pdash-storage-fill { background: linear-gradient(90deg, #e11d48, #fb7185) !important; }
+body[data-theme="rose"] .pdash-chart-tab:not(.active) { background: #ffe4e6 !important; color: #9f1239 !important; }
+body[data-theme="rose"] .pin-dot.active { border-color: #e11d48 !important; background: #ffe4e6 !important; }
+body[data-theme="rose"] .cdlg-confirm { background: #e11d48 !important; }
+body[data-theme="rose"] .cdlg-confirm:hover { background: #9f1239 !important; }
+
+/* 🌙 Midnight */
+body[data-theme="midnight"] .parent-dash-panel { background: #0f172a !important; box-shadow: 0 24px 72px rgba(0,0,0,0.6) !important; }
+body[data-theme="midnight"] .parent-pin-box { background: #1e293b !important; box-shadow: 0 24px 72px rgba(0,0,0,0.6) !important; }
+body[data-theme="midnight"] .parent-pin-title { color: #e2e8f0 !important; }
+body[data-theme="midnight"] .parent-pin-sub { color: #94a3b8 !important; }
+body[data-theme="midnight"] .pin-dot { border-color: #334155 !important; background: #1e293b !important; color: #e2e8f0 !important; }
+body[data-theme="midnight"] .pin-dot.active { border-color: #38bdf8 !important; background: #0f2a40 !important; }
+body[data-theme="midnight"] .pin-key { background: #1e293b !important; color: #e2e8f0 !important; }
+body[data-theme="midnight"] .pin-key:hover { background: #293548 !important; }
+body[data-theme="midnight"] .pin-key.pin-del { background: #450a0a !important; color: #fca5a5 !important; }
+body[data-theme="midnight"] .pdash-header { background: linear-gradient(135deg, #0f172a, #1e3a5f) !important; border-bottom: 1px solid #334155; }
+body[data-theme="midnight"] .pdash-body { background: #0f172a !important; }
+body[data-theme="midnight"] .pdash-section { background: #1e293b !important; border-color: #334155 !important; }
+body[data-theme="midnight"] .pdash-section-title { color: #38bdf8 !important; }
+body[data-theme="midnight"] .pdash-stat-card { background: #0f172a !important; border-color: #334155 !important; }
+body[data-theme="midnight"] .pdash-stat-val { color: #38bdf8 !important; }
+body[data-theme="midnight"] .pdash-stat-lbl { color: #64748b !important; }
+body[data-theme="midnight"] .pdash-chart-tab { background: #1e293b !important; color: #94a3b8 !important; }
+body[data-theme="midnight"] .pdash-chart-tab.active { background: #0284c7 !important; color: #fff !important; }
+body[data-theme="midnight"] .pdash-day-detail { background: #1e293b !important; border-color: #334155 !important; }
+body[data-theme="midnight"] .pdash-day-detail-title { color: #38bdf8 !important; }
+body[data-theme="midnight"] .pdash-day-session-row { border-color: #334155 !important; }
+body[data-theme="midnight"] .pdash-day-session-mode { color: #38bdf8 !important; }
+body[data-theme="midnight"] .pdash-day-session-stat { color: #94a3b8 !important; }
+body[data-theme="midnight"] .pdash-sw-card { background: #0f172a !important; border-color: #334155 !important; }
+body[data-theme="midnight"] .pdash-sw-row { border-color: #1e293b !important; color: #e2e8f0 !important; }
+body[data-theme="midnight"] .pdash-word-en { color: #e2e8f0 !important; }
+body[data-theme="midnight"] .pdash-word-vi { color: #94a3b8 !important; }
+body[data-theme="midnight"] .pdash-word-row { border-color: #1e293b !important; }
+body[data-theme="midnight"] .pdash-day-fc-chip { background: #0f2a40 !important; color: #38bdf8 !important; }
+body[data-theme="midnight"] .pdash-day-fc-chip:hover { background: #1e3a5f !important; }
+body[data-theme="midnight"] .pdash-fcword-chip { background: #0f2a40 !important; color: #38bdf8 !important; }
+body[data-theme="midnight"] .pdash-fcword-chip:hover { background: #1e3a5f !important; }
+body[data-theme="midnight"] .pdash-fc-toggle { color: #38bdf8 !important; }
+body[data-theme="midnight"] .pdash-prog-card { background: linear-gradient(135deg, #1e293b, #0f2240) !important; border-color: #334155 !important; }
+body[data-theme="midnight"] .pdash-prog-val { color: #38bdf8 !important; }
+body[data-theme="midnight"] .pdash-prog-lbl { color: #94a3b8 !important; }
+body[data-theme="midnight"] .pdash-prog-trend.trend-up { color: #4ade80 !important; }
+body[data-theme="midnight"] .pdash-prog-trend.trend-down { color: #f87171 !important; }
+body[data-theme="midnight"] .pdash-rec { background: linear-gradient(135deg, #1e293b, #0f2240) !important; border-left-color: #38bdf8 !important; color: #e2e8f0 !important; }
+body[data-theme="midnight"] .pdash-rec-title { color: #38bdf8 !important; }
+body[data-theme="midnight"] .pdash-storage-bar { background: #334155 !important; }
+body[data-theme="midnight"] .pdash-storage-fill { background: linear-gradient(90deg, #0284c7, #38bdf8) !important; }
+body[data-theme="midnight"] .pdash-storage-lbl { color: #64748b !important; }
+body[data-theme="midnight"] .custom-dialog-box { background: #1e293b !important; }
+body[data-theme="midnight"] .custom-dialog-title { color: #e2e8f0 !important; }
+body[data-theme="midnight"] .custom-dialog-body { color: #94a3b8 !important; }
+body[data-theme="midnight"] .cdlg-cancel { background: #334155 !important; color: #94a3b8 !important; }
+body[data-theme="midnight"] .cdlg-cancel:hover { background: #475569 !important; }
+body[data-theme="midnight"] .cdlg-confirm { background: #0284c7 !important; }
+body[data-theme="midnight"] .cdlg-confirm:hover { background: #0369a1 !important; }
+
+/* 🍂 Amber */
+body[data-theme="amber"] .parent-dash-panel,
+body[data-theme="amber"] .parent-pin-box { box-shadow: 0 24px 72px rgba(217,119,6,0.15) !important; }
+body[data-theme="amber"] .pdash-header { background: linear-gradient(135deg, #d97706, #fbbf24) !important; }
+body[data-theme="amber"] .pdash-section { background: #fffbeb !important; border-color: #fde68a !important; }
+body[data-theme="amber"] .pdash-section-title { color: #92400e !important; }
+body[data-theme="amber"] .pdash-stat-card { border-color: #fde68a !important; }
+body[data-theme="amber"] .pdash-stat-val { color: #d97706 !important; }
+body[data-theme="amber"] .pdash-chart-tab.active { background: #d97706 !important; }
+body[data-theme="amber"] .pdash-chart-tab { color: #92400e !important; }
+body[data-theme="amber"] .pdash-day-detail { background: #fffbeb !important; border-color: #fcd34d !important; }
+body[data-theme="amber"] .pdash-day-detail-title { color: #78350f !important; }
+body[data-theme="amber"] .pdash-day-session-mode { color: #92400e !important; }
+body[data-theme="amber"] .pdash-sw-card { border-color: #fde68a !important; }
+body[data-theme="amber"] .pdash-day-fc-chip { background: #fef3c7 !important; color: #78350f !important; }
+body[data-theme="amber"] .pdash-day-fc-chip:hover { background: #fde68a !important; }
+body[data-theme="amber"] .pdash-fcword-chip { background: #fef3c7 !important; color: #78350f !important; }
+body[data-theme="amber"] .pdash-fcword-chip:hover { background: #fde68a !important; }
+body[data-theme="amber"] .pdash-fc-toggle { color: #d97706 !important; }
+body[data-theme="amber"] .pdash-prog-card { background: linear-gradient(135deg, #fffbeb, #fef3c7) !important; border-color: #fcd34d !important; }
+body[data-theme="amber"] .pdash-prog-val { color: #92400e !important; }
+body[data-theme="amber"] .pdash-rec { background: linear-gradient(135deg, #fffbeb, #fef3c7) !important; border-left-color: #d97706 !important; }
+body[data-theme="amber"] .pdash-rec-title { color: #92400e !important; }
+body[data-theme="amber"] .pdash-storage-fill { background: linear-gradient(90deg, #d97706, #fbbf24) !important; }
+body[data-theme="amber"] .pdash-chart-tab:not(.active) { background: #fef3c7 !important; color: #92400e !important; }
+body[data-theme="amber"] .pin-dot.active { border-color: #d97706 !important; background: #fef3c7 !important; }
+body[data-theme="amber"] .cdlg-confirm { background: #d97706 !important; }
+body[data-theme="amber"] .cdlg-confirm:hover { background: #92400e !important; }
+
+
+/* ── Additional overrides for all themes (missing classes) ── */
+
+/* 🌿 Emerald - additional */
+body[data-theme="emerald"] .pdash-sw-h4-good { color: #15803d !important; }
+body[data-theme="emerald"] .pdash-sw-h4-bad  { color: #dc2626 !important; }
+body[data-theme="emerald"] .pdash-day-session-stat { color: #047857 !important; }
+body[data-theme="emerald"] .pdash-storage-lbl { color: #6ee7b7 !important; }
+body[data-theme="emerald"] .pdash-storage-bar { background: #d1fae5 !important; }
+body[data-theme="emerald"] .pdash-prog-lbl { color: #047857 !important; }
+body[data-theme="emerald"] .pdash-prog-trend.trend-up { color: #15803d !important; }
+body[data-theme="emerald"] .pdash-prog-trend.trend-down { color: #dc2626 !important; }
+body[data-theme="emerald"] .pdash-word-en { color: #052e16 !important; }
+body[data-theme="emerald"] .pdash-word-vi { color: #047857 !important; }
+body[data-theme="emerald"] .pdash-word-err { background: #fee2e2 !important; color: #dc2626 !important; }
+body[data-theme="emerald"] .pdash-word-row { border-color: #d1fae5 !important; }
+body[data-theme="emerald"] .pdash-day-session-row { border-color: #d1fae5 !important; }
+body[data-theme="emerald"] .pdash-rec { color: #052e16 !important; }
+body[data-theme="emerald"] .pdash-stat-lbl { color: #6ee7b7 !important; }
+body[data-theme="emerald"] .pdash-sw-row { border-color: #d1fae5 !important; }
+body[data-theme="emerald"] .cdlg-cancel { background: #d1fae5 !important; color: #047857 !important; }
+body[data-theme="emerald"] .cdlg-cancel:hover { background: #a7f3d0 !important; }
+body[data-theme="emerald"] .parent-pin-title { color: #065f46 !important; }
+body[data-theme="emerald"] .parent-pin-sub { color: #047857 !important; }
+body[data-theme="emerald"] .pin-key { background: #f0fdf4 !important; color: #065f46 !important; }
+body[data-theme="emerald"] .pin-key:hover { background: #d1fae5 !important; }
+body[data-theme="emerald"] .pdash-chart-tab:not(.active) { background: #d1fae5 !important; color: #047857 !important; }
+body[data-theme="emerald"] .custom-dialog-box { background: #f0fdf4 !important; }
+body[data-theme="emerald"] .custom-dialog-title { color: #065f46 !important; }
+body[data-theme="emerald"] .custom-dialog-body { color: #047857 !important; }
+
+/* 💜 Violet - additional */
+body[data-theme="violet"] .pdash-sw-h4-good { color: #15803d !important; }
+body[data-theme="violet"] .pdash-sw-h4-bad  { color: #dc2626 !important; }
+body[data-theme="violet"] .pdash-day-session-stat { color: #5b21b6 !important; }
+body[data-theme="violet"] .pdash-storage-lbl { color: #a78bfa !important; }
+body[data-theme="violet"] .pdash-storage-bar { background: #ede9fe !important; }
+body[data-theme="violet"] .pdash-prog-lbl { color: #5b21b6 !important; }
+body[data-theme="violet"] .pdash-prog-trend.trend-up { color: #15803d !important; }
+body[data-theme="violet"] .pdash-prog-trend.trend-down { color: #dc2626 !important; }
+body[data-theme="violet"] .pdash-word-en { color: #2e1065 !important; }
+body[data-theme="violet"] .pdash-word-vi { color: #5b21b6 !important; }
+body[data-theme="violet"] .pdash-word-err { background: #fee2e2 !important; color: #dc2626 !important; }
+body[data-theme="violet"] .pdash-word-row { border-color: #ede9fe !important; }
+body[data-theme="violet"] .pdash-day-session-row { border-color: #ede9fe !important; }
+body[data-theme="violet"] .pdash-rec { color: #2e1065 !important; }
+body[data-theme="violet"] .pdash-stat-lbl { color: #a78bfa !important; }
+body[data-theme="violet"] .pdash-sw-row { border-color: #ede9fe !important; }
+body[data-theme="violet"] .cdlg-cancel { background: #ede9fe !important; color: #5b21b6 !important; }
+body[data-theme="violet"] .cdlg-cancel:hover { background: #ddd6fe !important; }
+body[data-theme="violet"] .parent-pin-title { color: #4c1d95 !important; }
+body[data-theme="violet"] .parent-pin-sub { color: #5b21b6 !important; }
+body[data-theme="violet"] .pin-key { background: #f5f3ff !important; color: #4c1d95 !important; }
+body[data-theme="violet"] .pin-key:hover { background: #ede9fe !important; }
+body[data-theme="violet"] .custom-dialog-box { background: #f5f3ff !important; }
+body[data-theme="violet"] .custom-dialog-title { color: #4c1d95 !important; }
+body[data-theme="violet"] .custom-dialog-body { color: #5b21b6 !important; }
+
+/* 🌸 Rose - additional */
+body[data-theme="rose"] .pdash-sw-h4-good { color: #15803d !important; }
+body[data-theme="rose"] .pdash-sw-h4-bad  { color: #dc2626 !important; }
+body[data-theme="rose"] .pdash-day-session-stat { color: #9f1239 !important; }
+body[data-theme="rose"] .pdash-storage-lbl { color: #fda4af !important; }
+body[data-theme="rose"] .pdash-storage-bar { background: #ffe4e6 !important; }
+body[data-theme="rose"] .pdash-prog-lbl { color: #9f1239 !important; }
+body[data-theme="rose"] .pdash-prog-trend.trend-up { color: #15803d !important; }
+body[data-theme="rose"] .pdash-prog-trend.trend-down { color: #dc2626 !important; }
+body[data-theme="rose"] .pdash-word-en { color: #4c0519 !important; }
+body[data-theme="rose"] .pdash-word-vi { color: #9f1239 !important; }
+body[data-theme="rose"] .pdash-word-err { background: #fee2e2 !important; color: #dc2626 !important; }
+body[data-theme="rose"] .pdash-word-row { border-color: #ffe4e6 !important; }
+body[data-theme="rose"] .pdash-day-session-row { border-color: #ffe4e6 !important; }
+body[data-theme="rose"] .pdash-rec { color: #4c0519 !important; }
+body[data-theme="rose"] .pdash-stat-lbl { color: #fda4af !important; }
+body[data-theme="rose"] .pdash-sw-row { border-color: #ffe4e6 !important; }
+body[data-theme="rose"] .cdlg-cancel { background: #ffe4e6 !important; color: #9f1239 !important; }
+body[data-theme="rose"] .cdlg-cancel:hover { background: #fecdd3 !important; }
+body[data-theme="rose"] .parent-pin-title { color: #881337 !important; }
+body[data-theme="rose"] .parent-pin-sub { color: #9f1239 !important; }
+body[data-theme="rose"] .pin-key { background: #fff1f2 !important; color: #881337 !important; }
+body[data-theme="rose"] .pin-key:hover { background: #ffe4e6 !important; }
+body[data-theme="rose"] .custom-dialog-box { background: #fff1f2 !important; }
+body[data-theme="rose"] .custom-dialog-title { color: #881337 !important; }
+body[data-theme="rose"] .custom-dialog-body { color: #9f1239 !important; }
+
+/* 🌙 Midnight - additional */
+body[data-theme="midnight"] .pdash-sw-h4-good { color: #4ade80 !important; }
+body[data-theme="midnight"] .pdash-sw-h4-bad  { color: #f87171 !important; }
+body[data-theme="midnight"] .acc-good { color: #4ade80 !important; }
+body[data-theme="midnight"] .acc-bad  { color: #f87171 !important; }
+
+/* 🍂 Amber - additional */
+body[data-theme="amber"] .pdash-sw-h4-good { color: #15803d !important; }
+body[data-theme="amber"] .pdash-sw-h4-bad  { color: #dc2626 !important; }
+body[data-theme="amber"] .pdash-day-session-stat { color: #92400e !important; }
+body[data-theme="amber"] .pdash-storage-lbl { color: #fbbf24 !important; }
+body[data-theme="amber"] .pdash-storage-bar { background: #fef3c7 !important; }
+body[data-theme="amber"] .pdash-prog-lbl { color: #92400e !important; }
+body[data-theme="amber"] .pdash-prog-trend.trend-up { color: #15803d !important; }
+body[data-theme="amber"] .pdash-prog-trend.trend-down { color: #dc2626 !important; }
+body[data-theme="amber"] .pdash-word-en { color: #451a03 !important; }
+body[data-theme="amber"] .pdash-word-vi { color: #92400e !important; }
+body[data-theme="amber"] .pdash-word-err { background: #fee2e2 !important; color: #dc2626 !important; }
+body[data-theme="amber"] .pdash-word-row { border-color: #fef3c7 !important; }
+body[data-theme="amber"] .pdash-day-session-row { border-color: #fef3c7 !important; }
+body[data-theme="amber"] .pdash-rec { color: #451a03 !important; }
+body[data-theme="amber"] .pdash-stat-lbl { color: #fbbf24 !important; }
+body[data-theme="amber"] .pdash-sw-row { border-color: #fef3c7 !important; }
+body[data-theme="amber"] .cdlg-cancel { background: #fef3c7 !important; color: #92400e !important; }
+body[data-theme="amber"] .cdlg-cancel:hover { background: #fde68a !important; }
+body[data-theme="amber"] .parent-pin-title { color: #78350f !important; }
+body[data-theme="amber"] .parent-pin-sub { color: #92400e !important; }
+body[data-theme="amber"] .pin-key { background: #fffbeb !important; color: #78350f !important; }
+body[data-theme="amber"] .pin-key:hover { background: #fef3c7 !important; }
+body[data-theme="amber"] .custom-dialog-box { background: #fffbeb !important; }
+body[data-theme="amber"] .custom-dialog-title { color: #78350f !important; }
+body[data-theme="amber"] .custom-dialog-body { color: #92400e !important; }
+
+/* 🌐 Sky (default) - explicit overrides to ensure correctness */
+body:not([data-theme]), body[data-theme="sky"] {
+    /* Sky uses default CSS values, no overrides needed */
+}
+body[data-theme="sky"] .pdash-sw-h4-good { color: #16a34a !important; }
+body[data-theme="sky"] .pdash-sw-h4-bad  { color: #dc2626 !important; }
+
+/* ── 🎨 Theme Modal UI ───────────────────────────────── */
+#em-theme-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+}
+#em-theme-modal-overlay.open { display: flex; }
+#em-theme-modal {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 24px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    animation: themeModalIn 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes themeModalIn {
+    from { opacity:0; transform: scale(0.85) translateY(10px); }
+    to   { opacity:1; transform: scale(1) translateY(0); }
+}
+body[data-theme="midnight"] #em-theme-modal {
+    background: #1e293b;
+    border: 1px solid #334155;
+}
+#em-theme-modal h3 {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+    color: #0f172a;
+}
+body[data-theme="midnight"] #em-theme-modal h3 { color: #e2e8f0; }
+#em-theme-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+}
+.em-theme-swatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 8px;
+    border-radius: 16px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1);
+    background: #f8fafc;
+}
+body[data-theme="midnight"] .em-theme-swatch { background: #0f172a; }
+.em-theme-swatch:hover { transform: scale(1.06); box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
+.em-theme-swatch.active {
+    border-color: currentColor;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    transform: scale(1.04);
+}
+.em-theme-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+.em-theme-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #475569;
+    text-align: center;
+}
+body[data-theme="midnight"] .em-theme-label { color: #94a3b8; }
+.em-theme-swatch.active .em-theme-label { font-weight: 800; }
+#em-theme-close-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 12px;
+    background: #0284c7;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+#em-theme-close-btn:hover { background: #0369a1; }
+/* Sky theme (explicit) */
+body[data-theme="sky"] #em-theme-close-btn { background: #0284c7; color: #fff; }
+body[data-theme="sky"] #em-theme-close-btn:hover { background: #0369a1; }
+/* Emerald */
+body[data-theme="emerald"] #em-theme-close-btn { background: #059669; color: #fff; }
+body[data-theme="emerald"] #em-theme-close-btn:hover { background: #047857; }
+/* Violet */
+body[data-theme="violet"] #em-theme-close-btn { background: #7c3aed; color: #fff; }
+body[data-theme="violet"] #em-theme-close-btn:hover { background: #6d28d9; }
+/* Rose */
+body[data-theme="rose"] #em-theme-close-btn { background: #e11d48; color: #fff; }
+body[data-theme="rose"] #em-theme-close-btn:hover { background: #be123c; }
+/* Midnight */
+body[data-theme="midnight"] #em-theme-close-btn { background: #334155; color: #94a3b8; }
+body[data-theme="midnight"] #em-theme-close-btn:hover { background: #475569; }
+/* Amber */
+body[data-theme="amber"] #em-theme-close-btn { background: #d97706; color: #fff; }
+body[data-theme="amber"] #em-theme-close-btn:hover { background: #b45309; }
+
+/* ── 💾 Data Import / Export Modal (6-Theme Adaptive) ────── */
+#dataSyncModal, #dsConfirmOverlay {
+    --ds-grad: linear-gradient(135deg, #0284c7, #38bdf8);
+    --ds-primary: #0284c7;
+    --ds-primary-dark: #0369a1;
+    --ds-tint: #f0f9ff;
+    --ds-tint-2: #e0f2fe;
+    --ds-border: #bae6fd;
+    --ds-border-strong: #7dd3fc;
+    --ds-text-deep: #0369a1;
+    --ds-shadow: rgba(2, 132, 199, 0.22);
+}
+body[data-theme="emerald"] #dataSyncModal,
+body[data-theme="emerald"] #dsConfirmOverlay {
+    --ds-grad: linear-gradient(135deg, #059669, #34d399);
+    --ds-primary: #059669;
+    --ds-primary-dark: #047857;
+    --ds-tint: #f0fdf4;
+    --ds-tint-2: #d1fae5;
+    --ds-border: #bbf7d0;
+    --ds-border-strong: #6ee7b7;
+    --ds-text-deep: #065f46;
+    --ds-shadow: rgba(5, 150, 105, 0.22);
+}
+body[data-theme="violet"] #dataSyncModal,
+body[data-theme="violet"] #dsConfirmOverlay {
+    --ds-grad: linear-gradient(135deg, #7c3aed, #a855f7);
+    --ds-primary: #7c3aed;
+    --ds-primary-dark: #5b21b6;
+    --ds-tint: #f5f3ff;
+    --ds-tint-2: #ede9fe;
+    --ds-border: #ddd6fe;
+    --ds-border-strong: #c4b5fd;
+    --ds-text-deep: #4c1d95;
+    --ds-shadow: rgba(124, 58, 237, 0.22);
+}
+body[data-theme="rose"] #dataSyncModal,
+body[data-theme="rose"] #dsConfirmOverlay {
+    --ds-grad: linear-gradient(135deg, #e11d48, #fb7185);
+    --ds-primary: #e11d48;
+    --ds-primary-dark: #9f1239;
+    --ds-tint: #fff1f2;
+    --ds-tint-2: #ffe4e6;
+    --ds-border: #fecdd3;
+    --ds-border-strong: #fda4af;
+    --ds-text-deep: #881337;
+    --ds-shadow: rgba(225, 29, 72, 0.22);
+}
+body[data-theme="amber"] #dataSyncModal,
+body[data-theme="amber"] #dsConfirmOverlay {
+    --ds-grad: linear-gradient(135deg, #d97706, #f59e0b);
+    --ds-primary: #d97706;
+    --ds-primary-dark: #92400e;
+    --ds-tint: #fffbeb;
+    --ds-tint-2: #fef3c7;
+    --ds-border: #fde68a;
+    --ds-border-strong: #fcd34d;
+    --ds-text-deep: #78350f;
+    --ds-shadow: rgba(217, 119, 6, 0.22);
+}
+body[data-theme="midnight"] #dataSyncModal,
+body[data-theme="midnight"] #dsConfirmOverlay {
+    --ds-grad: linear-gradient(135deg, #0284c7, #38bdf8);
+    --ds-primary: #38bdf8;
+    --ds-primary-dark: #0284c7;
+    --ds-shadow: rgba(2, 132, 199, 0.35);
+}
+
+#dataSyncModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 99990;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+}
+.ds-panel {
+    background: #ffffff;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    border-radius: 22px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: slideUp 0.25s ease-out;
+}
+.ds-header {
+    background: var(--ds-grad);
+    color: #ffffff;
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+.ds-title { font-size: 1.08rem; font-weight: 800; margin: 0; line-height: 1.25; }
+.ds-subtitle { font-size: 0.74rem; opacity: 0.92; margin-top: 2px; font-weight: 600; }
+.ds-close-btn {
+    background: rgba(255, 255, 255, 0.22);
+    border: none;
+    color: #ffffff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s;
+}
+.ds-close-btn:hover { background: rgba(255, 255, 255, 0.35); }
+.ds-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--ds-tint);
+    border-bottom: 1px solid var(--ds-border);
+    flex-shrink: 0;
+}
+.ds-tab-btn {
+    flex: 1;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--ds-border);
+    background: #ffffff;
+    color: var(--ds-primary-dark);
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s;
+}
+.ds-tab-btn:hover:not(.active) { background: var(--ds-tint-2); }
+.ds-tab-btn.active {
+    background: var(--ds-primary);
+    border-color: var(--ds-primary);
+    color: #ffffff;
+    box-shadow: 0 4px 12px var(--ds-shadow);
+}
+.ds-body {
+    padding: 14px 16px;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+.ds-summary-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--ds-tint);
+    border: 1.5px solid var(--ds-border-strong);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ds-text-deep);
+}
+.ds-master-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--ds-tint);
+    border: 1.5px solid var(--ds-border);
+    border-radius: 12px;
+    padding: 8px 12px;
+}
+.ds-check-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--ds-text-deep);
+    user-select: none;
+}
+.ds-check-label input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--ds-primary);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.ds-mini-btn {
+    background: #ffffff;
+    border: 1.5px solid var(--ds-primary);
+    color: var(--ds-primary);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+.ds-mini-btn:hover { background: var(--ds-tint-2); }
+.ds-groups-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.ds-group-card {
+    border: 1.5px solid var(--ds-border);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #ffffff;
+}
+.ds-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--ds-tint);
+    border-bottom: 1px solid var(--ds-border);
+}
+.ds-group-head.collapsed { border-bottom: none; }
+.ds-group-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+}
+.ds-group-title-wrap input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--ds-primary);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.ds-group-name {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--ds-text-deep);
+}
+.ds-group-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+.ds-count-pill {
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #475569;
+}
+.ds-count-pill.has-selected {
+    background: var(--ds-tint-2);
+    color: var(--ds-primary-dark);
+}
+.ds-collapse-btn {
+    background: none;
+    border: none;
+    color: var(--ds-primary-dark);
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+.ds-collapse-btn:hover { background: var(--ds-tint-2); }
+.ds-group-items {
+    display: flex;
+    flex-direction: column;
+}
+.ds-group-items.collapsed { display: none; }
+.ds-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px 8px 16px;
+    border-top: 1px solid var(--ds-tint-2);
+    cursor: pointer;
+    transition: background 0.12s;
+}
+.ds-item-row:first-child { border-top: none; }
+.ds-item-row:hover:not(.disabled) { background: var(--ds-tint); }
+.ds-item-row.disabled { opacity: 0.55; cursor: not-allowed; }
+.ds-item-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+}
+.ds-item-left input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--ds-primary);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.ds-item-row.disabled input[type="checkbox"] { cursor: not-allowed; }
+.ds-item-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #334155;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.ds-item-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    flex-shrink: 0;
+    max-width: 48%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.ds-item-badge.empty {
+    background: #f1f5f9;
+    color: #94a3b8;
+    border-color: #e2e8f0;
+}
+.ds-item-badge.overwrite {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #fde68a;
+}
+.ds-dropzone {
+    border: 2.5px dashed var(--ds-border-strong);
+    border-radius: 16px;
+    padding: 22px 14px;
+    text-align: center;
+    background: var(--ds-tint);
+    color: var(--ds-text-deep);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.ds-dropzone:hover, .ds-dropzone.dragover {
+    background: var(--ds-tint-2);
+    border-color: var(--ds-primary);
+    transform: translateY(-1px);
+}
+.ds-file-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: var(--ds-tint);
+    border: 1.5px solid var(--ds-border-strong);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.78rem;
+    color: var(--ds-text-deep);
+}
+.ds-import-mode-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+.ds-mode-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 8px 10px;
+    border: 1.5px solid var(--ds-border);
+    border-radius: 12px;
+    cursor: pointer;
+    background: #ffffff;
+    font-size: 0.75rem;
+    transition: all 0.15s;
+}
+.ds-mode-option.selected {
+    border-color: var(--ds-primary);
+    background: var(--ds-tint);
+    color: var(--ds-text-deep);
+}
+.ds-mode-option input { margin-top: 2px; accent-color: var(--ds-primary); }
+.ds-alert {
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.45;
+    display: none;
+}
+.ds-alert.error { display: block; background: #fef2f2; border: 1.5px solid #fecaca; color: #b91c1c; }
+.ds-alert.success { display: block; background: #f0fdf4; border: 1.5px solid #bbf7d0; color: #15803d; }
+.ds-footer {
+    padding: 12px 16px;
+    background: var(--ds-tint);
+    border-top: 1px solid var(--ds-border);
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    align-items: center;
+    flex-shrink: 0;
+}
+.ds-btn-primary {
+    flex: 1;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 12px;
+    background: var(--ds-grad);
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px var(--ds-shadow);
+    transition: all 0.18s;
+}
+.ds-btn-primary:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+.ds-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+.ds-btn-secondary {
+    padding: 11px 18px;
+    border: 1.5px solid var(--ds-border);
+    border-radius: 12px;
+    background: #ffffff;
+    color: var(--ds-primary-dark);
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+.ds-btn-secondary:hover { background: var(--ds-tint-2); }
+#dsConfirmOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    z-index: 100010;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+#dsConfirmOverlay .cdlg-confirm {
+    background: var(--ds-primary);
+}
+#dsConfirmOverlay .cdlg-confirm:hover {
+    background: var(--ds-primary-dark);
+}
+
+/* Midnight theme support for Data Sync modal */
+body[data-theme="midnight"] .ds-panel { background: #1e293b !important; color: #e2e8f0 !important; border: 1px solid #334155; }
+body[data-theme="midnight"] .ds-header { background: linear-gradient(135deg, #0f172a, #1e3a5f) !important; border-bottom: 1px solid #334155; }
+body[data-theme="midnight"] .ds-tabs,
+body[data-theme="midnight"] .ds-footer { background: #0f172a !important; border-color: #334155 !important; }
+body[data-theme="midnight"] .ds-tab-btn { background: #1e293b !important; border-color: #334155 !important; color: #94a3b8 !important; }
+body[data-theme="midnight"] .ds-tab-btn:hover:not(.active) { background: #1e3a5f !important; color: #e2e8f0 !important; }
+body[data-theme="midnight"] .ds-tab-btn.active { background: #0284c7 !important; border-color: #38bdf8 !important; color: #ffffff !important; }
+body[data-theme="midnight"] .ds-summary-bar { background: #0f2a40 !important; border-color: #1e3a5f !important; color: #7dd3fc !important; }
+body[data-theme="midnight"] .ds-master-bar,
+body[data-theme="midnight"] .ds-group-card,
+body[data-theme="midnight"] .ds-mode-option { background: #0f172a !important; border-color: #334155 !important; color: #e2e8f0 !important; }
+body[data-theme="midnight"] .ds-mode-option.selected { background: #0f2a40 !important; border-color: #38bdf8 !important; color: #e2e8f0 !important; }
+body[data-theme="midnight"] .ds-group-head { background: #162235 !important; border-color: #334155 !important; }
+body[data-theme="midnight"] .ds-group-name,
+body[data-theme="midnight"] .ds-check-label { color: #e2e8f0 !important; }
+body[data-theme="midnight"] .ds-collapse-btn { color: #94a3b8 !important; }
+body[data-theme="midnight"] .ds-collapse-btn:hover { background: #1e3a5f !important; color: #38bdf8 !important; }
+body[data-theme="midnight"] .ds-item-row { border-color: #1e293b !important; }
+body[data-theme="midnight"] .ds-item-row:hover:not(.disabled) { background: #162235 !important; }
+body[data-theme="midnight"] .ds-item-label { color: #cbd5e1 !important; }
+body[data-theme="midnight"] .ds-item-badge { background: #052e16 !important; color: #86efac !important; border-color: #166534 !important; }
+body[data-theme="midnight"] .ds-item-badge.empty { background: #1e293b !important; color: #64748b !important; border-color: #334155 !important; }
+body[data-theme="midnight"] .ds-item-badge.overwrite { background: #451a03 !important; color: #fcd34d !important; border-color: #92400e !important; }
+body[data-theme="midnight"] .ds-count-pill { background: #1e293b !important; color: #94a3b8 !important; }
+body[data-theme="midnight"] .ds-count-pill.has-selected { background: #0f2a40 !important; color: #38bdf8 !important; }
+body[data-theme="midnight"] .ds-dropzone { background: #0f2240 !important; border-color: #38bdf8 !important; color: #e2e8f0 !important; }
+body[data-theme="midnight"] .ds-dropzone:hover,
+body[data-theme="midnight"] .ds-dropzone.dragover { background: #1e3a5f !important; }
+body[data-theme="midnight"] .ds-file-card { background: #0f2a40 !important; border-color: #1e3a5f !important; color: #bae6fd !important; }
+body[data-theme="midnight"] .ds-mini-btn,
+body[data-theme="midnight"] .ds-btn-secondary { background: #1e293b !important; border-color: #334155 !important; color: #cbd5e1 !important; }
+body[data-theme="midnight"] .ds-mini-btn:hover,
+body[data-theme="midnight"] .ds-btn-secondary:hover { background: #1e3a5f !important; color: #38bdf8 !important; }
+body[data-theme="midnight"] .ds-btn-primary { background: linear-gradient(135deg, #0284c7, #38bdf8) !important; }
+body[data-theme="midnight"] #dsConfirmOverlay .cdlg-confirm { background: #0284c7 !important; }
+body[data-theme="midnight"] #dsConfirmOverlay .cdlg-confirm:hover { background: #0369a1 !important; }
+body[data-theme="midnight"] .ds-alert.error { background: #450a0a !important; border-color: #991b1b !important; color: #fecaca !important; }
+body[data-theme="midnight"] .ds-alert.success { background: #052e16 !important; border-color: #166534 !important; color: #bbf7d0 !important; }
+</style>
+
 
 <!-- Embedded Data: data/grammar/prea1_starters_grammar.js -->
 <script>
@@ -270482,7 +271892,7 @@ window.grammarData['B1'] = {
 <header>
     <h1 style="margin:0; font-size:1.6rem; font-weight:800; color:#0f172a; display:flex; align-items:center; gap:8px;">
         🎓 English Master
-        <span style="background: linear-gradient(135deg, #0284c7, #2563eb); color: #ffffff; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.5px; box-shadow: 0 2px 6px rgba(2,132,199,0.25);">3.5.3</span>
+        <span style="background: linear-gradient(135deg, #0284c7, #2563eb); color: #ffffff; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.5px; box-shadow: 0 2px 6px rgba(2,132,199,0.25);">3.5.4</span>
     </h1>
     <div class="subtitle">Tích hợp Nghe, Nói, Đọc, Viết với 15,000+ từ vựng chuẩn CEFR quốc tế & IELTS Academic</div>
 </header>
@@ -270510,7 +271920,43 @@ window.grammarData['B1'] = {
     <button class="mode-btn" style="border-color:#16a34a; color:#16a34a;" onclick="showDashboard()">📊 Bảng Kết Quả</button>
     <button class="mode-btn" style="border-color:#8b5cf6; color:#8b5cf6;" onclick="showVoiceSettingsModal()">⚙️ Giọng Đọc</button>
     <button class="mode-btn" id="btnParentDash" style="border-color:#6366f1; color:#6366f1; font-weight:800;" onclick="showParentPin()">📊 Theo Dõi Học Tập</button>
+    <button class="mode-btn" id="btn-theme-switcher" style="border-color:#dc2626; color:#dc2626; font-weight:800;" onclick="showThemeModal()">🎨 Giao Diện</button>
+    <button class="mode-btn" id="btnDataSync" style="border-color:#0d9488; color:#0d9488; font-weight:800;" onclick="showDataSyncModal()">💾 Import / Export</button>
     <button class="mode-btn" style="border-color:#ec4899; color:#ec4899;" onclick="showAboutModal()">ℹ️ About</button>
+</div>
+
+<!-- 🎨 Theme Picker Modal -->
+<div id="em-theme-modal-overlay" onclick="if(event.target===this)closeThemeModal()">
+    <div id="em-theme-modal">
+        <h3>🎨 Chọn Giao Diện</h3>
+        <div id="em-theme-grid">
+            <div class="em-theme-swatch" id="em-swatch-sky" onclick="setTheme('sky')">
+                <div class="em-theme-dot" style="background:linear-gradient(135deg,#0284c7,#38bdf8);">☁️</div>
+                <div class="em-theme-label">Sky Blue</div>
+            </div>
+            <div class="em-theme-swatch" id="em-swatch-emerald" onclick="setTheme('emerald')">
+                <div class="em-theme-dot" style="background:linear-gradient(135deg,#059669,#6ee7b7);">🌿</div>
+                <div class="em-theme-label">Emerald</div>
+            </div>
+            <div class="em-theme-swatch" id="em-swatch-violet" onclick="setTheme('violet')">
+                <div class="em-theme-dot" style="background:linear-gradient(135deg,#7c3aed,#c4b5fd);">💜</div>
+                <div class="em-theme-label">Violet</div>
+            </div>
+            <div class="em-theme-swatch" id="em-swatch-rose" onclick="setTheme('rose')">
+                <div class="em-theme-dot" style="background:linear-gradient(135deg,#e11d48,#fda4af);">🌸</div>
+                <div class="em-theme-label">Rose</div>
+            </div>
+            <div class="em-theme-swatch" id="em-swatch-midnight" onclick="setTheme('midnight')">
+                <div class="em-theme-dot" style="background:linear-gradient(135deg,#0f172a,#334155);">🌙</div>
+                <div class="em-theme-label">Midnight</div>
+            </div>
+            <div class="em-theme-swatch" id="em-swatch-amber" onclick="setTheme('amber')">
+                <div class="em-theme-dot" style="background:linear-gradient(135deg,#d97706,#fcd34d);">🍂</div>
+                <div class="em-theme-label">Amber</div>
+            </div>
+        </div>
+        <button id="em-theme-close-btn" onclick="closeThemeModal()">✓ Đóng</button>
+    </div>
 </div>
 
 
@@ -291170,8 +292616,9 @@ function markCard(e, isEasy) {
     e.stopPropagation();
     const item = currentCardList[currentIndex];
     if (!isEasy) { addWeakWord(item); currentCardList.push(item); if (item) trackWordError(item); } else { removeWeakWord(item); }
-    logFlashcardView(isEasy);
-    if (currentIndex < currentCardList.length - 1) { nextCard(); } else { loadCard(); }
+    logFlashcardView(isEasy);  // Log TRƯỚC khi chuyển thẻ
+    // Di chuyển thẳng (không qua nextCard để tránh logFlashcardView gọi 2 lần)
+    if (currentIndex < currentCardList.length - 1) { currentIndex++; loadCard(); } else { loadCard(); }
 }
 
 function addWeakWord(item) {
@@ -293403,6 +294850,11 @@ function finishMockExam() {
     if (typeof flushSessionLog === 'function') flushSessionLog();
     totalAnswered += 15;
     correctAnswers += totalCorrectInExam;
+    // Log 15 câu mock exam vào session_log để dashboard đếm đúng (answered, catStats, daysActive)
+    // Dùng _lastFlushedAnswered snapshot sau flush để delta = 15 câu mock exam
+    _lastFlushedAnswered = totalAnswered - 15;
+    _lastFlushedCorrect  = correctAnswers - totalCorrectInExam;
+    if (typeof flushSessionLog === 'function') flushSessionLog();
 
     saveUserData();
     updateStats();
@@ -293853,6 +295305,9 @@ window.onload = () => {
     updateStats();
     updateWeakCategory();
     updateFavoriteCategory();
+
+    // 🎨 Áp dụng theme đã lưu
+    initTheme();
 };
 
 // Flush khi user đóng tab / refresh — không để mất thời gian học
@@ -294209,8 +295664,8 @@ window.addEventListener('beforeunload', () => {
                 <div>
                     <h3 style="margin:0; font-size:1.25rem; font-weight:800; color:#0f172a; line-height:1.2;">English Master</h3>
                     <div style="display:flex; align-items:center; gap:6px; margin-top:4px;">
-                        <span style="background:#fce7f3; color:#be185d; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:12px;">3.5.3</span>
-                        <span style="color:#64748b; font-size:0.75rem; font-weight:600;">📅 Nov 2026</span>
+                        <span style="background:#fce7f3; color:#be185d; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:12px;">3.5.4</span>
+                        <span style="color:#64748b; font-size:0.75rem; font-weight:600;">📅 Dec 2026</span>
                     </div>
                 </div>
             </div>
@@ -294318,6 +295773,19 @@ window.addEventListener('beforeunload', () => {
             </div>
             
             <div style="max-height:180px; overflow-y:auto; padding-right:4px; display:flex; flex-direction:column; gap:10px;">
+
+                <!-- Version 3.5.4 -->
+                <div style="border-left: 3px solid #6366f1; padding-left: 10px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-weight:800; font-size:0.82rem; color:#0f172a;">3.5.4 — Enhance application with advanced features</span>
+                        <span style="font-size:0.72rem; color:#94a3b8; font-weight:600;">12/2026</span>
+                    </div>
+                    <ul style="margin:4px 0 0 0; padding-left:16px; font-size:0.78rem; color:#475569; line-height:1.4;">
+                        <li>🎨 Mở rộng tùy chỉnh Giao diện (Themes) với 6 bộ màu sắc mới: Sky (Xanh da trời), Emerald (Xanh ngọc lục bảo), Violet (Tím mộng mơ), Rose (Hồng quyến rũ), Midnight (Tối huyền bí), Amber (Vàng hổ phách).</li>
+                        <li>💾 Import/Export dữ liệu ứng dụng: Sao lưu & khôi phục dữ liệu theo từng nhóm hoặc tất cả.</li>
+                        <li>✨ Bổ sung và tối ưu hóa các tính năng nâng cao giúp cải thiện hiệu suất ứng dụng.</li>
+                    </ul>
+                </div>
 
                 <!-- Version 3.5.3 -->
                 <div style="border-left: 3px solid #06b6d4; padding-left: 10px;">
@@ -294503,7 +295971,7 @@ window.addEventListener('beforeunload', () => {
           </div>
           <div class="pdash-stat-card">
             <div class="pdash-stat-val" id="pdTodayQ">0</div>
-            <div class="pdash-stat-lbl">📝 Thẻ/Câu đã làm</div>
+            <div class="pdash-stat-lbl">📝 Thẻ + Quiz hôm nay</div>
           </div>
           <div class="pdash-stat-card">
             <div class="pdash-stat-val" id="pdTodayAcc">—</div>
@@ -294532,12 +296000,12 @@ window.addEventListener('beforeunload', () => {
         <div class="pdash-section-title">🏅 Phân Tích Theo Chủ Đề</div>
         <div class="pdash-sw-grid">
           <div class="pdash-sw-card">
-            <h4 style="color:#16a34a;">💪 Chủ Đề Mạnh</h4>
-            <div id="pdStrongCats"><div style="color:#94a3b8; font-size:0.72rem;">Chưa có dữ liệu</div></div>
+            <h4 class="pdash-sw-h4-good">💪 Chủ Đề Mạnh</h4>
+            <div id="pdStrongCats"><div class="pdash-placeholder">Chưa có dữ liệu</div></div>
           </div>
           <div class="pdash-sw-card">
-            <h4 style="color:#dc2626;">⚠️ Cần Cải Thiện</h4>
-            <div id="pdWeakCats"><div style="color:#94a3b8; font-size:0.72rem;">Chưa có dữ liệu</div></div>
+            <h4 class="pdash-sw-h4-bad">⚠️ Cần Cải Thiện</h4>
+            <div id="pdWeakCats"><div class="pdash-placeholder">Chưa có dữ liệu</div></div>
           </div>
         </div>
       </div>
@@ -294545,7 +296013,7 @@ window.addEventListener('beforeunload', () => {
       <!-- Top 10 từ hay sai -->
       <div class="pdash-section">
         <div class="pdash-section-title">📋 Từ Hay Sai Nhất (Top 10)</div>
-        <div id="pdWordErrors"><div style="color:#94a3b8; font-size:0.75rem; padding:4px 0;">Chưa có dữ liệu — hãy làm quiz để xem thống kê.</div></div>
+        <div id="pdWordErrors"><div class="pdash-placeholder" style="padding:4px 0;">Chưa có dữ liệu — hãy làm quiz để xem thống kê.</div></div>
       </div>
 
       <!-- Từ đã học hôm nay (Thẻ Học) -->
@@ -294567,7 +296035,7 @@ window.addEventListener('beforeunload', () => {
           <div id="pdStorageLbl" class="pdash-storage-lbl"></div>
         </div>
         <div class="pdash-storage-bar"><div class="pdash-storage-fill" id="pdStorageFill" style="width:0%"></div></div>
-        <div class="pdash-storage-lbl" style="text-align:left; margin-top:3px; font-size:0.62rem; color:#cbd5e1;">Tự động xóa dữ liệu cũ hơn 60 ngày. Nhấn Reset để xóa trình độ này.</div>
+        <div class="pdash-storage-lbl" style="text-align:left; margin-top:3px; font-size:0.62rem;">Tự động xóa dữ liệu cũ hơn 60 ngày. Nhấn Reset để xóa trình độ này.</div>
       </div>
 
     </div>
@@ -294617,6 +296085,97 @@ window.addEventListener('beforeunload', () => {
 </div>
 <!-- Toast notification -->
 <div id="parentToast"></div>
+
+<!-- 💾 DATA IMPORT / EXPORT MODAL -->
+<div id="dataSyncModal" onclick="if(event.target===this)closeDataSyncModal()">
+  <div class="ds-panel" role="dialog" aria-modal="true" aria-labelledby="dsModalTitle">
+    <div class="ds-header">
+      <div>
+        <h3 class="ds-title" id="dsModalTitle">💾 Import/Export Dữ Liệu Ứng Dụng</h3>
+        <div class="ds-subtitle">Sao lưu &amp; khôi phục dữ liệu theo từng nhóm hoặc tất cả</div>
+      </div>
+      <button class="ds-close-btn" onclick="closeDataSyncModal()" aria-label="Đóng">✕</button>
+    </div>
+
+    <div class="ds-tabs">
+      <button class="ds-tab-btn active" id="dsTabExport" onclick="switchDataSyncTab('export')">📤 Export (Xuất Dữ Liệu)</button>
+      <button class="ds-tab-btn" id="dsTabImport" onclick="switchDataSyncTab('import')">📥 Import (Nhập Dữ Liệu)</button>
+    </div>
+
+    <div class="ds-body" id="dsModalBody">
+      <!-- Export View -->
+      <div id="dsExportView" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="ds-summary-bar" id="dsExportSummary"></div>
+        <div class="ds-master-bar">
+          <label class="ds-check-label">
+            <input type="checkbox" id="dsExportAllChk" onchange="toggleAllDataSyncItems('export', this.checked)">
+            <span>Chọn tất cả (ALL Items)</span>
+          </label>
+          <button type="button" class="ds-mini-btn" onclick="selectNonEmptyExportItems()">✨ Chỉ chọn mục có dữ liệu</button>
+        </div>
+        <div class="ds-groups-list" id="dsExportGroups"></div>
+      </div>
+
+      <!-- Import View -->
+      <div id="dsImportView" style="display:none; flex-direction:column; gap:10px;">
+        <input type="file" id="dsImportFileInput" accept=".json,application/json" style="display:none;" onchange="handleImportFileSelected(event)">
+        <div class="ds-dropzone" id="dsDropzone" onclick="document.getElementById('dsImportFileInput').click()">
+          <div style="font-size:2rem; margin-bottom:4px;">📂</div>
+          <div style="font-weight:800; font-size:0.88rem; margin-bottom:2px;">Chọn tệp backup (.json) hoặc kéo thả vào đây</div>
+          <div style="font-size:0.74rem; opacity:0.8;">Hỗ trợ tệp sao lưu được xuất từ English Master</div>
+        </div>
+
+        <div id="dsImportLoadedSection" style="display:none; flex-direction:column; gap:10px;">
+          <div class="ds-file-card" id="dsImportFileInfo"></div>
+          <div class="ds-import-mode-row">
+            <label class="ds-mode-option selected" id="dsModeReplaceOpt" onclick="setDataSyncImportMode('replace')">
+              <input type="radio" name="dsImportMode" value="replace" checked>
+              <div>
+                <div style="font-weight:800;">🔄 Ghi đè (Replace)</div>
+                <div style="font-size:0.68rem; opacity:0.8; margin-top:2px;">Thay thế mục đã chọn bằng dữ liệu từ tệp</div>
+              </div>
+            </label>
+            <label class="ds-mode-option" id="dsModeMergeOpt" onclick="setDataSyncImportMode('merge')">
+              <input type="radio" name="dsImportMode" value="merge">
+              <div>
+                <div style="font-weight:800;">🔀 Gộp thông minh (Merge)</div>
+                <div style="font-size:0.68rem; opacity:0.8; margin-top:2px;">Kết hợp từ vựng, nhật ký &amp; giữ điểm cao hơn</div>
+              </div>
+            </label>
+          </div>
+          <div class="ds-master-bar">
+            <label class="ds-check-label">
+              <input type="checkbox" id="dsImportAllChk" onchange="toggleAllDataSyncItems('import', this.checked)">
+              <span>Chọn tất cả (ALL Items)</span>
+            </label>
+            <span id="dsImportSelectionSummary" style="font-size:0.74rem; font-weight:700; opacity:0.85;"></span>
+          </div>
+          <div class="ds-groups-list" id="dsImportGroups"></div>
+        </div>
+      </div>
+
+      <div class="ds-alert" id="dsAlertBox"></div>
+    </div>
+
+    <div class="ds-footer">
+      <button type="button" class="ds-btn-secondary" onclick="closeDataSyncModal()">Đóng</button>
+      <button type="button" class="ds-btn-primary" id="dsActionBtn" onclick="executeDataSyncAction()">📥 Tải File Backup (.json)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Import Overlay -->
+<div id="dsConfirmOverlay" onclick="if(event.target===this)closeDsConfirm()">
+  <div class="custom-dialog-box" style="max-width:380px;">
+    <div class="custom-dialog-icon" id="dsConfirmIcon">📥</div>
+    <div class="custom-dialog-title" id="dsConfirmTitle">Xác Nhận Nhập Dữ Liệu</div>
+    <div class="custom-dialog-body" id="dsConfirmBody"></div>
+    <div class="custom-dialog-btns">
+      <button type="button" class="cdlg-btn cdlg-cancel" onclick="closeDsConfirm()">Hủy</button>
+      <button type="button" class="cdlg-btn cdlg-confirm" onclick="confirmExecuteImport()">Xác Nhận Nhập</button>
+    </div>
+  </div>
+</div>
 </body>
 <script>
 // ══════════════════════════════════════════════════════════════
@@ -294960,6 +296519,21 @@ function newPinDel() {
     }
 }
 
+// ── Theme Accent Helper ─────────────────────────────────────
+// Trả về bộ màu accent phù hợp với theme đang active
+function _pdThemeAccent() {
+    const theme = document.body.getAttribute('data-theme') || 'sky';
+    const palettes = {
+        sky:        { primary:'#6366f1', dark:'#4338ca',   light:'#eef2ff',   mid:'#c7d2fe', bar1:'#818cf8', bar2:'#6366f1', barToday1:'#a78bfa', barToday2:'#7c3aed', barFc:'#c4b5fd', text:'#3730a3',  accent:'#6366f1', sub:'#4338ca',  gridLine:'#e2e8f0', axisLabel:'#94a3b8', baseLine:'#cbd5e1', barEmpty:'#e2e8f0' },
+        emerald:    { primary:'#059669', dark:'#047857',   light:'#d1fae5',   mid:'#a7f3d0', bar1:'#34d399', bar2:'#059669', barToday1:'#6ee7b7', barToday2:'#047857', barFc:'#a7f3d0', text:'#065f46',  accent:'#059669', sub:'#047857',  gridLine:'#d1fae5', axisLabel:'#6ee7b7', baseLine:'#a7f3d0', barEmpty:'#d1fae5' },
+        violet:     { primary:'#7c3aed', dark:'#5b21b6',   light:'#ede9fe',   mid:'#ddd6fe', bar1:'#a78bfa', bar2:'#7c3aed', barToday1:'#c4b5fd', barToday2:'#5b21b6', barFc:'#ddd6fe', text:'#4c1d95',  accent:'#7c3aed', sub:'#5b21b6',  gridLine:'#ede9fe', axisLabel:'#a78bfa', baseLine:'#ddd6fe', barEmpty:'#ede9fe' },
+        rose:       { primary:'#e11d48', dark:'#9f1239',   light:'#ffe4e6',   mid:'#fecdd3', bar1:'#fb7185', bar2:'#e11d48', barToday1:'#fda4af', barToday2:'#9f1239', barFc:'#fecdd3', text:'#881337',  accent:'#e11d48', sub:'#9f1239',  gridLine:'#ffe4e6', axisLabel:'#fda4af', baseLine:'#fecdd3', barEmpty:'#ffe4e6' },
+        midnight:   { primary:'#38bdf8', dark:'#0284c7',   light:'#0f2a40',   mid:'#1e3a5f', bar1:'#60a5fa', bar2:'#2563eb', barToday1:'#7dd3fc', barToday2:'#0284c7', barFc:'#334155', text:'#e2e8f0',  accent:'#38bdf8', sub:'#94a3b8',  gridLine:'#1e3a5f', axisLabel:'#64748b', baseLine:'#334155', barEmpty:'#1e293b' },
+        amber:      { primary:'#d97706', dark:'#92400e',   light:'#fef3c7',   mid:'#fde68a', bar1:'#fbbf24', bar2:'#d97706', barToday1:'#fcd34d', barToday2:'#b45309', barFc:'#fde68a', text:'#78350f',  accent:'#d97706', sub:'#92400e',  gridLine:'#fef3c7', axisLabel:'#fbbf24', baseLine:'#fde68a', barEmpty:'#fef3c7' },
+    };
+    return palettes[theme] || palettes.sky;
+}
+
 // ── Parent Dashboard Builder ─────────────────────────────────
 function showParentDashboard() {
     // Flush session hiện tại trước khi hiển thị để tính đủ thời gian
@@ -294996,23 +296570,32 @@ function buildParentDashboard() {
 
     // ── Today stats ─────────────────────────────────────────
     const todayEntries = log.filter(e => e.date === todayStr);
-    const todayAnswered = todayEntries.reduce((s, e) => s + e.answered, 0);
-    const todayCorrect  = todayEntries.reduce((s, e) => s + e.correct, 0);
+    const FC_MODES_TODAY = new Set(['flashcard', 'card']);
+    // Tổng thời gian: gồm cả flashcard (phản ánh thời gian học thực tế trong ngày)
     const todayDurSec   = todayEntries.reduce((s, e) => s + e.duration, 0);
     const todayMin      = Math.round(todayDurSec / 60);
+    // Số câu quiz hôm nay (CHỈ quiz, không tính flashcard để accuracy chính xác)
+    const todayQuizEntries = todayEntries.filter(e => !FC_MODES_TODAY.has(e.mode));
+    const todayAnswered = todayQuizEntries.reduce((s, e) => s + e.answered, 0);
+    const todayCorrect  = todayQuizEntries.reduce((s, e) => s + e.correct, 0);
     const todayAcc      = todayAnswered > 0 ? Math.round(todayCorrect / todayAnswered * 100) : null;
+    // Số thẻ flashcard hôm nay (từ em_fc_daily_* của ngày hôm nay)
+    // Đây là số từ THỰC SỰ đã xem (trackDailyFlashcard tự dedup trong ngày)
+    const fcKey  = 'em_fc_daily_' + activeLevel;
+    const fcData = JSON.parse(localStorage.getItem(fcKey) || '{}');
+    const fcTodayCount = (fcData[todayStr] || []).length;
+    // HUD "Thẻ/Câu": quiz + flashcard (từ nguồn chính xác: em_fc_daily, không dùng session_log FC)
+    const todayTotal = todayAnswered + fcTodayCount;
 
     const el_min = document.getElementById('pdTodayMin');
     const el_q   = document.getElementById('pdTodayQ');
     const el_acc = document.getElementById('pdTodayAcc');
     if (el_min) el_min.innerText = todayMin;
-    if (el_q)   el_q.innerText   = todayAnswered;
+    if (el_q)   el_q.innerText   = todayTotal;
     if (el_acc) el_acc.innerText  = todayAcc !== null ? `${todayAcc}%` : '—';
 
     // ── History bar chart (7 or 30 days) ────────────────────
-    // Declare fcData early so chart and detail can use it
-    const fcKey  = 'em_fc_daily_' + activeLevel;
-    const fcData = JSON.parse(localStorage.getItem(fcKey) || '{}');
+    // fcKey và fcData đã khai báo ở "Today stats" block phía trên — dùng lại ở đây
 
     window._pdLog    = log;
     window._pdFcData = fcData;
@@ -295020,8 +296603,11 @@ function buildParentDashboard() {
     buildHistoryChart(7);
     // ── Category analysis (last 14 days) ────────────────────
     const d14 = new Date(); d14.setDate(d14.getDate() - 14);
-    const d14Str = `${d14.getFullYear()}-${String(d14.getMonth()+1).padStart(2,'0')}-${String(d14.getDate()).padStart(2,'0')}`;
-    const recentLog = log.filter(e => e.date >= d14Str && e.answered > 0 && e.category);
+    const d14Str = _dateStr(d14);
+    // Loại bỏ flashcard mode: answered/correct của flashcard là Dễ/Khó (chủ quan)
+    // không cùng thang đo với quiz đúng/sai → không tính vào category accuracy
+    const FC_MODES_CAT = new Set(['flashcard', 'card']);
+    const recentLog = log.filter(e => e.date >= d14Str && e.answered > 0 && e.category && !FC_MODES_CAT.has(e.mode));
 
     const catStats = {};
     recentLog.forEach(e => {
@@ -295042,16 +296628,18 @@ function buildParentDashboard() {
 
     const noLogData = log.length === 0;
     if (el_strong) {
-        el_strong.innerHTML = noLogData ? '<div style="color:#94a3b8; font-size:0.72rem;">Chưa có dữ liệu ở trình độ này.</div>'
+        const _tc0 = _pdThemeAccent();
+        el_strong.innerHTML = noLogData ? `<div style="color:${_tc0.sub}; font-size:0.72rem;">Chưa có dữ liệu ở trình độ này.</div>`
             : strong.length > 0
                 ? strong.map(c => `<div class="pdash-sw-row"><span>${c.cat}</span><span class="pdash-acc acc-good">${c.acc}% ✅</span></div>`).join('')
-                : '<div style="color:#94a3b8; font-size:0.72rem;">Chưa đủ dữ liệu</div>';
+                : `<div style="color:${_tc0.sub}; font-size:0.72rem;">Chưa đủ dữ liệu</div>`;
     }
     if (el_weak) {
-        el_weak.innerHTML = noLogData ? '<div style="color:#94a3b8; font-size:0.72rem;">Chưa có dữ liệu ở trình độ này.</div>'
+        const _tc0b = _pdThemeAccent();
+        el_weak.innerHTML = noLogData ? `<div style="color:${_tc0b.sub}; font-size:0.72rem;">Chưa có dữ liệu ở trình độ này.</div>`
             : weak.length > 0
                 ? weak.map(c => `<div class="pdash-sw-row"><span>${c.cat}</span><span class="pdash-acc acc-bad">${c.acc}% ⚠️</span></div>`).join('')
-                : '<div style="color:#94a3b8; font-size:0.72rem;">Chưa có chủ đề yếu 👏</div>';
+                : `<div style="color:${_tc0b.sub}; font-size:0.72rem;">Chưa có chủ đề yếu 👏</div>`;
     }
 
     // ── Word errors top 10 (per-level) ──────────────────────────
@@ -295060,7 +296648,8 @@ function buildParentDashboard() {
     const el_words = document.getElementById('pdWordErrors');
     if (el_words) {
         if (errList.length === 0) {
-            el_words.innerHTML = '<div style="color:#94a3b8; font-size:0.75rem; padding:4px 0;">Chưa có dữ liệu — hãy làm quiz để xem thống kê.</div>';
+            const _tc1 = _pdThemeAccent();
+            el_words.innerHTML = `<div style="color:${_tc1.sub}; font-size:0.75rem; padding:4px 0;">Chưa có dữ liệu — hãy làm quiz để xem thống kê.</div>`;
         } else {
             el_words.innerHTML = errList.map((w, i) =>
                 `<div class="pdash-word-row">
@@ -295083,7 +296672,8 @@ function buildParentDashboard() {
     const el_fcToday = document.getElementById('pdFcToday');
     if (el_fcToday) {
         if (fcToday.length === 0) {
-            el_fcToday.innerHTML = '<div style="color:#94a3b8; font-size:0.75rem;">Chưa học thẻ nào hôm nay.</div>';
+            const _tc2 = _pdThemeAccent();
+            el_fcToday.innerHTML = `<div style="color:${_tc2.sub}; font-size:0.75rem;">Chưa học thẻ nào hôm nay.</div>`;
         } else {
             const MAX_SHOW = 15;
             const visibleChips = fcToday.slice(0, MAX_SHOW).map(w =>
@@ -295096,7 +296686,7 @@ function buildParentDashboard() {
                 ? `<button class="pdash-fc-toggle" id="fcExpandBtn" onclick="document.querySelectorAll('[data-fc-extra]').forEach(function(el){el.style.display='inline-flex'});document.getElementById('fcExpandBtn').style.display='none';">▼ Xem thêm ${fcToday.length - MAX_SHOW} từ nữa</button>`
                 : '';
             el_fcToday.innerHTML = `
-                <div style="font-size:0.72rem; color:#64748b; margin-bottom:4px;">Đã xem <strong style="color:#3730a3">${fcToday.length}</strong> từ. Bấm vào để nghe phát âm:</div>
+                <div style="font-size:0.72rem; color:${_pdThemeAccent().sub}; margin-bottom:4px;">Đã xem <strong style="color:${_pdThemeAccent().text}">${fcToday.length}</strong> từ. Bấm vào để nghe phát âm:</div>
                 <div class="pdash-fcwords-grid">${visibleChips}${hiddenChips}</div>
                 ${moreBtn}`;
         }
@@ -295104,25 +296694,36 @@ function buildParentDashboard() {
 
     // ── Progress Dashboard ────────────────────────────────────
     // Streak: consecutive study days
+    // Hôm nay (i=0) chưa học → bỏ qua (không tính vào streak, cũng không break)
+    // để vẫn hiển thị streak của những ngày trước liên tiếp.
+    // Từ i=1 trở đi: nếu không có dữ liệu → break (chuỗi đứt).
     let streak = 0;
     for (let i = 0; i < 60; i++) {
         const dd = new Date(); dd.setDate(dd.getDate() - i);
         const ds = _dateStr(dd);
         const hasQuiz = log.some(e => e.date === ds && e.answered > 0);
         const hasFc   = fcData[ds] && fcData[ds].length > 0;
-        if (hasQuiz || hasFc) streak++;
-        else if (i > 0) break; // gap found
+        if (hasQuiz || hasFc) {
+            streak++;
+        } else if (i === 0) {
+            // Hôm nay chưa học: bỏ qua, tiếp tục kiểm tra hôm qua
+            continue;
+        } else {
+            break; // Ngày trước không có dữ liệu → chuỗi đứt
+        }
     }
 
     // Accuracy trend: last 7 vs previous 7
+    // Loại bỏ flashcard mode: flashcard correct = số thẻ bấm 'Dễ', không phải đúng/sai quiz
+    const FC_MODES_TREND = new Set(['flashcard', 'card']);
     const last7 = log.filter(e => {
         const d = new Date(); d.setDate(d.getDate() - 7);
-        return e.date > _dateStr(d) && e.answered > 0;
+        return e.date > _dateStr(d) && e.answered > 0 && !FC_MODES_TREND.has(e.mode);
     });
     const prev7 = log.filter(e => {
         const d1 = new Date(); d1.setDate(d1.getDate() - 14);
         const d2 = new Date(); d2.setDate(d2.getDate() - 7);
-        return e.date > _dateStr(d1) && e.date <= _dateStr(d2) && e.answered > 0;
+        return e.date > _dateStr(d1) && e.date <= _dateStr(d2) && e.answered > 0 && !FC_MODES_TREND.has(e.mode);
     });
     const accLast = last7.length > 0 ? Math.round(last7.reduce((s,e)=>s+e.correct,0) / last7.reduce((s,e)=>s+e.answered,0) * 100) : null;
     const accPrev = prev7.length > 0 ? Math.round(prev7.reduce((s,e)=>s+e.correct,0) / prev7.reduce((s,e)=>s+e.answered,0) * 100) : null;
@@ -295139,21 +296740,32 @@ function buildParentDashboard() {
     const allFcWords = new Set();
     Object.values(fcData).forEach(arr => arr.forEach(w => allFcWords.add(w.en)));
 
-    // Days active last 30 days
+    // Ngày học tích cực / 30 ngày
+    // Ngưỡng tối thiểu: quiz ≥ 5 câu HOẶC tổng thời gian ≥ 5 phút (300 giây)
+    // Tránh tính những ngày chỉ mở app xem qua 1-2 thẻ rồi đóng
     const daysActive30 = new Set();
-    log.filter(e => {
-        const d = new Date(); d.setDate(d.getDate() - 30);
-        return e.date > _dateStr(d);
-    }).forEach(e => daysActive30.add(e.date));
-    Object.keys(fcData).forEach(k => {
-        const d = new Date(); d.setDate(d.getDate() - 30);
-        if (k > _dateStr(d)) daysActive30.add(k);
+    const cutoff30 = new Date(); cutoff30.setDate(cutoff30.getDate() - 30);
+    const cutStr30 = _dateStr(cutoff30);
+    // Gôm tất cả entries trong 30 ngày → nhóm theo ngày → kiểm tra ngưỡng
+    const entriesByDay30 = {};
+    log.filter(e => e.date > cutStr30).forEach(e => {
+        if (!entriesByDay30[e.date]) entriesByDay30[e.date] = { answered: 0, duration: 0 };
+        entriesByDay30[e.date].answered += e.answered;
+        entriesByDay30[e.date].duration += e.duration;
+    });
+    Object.entries(entriesByDay30).forEach(([d, s]) => {
+        if (s.answered >= 5 || s.duration >= 300) daysActive30.add(d);
+    });
+    // Flashcard: chỉ tính ngày xem ≥ 5 thẻ
+    Object.entries(fcData).forEach(([k, arr]) => {
+        if (k > cutStr30 && arr.length >= 5) daysActive30.add(k);
     });
 
     const el_prog = document.getElementById('pdProgressGrid');
     if (el_prog) {
         if (log.length === 0 && allFcWords.size === 0) {
-            el_prog.innerHTML = '<div style="color:#94a3b8; font-size:0.75rem; grid-column:1/-1;">Chưa có dữ liệu ở trình độ này.</div>';
+            const _tc3 = _pdThemeAccent();
+            el_prog.innerHTML = `<div style="color:${_tc3.sub}; font-size:0.75rem; grid-column:1/-1;">Chưa có dữ liệu ở trình độ này.</div>`;
         } else {
             el_prog.innerHTML = `
                 <div class="pdash-prog-card">
@@ -295166,7 +296778,7 @@ function buildParentDashboard() {
                 </div>
                 <div class="pdash-prog-card">
                     <div class="pdash-prog-val">📚 ${allFcWords.size}</div>
-                    <div class="pdash-prog-lbl">Từ đã xem qua Thẻ Học</div>
+                    <div class="pdash-prog-lbl">Từ Thẻ Học (30 ngày)</div>
                 </div>
                 <div class="pdash-prog-card">
                     <div class="pdash-prog-val">${accLast !== null ? accLast + '%' : '—'}</div>
@@ -295194,7 +296806,7 @@ function buildParentDashboard() {
     } catch(e) {}
 
     // ── Recommendations ──────────────────────────────────────
-    const recs = generateRecommendations(log, todayMin, todayAnswered, weak, errList);
+    const recs = generateRecommendations(log, todayMin, todayAnswered, weak, errList, streak);
     const el_recs = document.getElementById('pdRecs');
     if (el_recs) {
         if (recs.length === 0) {
@@ -295245,7 +296857,8 @@ function buildHistoryChart(nDays) {
 
     const hasAnyData = days.some(d => d.min > 0 || d.fcWords > 0);
     if (!hasAnyData) {
-        chartEl.innerHTML = '<div style="color:#94a3b8; font-size:0.75rem; text-align:center; width:100%; padding:20px 0;">Chưa có dữ liệu học tập ở trình độ này.</div>';
+        const _tcEmpty = _pdThemeAccent();
+        chartEl.innerHTML = `<div style="color:${_tcEmpty.sub}; font-size:0.75rem; text-align:center; width:100%; padding:20px 0;">Chưa có dữ liệu học tập ở trình độ này.</div>`;
         return;
     }
 
@@ -295284,9 +296897,10 @@ function buildHistoryChart(nDays) {
         g.appendChild(s1); g.appendChild(s2);
         defs.appendChild(g);
     }
-    makeGrad('barGradNormal',  '#818cf8', '#6366f1');  // quiz có dữ liệu
-    makeGrad('barGradToday',   '#a78bfa', '#7c3aed');  // hôm nay
-    makeGrad('barGradFcOnly',  '#c4b5fd', '#a78bfa');  // chỉ thẻ học
+    const _tc = _pdThemeAccent();
+    makeGrad('barGradNormal',  _tc.bar1,      _tc.bar2);       // quiz có dữ liệu
+    makeGrad('barGradToday',   '#fdba74',     '#f97316');       // hôm nay → cam cố định
+    makeGrad('barGradFcOnly',  _tc.barFc,     _tc.bar1);       // chỉ thẻ học
     svg.appendChild(defs);
 
     // ── Grid lines & Y-axis labels ─────────────────────────────
@@ -295296,7 +296910,7 @@ function buildHistoryChart(nDays) {
         const line = document.createElementNS(svgNS, 'line');
         line.setAttribute('x1', AXIS_L); line.setAttribute('x2', totalW);
         line.setAttribute('y1', y);      line.setAttribute('y2', y);
-        line.setAttribute('stroke', v === MAX_MIN ? '#c7d2fe' : '#e2e8f0');
+        line.setAttribute('stroke', v === MAX_MIN ? _tc.mid : (_tc.gridLine || '#e2e8f0'));
         line.setAttribute('stroke-width', v === MAX_MIN ? '1.2' : '0.7');
         line.setAttribute('stroke-dasharray', v === MAX_MIN ? 'none' : '3,3');
         svg.appendChild(line);
@@ -295304,7 +296918,7 @@ function buildHistoryChart(nDays) {
         const txt = document.createElementNS(svgNS, 'text');
         txt.setAttribute('x', AXIS_L - 3); txt.setAttribute('y', y + 3);
         txt.setAttribute('text-anchor','end');
-        txt.setAttribute('font-size','7'); txt.setAttribute('fill','#94a3b8');
+        txt.setAttribute('font-size','7'); txt.setAttribute('fill', _tc.axisLabel || '#94a3b8');
         txt.setAttribute('font-weight','700');
         txt.textContent = v + 'p';
         svg.appendChild(txt);
@@ -295313,7 +296927,7 @@ function buildHistoryChart(nDays) {
     const baseLine = document.createElementNS(svgNS, 'line');
     baseLine.setAttribute('x1', AXIS_L); baseLine.setAttribute('x2', totalW);
     baseLine.setAttribute('y1', CHART_PAD_T + CHART_H); baseLine.setAttribute('y2', CHART_PAD_T + CHART_H);
-    baseLine.setAttribute('stroke','#cbd5e1'); baseLine.setAttribute('stroke-width','1');
+    baseLine.setAttribute('stroke', _tc.baseLine || '#cbd5e1'); baseLine.setAttribute('stroke-width','1');
     svg.appendChild(baseLine);
 
     // ── Bars ──────────────────────────────────────────────────
@@ -295334,7 +296948,7 @@ function buildHistoryChart(nDays) {
 
         const fillGrad = day.today ? 'url(#barGradToday)'
             : (hasQuiz ? 'url(#barGradNormal)' : 'url(#barGradFcOnly)');
-        const fillEmpty = '#e2e8f0';
+        const fillEmpty = _tc.barEmpty || '#e2e8f0';
 
         // Nhóm cột (clickable)
         const g = document.createElementNS(svgNS, 'g');
@@ -295348,9 +296962,10 @@ function buildHistoryChart(nDays) {
         hoverRect.setAttribute('width', barW + 2);
         hoverRect.setAttribute('height', CHART_H - 2);
         hoverRect.setAttribute('rx', '3');
-        hoverRect.setAttribute('fill', day.today ? 'rgba(124,58,237,0.08)' : 'rgba(99,102,241,0.07)');
+        hoverRect.setAttribute('fill', day.today ? '#f9731644' : _tc.mid + '44');
         hoverRect.setAttribute('opacity','0');
         hoverRect.style.transition = 'opacity .15s';
+        g._hoverRect = hoverRect; // lưu ref để showDayDetail truy cập
         g.appendChild(hoverRect);
 
         // Bar rect
@@ -295363,7 +296978,7 @@ function buildHistoryChart(nDays) {
         bar.setAttribute('ry', '3');
         bar.setAttribute('fill', isEmpty ? fillEmpty : fillGrad);
         if (day.today && !isEmpty) {
-            bar.setAttribute('filter', 'drop-shadow(0 2px 4px rgba(124,58,237,.35))');
+            bar.setAttribute('filter', 'drop-shadow(0 2px 6px #f9731688)');
         }
         g.appendChild(bar);
 
@@ -295375,7 +296990,7 @@ function buildHistoryChart(nDays) {
             valTxt.setAttribute('text-anchor','middle');
             valTxt.setAttribute('font-size', nDays <= 7 ? '7.5' : '6');
             valTxt.setAttribute('font-weight','800');
-            valTxt.setAttribute('fill', day.today ? '#7c3aed' : '#6366f1');
+            valTxt.setAttribute('fill', day.today ? '#c2410c' : _tc.primary);
             valTxt.textContent = day.min + 'p';
             g.appendChild(valTxt);
         } else if (hasFc) {
@@ -295385,7 +297000,7 @@ function buildHistoryChart(nDays) {
             dot.setAttribute('y', barY - 2);
             dot.setAttribute('text-anchor','middle');
             dot.setAttribute('font-size','7');
-            dot.setAttribute('fill','#a78bfa');
+            dot.setAttribute('fill', _tc.barToday1);
             dot.textContent = '🎴';
             g.appendChild(dot);
         }
@@ -295398,14 +297013,17 @@ function buildHistoryChart(nDays) {
             lbl.setAttribute('text-anchor','middle');
             lbl.setAttribute('font-size', nDays <= 7 ? '7.5' : '6.5');
             lbl.setAttribute('font-weight', day.today ? '900' : '700');
-            lbl.setAttribute('fill', day.today ? '#6366f1' : '#94a3b8');
+            lbl.setAttribute('fill', day.today ? '#ea580c' : _tc.axisLabel);
             lbl.textContent = day.label;
             svg.appendChild(lbl);
         }
 
         // Hover interactions
         g.addEventListener('mouseenter', () => { hoverRect.setAttribute('opacity','1'); });
-        g.addEventListener('mouseleave', () => { hoverRect.setAttribute('opacity','0'); });
+        g.addEventListener('mouseleave', () => {
+            // Chỉ ẩn overlay nếu cột này KHÔNG đang được chọn (active)
+            if (!g.dataset.active) hoverRect.setAttribute('opacity','0');
+        });
 
         // Click: show detail
         g.addEventListener('click', () => showDayDetail(day, g));
@@ -295419,7 +297037,8 @@ function buildHistoryChart(nDays) {
     // Tooltip SVG nổi (dùng foreignObject)
     const tooltip = document.createElement('div');
     tooltip.id = '_chartTooltip';
-    tooltip.style.cssText = 'position:absolute;display:none;background:rgba(30,27,75,.88);color:#fff;'
+    const _tcTip = _pdThemeAccent();
+    tooltip.style.cssText = `position:absolute;display:none;background:${_tcTip.dark}ee;color:#fff;`
         + 'font-size:0.65rem;font-weight:700;padding:4px 8px;border-radius:6px;'
         + 'pointer-events:none;white-space:nowrap;z-index:9;box-shadow:0 2px 8px rgba(0,0,0,.2);';
     chartEl.style.position = 'relative';
@@ -295476,15 +297095,25 @@ function showDayDetail(day, colEl) {
     _selectedHistoryDate = day.ds;   // Ghi nhớ ngày đang chọn
     // Đánh dấu cột active trên SVG bar groups
     const groups = window._chartBarGroups || [];
+    const _oc = _pdThemeAccent();
     groups.forEach(({ day: d, g }) => {
-        // hover overlay = first child rect
-        const overlay = g.querySelector ? g.querySelector('rect') : g.firstChild;
+        const overlay = g._hoverRect || (g.querySelector ? g.querySelector('rect') : g.firstChild);
         if (overlay) {
             if (d.ds === day.ds) {
+                // Cột đang chọn: đậm vừa (88 alpha), không viền
+                g.dataset.active = '1';
                 overlay.setAttribute('opacity', '1');
-                overlay.setAttribute('fill', d.today ? 'rgba(124,58,237,0.18)' : 'rgba(99,102,241,0.16)');
+                overlay.setAttribute('fill', d.today ? '#f9731644' : _oc.mid + '88');
+                overlay.setAttribute('stroke', 'none');
+                overlay.setAttribute('stroke-width', '0');
+                overlay.setAttribute('stroke-opacity', '0');
             } else {
+                // Cột không chọn: xóa active, ẩn overlay, reset về màu hover gốc
+                delete g.dataset.active;
                 overlay.setAttribute('opacity', '0');
+                overlay.setAttribute('fill', d.today ? '#f9731644' : _oc.mid + '44');
+                overlay.setAttribute('stroke', 'none');
+                overlay.setAttribute('stroke-width', '0');
             }
         }
     });
@@ -295532,8 +297161,9 @@ function showDayDetail(day, colEl) {
         // Total time = sum all entry durations (entries are delta-based, no double-counting)
         const totalMin = Math.round(day.entries.reduce((s,e) => s + e.duration, 0) / 60);
 
+        const _sdc = _pdThemeAccent();
         if (quizEntries.length > 0) {
-            sessionsHtml += `<div style="font-weight:700; color:#475569; margin:6px 0 4px; font-size:0.72rem;">📝 Kết Quả Quiz:</div>`;
+            sessionsHtml += `<div style="font-weight:700; color:${_sdc.text}; margin:6px 0 4px; font-size:0.72rem;">📝 Kết Quả Quiz:</div>`;
             quizEntries.forEach(e => {
                 const acc = e.answered > 0 ? Math.round(e.correct / e.answered * 100) : 0;
                 const accColor = acc >= 80 ? '#16a34a' : acc >= 60 ? '#d97706' : '#dc2626';
@@ -295541,23 +297171,23 @@ function showDayDetail(day, colEl) {
                     <div class="pdash-day-session-row">
                         <div>
                             <span class="pdash-day-session-mode">${MODE_LABELS[e.mode] || e.mode}</span>
-                            ${e.category ? `<span style="color:#94a3b8; font-size:0.67rem;"> · ${e.category}</span>` : ''}
+                            ${e.category ? `<span style="color:${_sdc.sub}; font-size:0.67rem;"> · ${e.category}</span>` : ''}
                         </div>
                         <div class="pdash-day-session-stat">
                             <span style="font-weight:800; color:${accColor}">${acc}%</span>
-                            <span style="color:#cbd5e1;"> · ${e.answered} câu · ${Math.round(e.duration/60)}p</span>
+                            <span style="color:${_sdc.mid};"> · ${e.answered} câu · ${Math.round(e.duration/60)}p</span>
                         </div>
                     </div>`;
             });
         }
 
         if (fcEntries.length > 0 || fcWords.length > 0) {
-            sessionsHtml += `<div style="font-weight:700; color:#475569; margin:8px 0 4px; font-size:0.72rem;">🎴 Thẻ Học: <span style="color:#6366f1">${fcWords.length} từ đã xem</span></div>`;
+            sessionsHtml += `<div style="font-weight:700; color:${_sdc.text}; margin:8px 0 4px; font-size:0.72rem;">🎴 Thẻ Học: <span style="color:${_sdc.accent}">${fcWords.length} từ đã xem</span></div>`;
         }
 
-        sessionsHtml += `<div style="margin-top:6px; font-size:0.7rem; color:#94a3b8;">⏱️ Tổng thời gian: <strong style="color:#3730a3">${totalMin} phút</strong></div>`;
+        sessionsHtml += `<div style="margin-top:6px; font-size:0.7rem; color:${(_sdc||_pdThemeAccent()).sub};">⏱️ Tổng thời gian: <strong style="color:${(_sdc||_pdThemeAccent()).text}">${totalMin} phút</strong></div>`;
     } else if (fcWords.length > 0) {
-        sessionsHtml = `<div style="color:#64748b; font-size:0.72rem; margin-bottom:6px;">🎴 Chỉ học Thẻ Học hôm này</div>`;
+        sessionsHtml = `<div style="color:${_pdThemeAccent().sub}; font-size:0.72rem; margin-bottom:6px;">🎴 Chỉ học Thẻ Học hôm này</div>`;
     }
 
     // Flashcard words chips
@@ -295581,7 +297211,8 @@ function showDayDetail(day, colEl) {
             ? `<button class="pdash-fc-toggle" id="_fcHistExpandBtn">▼ Xem thêm ${fcWords.length - MAX_SHOW} từ nữa</button>`
             : '';
 
-        fcHtml = `<div style="font-weight:700; color:#475569; margin-top:8px; font-size:0.72rem;">📖 Từ đã học qua Thẻ: <span style="font-weight:400; color:#94a3b8;">(${fcWords.length} từ)</span></div>
+        const _tcFc = _pdThemeAccent();
+        fcHtml = `<div style="font-weight:700; color:${_tcFc.text}; margin-top:8px; font-size:0.72rem;">📖 Từ đã học qua Thẻ: <span style="font-weight:400; color:${_tcFc.sub};">(${fcWords.length} từ)</span></div>
                   <div class="pdash-day-fc-words" id="_fcChipContainer">${visibleChips}${hiddenChips}</div>
                   ${moreBtn}`;
     }
@@ -295637,7 +297268,7 @@ function showDayDetail(day, colEl) {
 
 
 
-function generateRecommendations(log, todayMin, todayAnswered, weakCats, errList) {
+function generateRecommendations(log, todayMin, todayAnswered, weakCats, errList, studyStreak) {
     const recs = [];
     const todayStr = _todayStr();
 
@@ -295662,16 +297293,21 @@ function generateRecommendations(log, todayMin, todayAnswered, weakCats, errList
                     body: `Đã sai từ này ${topWord.count} lần (${topWord.vi}). Hãy viết từ này ra giấy và luyện dùng trong câu.` });
     }
 
-    // 4. Kiểm tra streak
-    const s = typeof streak !== 'undefined' ? streak : 0;
-    if (s === 0 && todayAnswered > 5) {
-        recs.push({ title: '🔥 Chuỗi học bị đứt', body: 'Chuỗi trả lời đúng liên tiếp đang bằng 0. Hãy bắt đầu lại và cố gắng trả lời đúng liên tục để xây dựng lại chuỗi.' });
+    // 4. Kiểm tra chuỗi ngày học liên tiếp (studyStreak = số ngày, không phải in-session streak)
+    // Chỉ gợi ý khi có đủ dữ liệu (đã học hôm nay) nhưng chuỗi đang ở mức thấp
+    const dayStreak = (typeof studyStreak === 'number') ? studyStreak : 0;
+    if (dayStreak === 0 && todayAnswered > 5) {
+        recs.push({ title: '🔥 Bắt đầu chuỗi học mới', body: 'Hôm nay bạn đã học tốt! Hãy duy trì đều đặn mỗi ngày để xây dựng chuỗi học liên tiếp.' });
+    } else if (dayStreak >= 3 && dayStreak < 7) {
+        recs.push({ title: `🔥 Chuỗi ${dayStreak} ngày — đang rất tốt!`, body: 'Tiếp tục duy trì để đạt chuỗi 7 ngày — mốc đầu tiên của người học kỷ luật!' });
     }
 
     // 5. Nếu đã giỏi — gợi ý lên trình độ cao hơn
+    // Loại bỏ flashcard: correct của flashcard = số thẻ bấm 'Dễ', không phải đúng/sai quiz
     const levelOrder = ['PreA1','A1','A2','B1','B2','IELTS'];
     const levelNow = (typeof currentCEFRLevel !== 'undefined') ? currentCEFRLevel : 'PreA1';
-    const recentAcc = log.filter(e => e.answered > 0).slice(-20);
+    const FC_MODES_REC = new Set(['flashcard', 'card']);
+    const recentAcc = log.filter(e => e.answered > 0 && !FC_MODES_REC.has(e.mode)).slice(-20);
     if (recentAcc.length >= 10) {
         const totalA = recentAcc.reduce((s,e) => s + e.answered, 0);
         const totalC = recentAcc.reduce((s,e) => s + e.correct,  0);
@@ -295684,6 +297320,1137 @@ function generateRecommendations(log, todayMin, todayAnswered, weakCats, errList
     }
 
     return recs;
+}
+
+// ============================================================
+// 🎨 THEME SWITCHER — Lưu và khôi phục theme qua localStorage
+// ============================================================
+const EM_THEME_KEY = 'em_app_theme';
+const EM_VALID_THEMES = new Set(['sky', 'emerald', 'violet', 'rose', 'midnight', 'amber']);
+
+function initTheme() {
+    const saved = localStorage.getItem(EM_THEME_KEY) || 'sky';
+    _applyTheme(saved, false);
+}
+
+function setTheme(theme) {
+    if (!EM_VALID_THEMES.has(theme)) return;
+    localStorage.setItem(EM_THEME_KEY, theme);
+    _applyTheme(theme, true);
+}
+
+function _applyTheme(theme, animated) {
+    const body = document.body;
+    if (animated) {
+        body.style.transition = 'background 0.4s ease, color 0.3s ease';
+        setTimeout(() => { body.style.transition = ''; }, 500);
+    }
+    if (theme === 'sky') {
+        body.removeAttribute('data-theme');
+    } else {
+        body.setAttribute('data-theme', theme);
+    }
+    // Cập nhật trạng thái active cho các swatch
+    document.querySelectorAll('.em-theme-swatch').forEach(el => el.classList.remove('active'));
+    const activeSwatch = document.getElementById('em-swatch-' + theme);
+    if (activeSwatch) activeSwatch.classList.add('active');
+}
+
+function showThemeModal() {
+    // Đồng bộ swatch active với theme hiện tại
+    const current = document.body.getAttribute('data-theme') || 'sky';
+    document.querySelectorAll('.em-theme-swatch').forEach(el => el.classList.remove('active'));
+    const activeSwatch = document.getElementById('em-swatch-' + current);
+    if (activeSwatch) activeSwatch.classList.add('active');
+
+    const overlay = document.getElementById('em-theme-modal-overlay');
+    if (overlay) {
+        overlay.classList.add('open');
+        // Ngăn scroll nền
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+function closeThemeModal() {
+    const overlay = document.getElementById('em-theme-modal-overlay');
+    if (overlay) {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+}
+
+// ============================================================
+// 💾 DATA IMPORT / EXPORT ENGINE (LocalStorage Backup & Restore)
+// ============================================================
+const EM_SYNC_LEVEL_META = [
+    { key: 'PreA1', label: '🟣 Pre-A1 Starters', hasGrammar: true },
+    { key: 'A1',    label: '🟢 A1 Movers',       hasGrammar: true },
+    { key: 'A2',    label: '🟡 A2 Flyers',       hasGrammar: true },
+    { key: 'B1',    label: '🔵 B1 PET',          hasGrammar: true },
+    { key: 'B2',    label: '🔴 B2 FCE',          hasGrammar: true },
+    { key: 'Daily', label: '💬 Giao Tiếp Hàng Ngày', hasGrammar: false },
+    { key: 'IT',    label: '💻 CNTT Chuyên Ngành',   hasGrammar: true },
+    { key: 'IELTS', label: '🎓 IELTS Academic',      hasGrammar: true }
+];
+
+const EM_SCORE_FIELDS = ['score', 'streak', 'total', 'correct', 'l_score', 'r_score', 's_score'];
+const EM_LEGACY_PREA1_KEYS = [
+    'flyers_score', 'flyers_streak', 'flyers_total', 'flyers_correct',
+    'flyers_l_score', 'flyers_r_score', 'flyers_s_score',
+    'flyers_totalAnswered', 'flyers_correctAnswers'
+];
+
+const EM_THEME_LABELS = {
+    sky: 'Sky Blue',
+    emerald: 'Emerald',
+    violet: 'Violet',
+    rose: 'Rose',
+    midnight: 'Midnight',
+    amber: 'Amber'
+};
+
+const EM_DATA_GROUPS = [
+    {
+        id: 'scores',
+        title: '🏆 Điểm Số & Thành Tích Theo Trình Độ',
+        items: EM_SYNC_LEVEL_META.map(lvl => ({
+            id: 'score_' + lvl.key,
+            label: lvl.label,
+            type: 'score',
+            level: lvl.key,
+            keys: EM_SCORE_FIELDS.map(f => `em_${lvl.key}_${f}`)
+                .concat(lvl.key === 'PreA1' ? EM_LEGACY_PREA1_KEYS : [])
+        }))
+    },
+    {
+        id: 'vocab_lists',
+        title: '📚 Danh Sách Từ Vựng Cá Nhân',
+        items: [
+            { id: 'vocab_favorites', label: '⭐ Từ Vựng Yêu Thích',        type: 'word_array', keys: ['flyers_favoriteWords'] },
+            { id: 'vocab_weak',      label: '⚠️ Từ Cần Ôn Lại',           type: 'word_array', keys: ['flyers_weakWords'] },
+            { id: 'vocab_resume',    label: '🔖 Vị Trí Thẻ Học Đang Dở',  type: 'resume',     keys: ['em_fc_resume'] }
+        ]
+    },
+    {
+        id: 'grammar',
+        title: '📐 Tiến Độ Học Ngữ Pháp',
+        items: EM_SYNC_LEVEL_META.filter(lvl => lvl.hasGrammar).map(lvl => ({
+            id: 'grammar_' + lvl.key,
+            label: lvl.label,
+            type: 'grammar',
+            level: lvl.key,
+            keys: ['grammarProgress_' + lvl.key]
+        }))
+    },
+    {
+        id: 'tracking',
+        title: '📊 Theo Dõi & Nhật Ký Học Tập',
+        items: [
+            { id: 'track_session_log', label: '📅 Nhật Ký Phiên Học',          type: 'session_log', keys: ['em_session_log'] },
+            { id: 'track_fc_daily',    label: '📖 Lịch Sử Thẻ Học Theo Ngày',  type: 'fc_daily',    prefix: 'em_fc_daily_' },
+            { id: 'track_word_errors', label: '❌ Thống Kê Từ Hay Sai',        type: 'word_errors', prefix: 'em_word_errors_' },
+            { id: 'track_parent_pin',  label: '🔑 Mã PIN Theo Dõi Học Tập',    type: 'pin',         keys: ['em_parent_pin'] }
+        ]
+    },
+    {
+        id: 'settings',
+        title: '⚙️ Cài Đặt & Tùy Chọn Ứng Dụng',
+        items: [
+            { id: 'setting_theme',   label: '🎨 Giao Diện (Theme)',               type: 'theme',   keys: ['em_app_theme'] },
+            { id: 'setting_timeout', label: '⏱️ Thời Gian Đếm Ngược (Timeout)',   type: 'timeout', keys: ['em_timeout_config'] },
+            { id: 'setting_voice',   label: '🔊 Giọng Đọc Ưa Thích',              type: 'voice',   keys: ['flyers_preferred_voice_name'] }
+        ]
+    }
+];
+
+const _dsState = {
+    activeTab: 'export',
+    importMode: 'replace',
+    exportSelected: new Set(),
+    importSelected: new Set(),
+    collapsedGroups: new Set(),
+    importedPayload: null,
+    importedFileName: '',
+    dropzoneWired: false
+};
+
+function _dsEscapeHtml(str) {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function _dsIsKnownAppKey(k) {
+    if (typeof k !== 'string' || !k) return false;
+    return k.startsWith('em_') || k.startsWith('flyers_') || k.startsWith('grammarProgress_');
+}
+
+function _dsReadLocalStorageMap() {
+    const map = {};
+    try {
+        for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (_dsIsKnownAppKey(k)) {
+                const v = localStorage.getItem(k);
+                if (v !== null) map[k] = v;
+            }
+        }
+    } catch(e) {}
+    return map;
+}
+
+function _dsGetItemKeys(item, sourceMap) {
+    if (!sourceMap) return [];
+    if (item.prefix) {
+        return Object.keys(sourceMap).filter(k => k.startsWith(item.prefix));
+    }
+    return (item.keys || []).filter(k => Object.prototype.hasOwnProperty.call(sourceMap, k));
+}
+
+function _dsSafeParseJson(raw, fallback) {
+    try {
+        const parsed = JSON.parse(raw);
+        return parsed === null ? fallback : parsed;
+    } catch(e) {
+        return fallback;
+    }
+}
+
+function _dsInspectItem(item, sourceMap) {
+    const keys = _dsGetItemKeys(item, sourceMap);
+    if (keys.length === 0) {
+        return { exists: false, hasData: false, badge: 'Chưa có dữ liệu', bytes: 0 };
+    }
+
+    let bytes = 0;
+    keys.forEach(k => {
+        const val = sourceMap[k];
+        if (typeof val === 'string') bytes += (k.length + val.length) * 2;
+    });
+
+    if (item.type === 'score') {
+        const pfx = `em_${item.level}_`;
+        const hasNew = Object.prototype.hasOwnProperty.call(sourceMap, pfx + 'score');
+        const readInt = (field, legacyKey) => {
+            const raw = hasNew ? sourceMap[pfx + field] : (legacyKey ? sourceMap[legacyKey] : undefined);
+            const n = parseInt(raw, 10);
+            return Number.isFinite(n) ? n : 0;
+        };
+        const sc = readInt('score', 'flyers_score');
+        const st = readInt('streak', 'flyers_streak');
+        const tot = readInt('total', 'flyers_total');
+        const cor = readInt('correct', 'flyers_correct');
+        const ls = readInt('l_score', 'flyers_l_score');
+        const rs = readInt('r_score', 'flyers_r_score');
+        const ss = readInt('s_score', 'flyers_s_score');
+        const meaningful = (sc > 0 || st > 0 || tot > 0 || cor > 0 || ls > 0 || rs > 0 || ss > 0);
+        if (!meaningful) {
+            return { exists: true, hasData: false, badge: '0 điểm (Trống)', bytes };
+        }
+        const acc = tot > 0 ? Math.round((cor / tot) * 100) + '%' : '0%';
+        return { exists: true, hasData: true, badge: `${sc} điểm • ${tot} câu (${acc})`, bytes };
+    }
+
+    if (item.type === 'word_array') {
+        const arr = _dsSafeParseJson(sourceMap[keys[0]], []);
+        const len = Array.isArray(arr) ? arr.length : 0;
+        return len > 0
+            ? { exists: true, hasData: true, badge: `${len} từ`, bytes }
+            : { exists: true, hasData: false, badge: '0 từ (Trống)', bytes };
+    }
+
+    if (item.type === 'resume') {
+        const obj = _dsSafeParseJson(sourceMap[keys[0]], null);
+        if (obj && obj.level && obj.category) {
+            const idx = typeof obj.index === 'number' ? obj.index + 1 : 1;
+            return { exists: true, hasData: true, badge: `${obj.level} • thẻ #${idx}`, bytes };
+        }
+        return { exists: true, hasData: false, badge: 'Trống', bytes };
+    }
+
+    if (item.type === 'grammar') {
+        const obj = _dsSafeParseJson(sourceMap[keys[0]], {});
+        const vals = (obj && typeof obj === 'object' && !Array.isArray(obj)) ? Object.values(obj) : [];
+        const total = vals.length;
+        const done = vals.filter(v => v && v.done).length;
+        return total > 0
+            ? { exists: true, hasData: true, badge: `${done}/${total} bài hoàn thành`, bytes }
+            : { exists: true, hasData: false, badge: '0 bài (Trống)', bytes };
+    }
+
+    if (item.type === 'session_log') {
+        const arr = _dsSafeParseJson(sourceMap[keys[0]], []);
+        const len = Array.isArray(arr) ? arr.length : 0;
+        return len > 0
+            ? { exists: true, hasData: true, badge: `${len} phiên học`, bytes }
+            : { exists: true, hasData: false, badge: '0 phiên (Trống)', bytes };
+    }
+
+    if (item.type === 'fc_daily') {
+        let dayCount = 0;
+        keys.forEach(k => {
+            const obj = _dsSafeParseJson(sourceMap[k], {});
+            if (obj && typeof obj === 'object') dayCount += Object.keys(obj).length;
+        });
+        return dayCount > 0
+            ? { exists: true, hasData: true, badge: `${dayCount} ngày • ${keys.length} trình độ`, bytes }
+            : { exists: true, hasData: false, badge: 'Trống', bytes };
+    }
+
+    if (item.type === 'word_errors') {
+        let wordCount = 0;
+        keys.forEach(k => {
+            const obj = _dsSafeParseJson(sourceMap[k], {});
+            if (obj && typeof obj === 'object') wordCount += Object.keys(obj).length;
+        });
+        return wordCount > 0
+            ? { exists: true, hasData: true, badge: `${wordCount} từ • ${keys.length} trình độ`, bytes }
+            : { exists: true, hasData: false, badge: 'Trống', bytes };
+    }
+
+    if (item.type === 'pin') {
+        const pin = String(sourceMap[keys[0]] || '');
+        return /^\d{4}$/.test(pin)
+            ? { exists: true, hasData: true, badge: 'Đã thiết lập (••••)', bytes }
+            : { exists: true, hasData: false, badge: 'Mặc định', bytes };
+    }
+
+    if (item.type === 'theme') {
+        const t = String(sourceMap[keys[0]] || '');
+        const lbl = EM_THEME_LABELS[t] || t;
+        return { exists: true, hasData: true, badge: lbl || 'Sky Blue', bytes };
+    }
+
+    if (item.type === 'timeout') {
+        const obj = _dsSafeParseJson(sourceMap[keys[0]], null);
+        const cnt = (obj && typeof obj === 'object' && !Array.isArray(obj)) ? Object.keys(obj).length : 0;
+        return cnt > 0
+            ? { exists: true, hasData: true, badge: `${cnt} thông số tùy chỉnh`, bytes }
+            : { exists: true, hasData: false, badge: 'Mặc định', bytes };
+    }
+
+    if (item.type === 'voice') {
+        const v = String(sourceMap[keys[0]] || '');
+        const lbl = (!v || v === 'AUTO_SYSTEM') ? 'Tự động (Hệ thống)' : v;
+        return { exists: true, hasData: true, badge: lbl, bytes };
+    }
+
+    return { exists: true, hasData: true, badge: `${keys.length} mục`, bytes };
+}
+
+function _dsGetAllItems() {
+    const list = [];
+    EM_DATA_GROUPS.forEach(g => g.items.forEach(it => list.push(it)));
+    return list;
+}
+
+function _dsFindItemById(itemId) {
+    for (const g of EM_DATA_GROUPS) {
+        const found = g.items.find(it => it.id === itemId);
+        if (found) return found;
+    }
+    return null;
+}
+
+function showDataSyncModal(initialTab) {
+    // Sync current in-memory progress before reading localStorage
+    if (typeof saveUserData === 'function') saveUserData();
+    if (typeof flushSessionLog === 'function') flushSessionLog();
+
+    _dsHideAlert();
+    _dsWireDropzone();
+
+    // Auto-select meaningful items for export on modal open
+    selectNonEmptyExportItems(true);
+
+    if (initialTab === 'import' || initialTab === 'export') {
+        _dsState.activeTab = initialTab;
+    } else {
+        _dsState.activeTab = 'export';
+    }
+
+    const modal = document.getElementById('dataSyncModal');
+    if (modal) modal.style.display = 'flex';
+    switchDataSyncTab(_dsState.activeTab);
+}
+
+function closeDataSyncModal() {
+    closeDsConfirm();
+    const modal = document.getElementById('dataSyncModal');
+    if (modal) modal.style.display = 'none';
+}
+
+function switchDataSyncTab(tab) {
+    _dsState.activeTab = tab === 'import' ? 'import' : 'export';
+    _dsHideAlert();
+
+    const tabExp = document.getElementById('dsTabExport');
+    const tabImp = document.getElementById('dsTabImport');
+    const viewExp = document.getElementById('dsExportView');
+    const viewImp = document.getElementById('dsImportView');
+    if (tabExp) tabExp.classList.toggle('active', _dsState.activeTab === 'export');
+    if (tabImp) tabImp.classList.toggle('active', _dsState.activeTab === 'import');
+    if (viewExp) viewExp.style.display = _dsState.activeTab === 'export' ? 'flex' : 'none';
+    if (viewImp) viewImp.style.display = _dsState.activeTab === 'import' ? 'flex' : 'none';
+
+    if (_dsState.activeTab === 'export') {
+        renderDataSyncChecklist('export');
+    } else {
+        renderImportView();
+    }
+    _dsUpdateActionButton();
+}
+
+function selectNonEmptyExportItems(silent) {
+    const map = _dsReadLocalStorageMap();
+    _dsState.exportSelected.clear();
+    _dsGetAllItems().forEach(item => {
+        const info = _dsInspectItem(item, map);
+        if (info.exists && info.hasData) {
+            _dsState.exportSelected.add(item.id);
+        }
+    });
+    if (!silent) {
+        renderDataSyncChecklist('export');
+        _dsUpdateActionButton();
+    }
+}
+
+function toggleDataSyncGroupCollapse(groupId) {
+    if (_dsState.collapsedGroups.has(groupId)) {
+        _dsState.collapsedGroups.delete(groupId);
+    } else {
+        _dsState.collapsedGroups.add(groupId);
+    }
+    renderDataSyncChecklist(_dsState.activeTab);
+}
+
+function toggleDataSyncGroupSelection(mode, groupId, checked) {
+    const sourceMap = mode === 'export' ? _dsReadLocalStorageMap() : (_dsState.importedPayload ? _dsState.importedPayload.data : {});
+    const selSet = mode === 'export' ? _dsState.exportSelected : _dsState.importSelected;
+    const grp = EM_DATA_GROUPS.find(g => g.id === groupId);
+    if (!grp) return;
+
+    grp.items.forEach(item => {
+        const info = _dsInspectItem(item, sourceMap);
+        if (!info.exists) return;
+        if (checked) selSet.add(item.id);
+        else selSet.delete(item.id);
+    });
+    renderDataSyncChecklist(mode);
+    _dsUpdateActionButton();
+}
+
+function toggleDataSyncItem(mode, itemId, checked) {
+    const selSet = mode === 'export' ? _dsState.exportSelected : _dsState.importSelected;
+    if (checked) selSet.add(itemId);
+    else selSet.delete(itemId);
+    renderDataSyncChecklist(mode);
+    _dsUpdateActionButton();
+}
+
+function toggleAllDataSyncItems(mode, checked) {
+    const sourceMap = mode === 'export' ? _dsReadLocalStorageMap() : (_dsState.importedPayload ? _dsState.importedPayload.data : {});
+    const selSet = mode === 'export' ? _dsState.exportSelected : _dsState.importSelected;
+    _dsGetAllItems().forEach(item => {
+        const info = _dsInspectItem(item, sourceMap);
+        if (!info.exists) return;
+        if (checked) selSet.add(item.id);
+        else selSet.delete(item.id);
+    });
+    renderDataSyncChecklist(mode);
+    _dsUpdateActionButton();
+}
+
+function renderDataSyncChecklist(mode) {
+    const isExport = mode === 'export';
+    const sourceMap = isExport ? _dsReadLocalStorageMap() : (_dsState.importedPayload ? _dsState.importedPayload.data : {});
+    const currentLocalMap = isExport ? sourceMap : _dsReadLocalStorageMap();
+    const selSet = isExport ? _dsState.exportSelected : _dsState.importSelected;
+    const container = document.getElementById(isExport ? 'dsExportGroups' : 'dsImportGroups');
+    const masterChk = document.getElementById(isExport ? 'dsExportAllChk' : 'dsImportAllChk');
+    if (!container) return;
+
+    let totalAvailable = 0;
+    let totalMeaningful = 0;
+    let totalSelected = 0;
+    let selectedBytes = 0;
+    let html = '';
+
+    EM_DATA_GROUPS.forEach(grp => {
+        const isCollapsed = _dsState.collapsedGroups.has(grp.id);
+        let grpAvail = 0;
+        let grpSel = 0;
+        let itemsHtml = '';
+
+        grp.items.forEach(item => {
+            const info = _dsInspectItem(item, sourceMap);
+            const enabled = info.exists;
+            if (enabled) totalAvailable++;
+            if (enabled && info.hasData) totalMeaningful++;
+            if (enabled) grpAvail++;
+
+            const isChecked = enabled && selSet.has(item.id);
+            if (isChecked) {
+                totalSelected++;
+                grpSel++;
+                selectedBytes += info.bytes;
+            }
+
+            let badgeText = info.badge;
+            let badgeCls = 'ds-item-badge' + ((!enabled || !info.hasData) ? ' empty' : '');
+
+            if (!isExport && !enabled) {
+                badgeText = 'Không có trong tệp';
+            } else if (!isExport && enabled && _dsState.importMode === 'replace') {
+                const localInfo = _dsInspectItem(item, currentLocalMap);
+                if (localInfo.exists && localInfo.hasData) {
+                    badgeText = `${info.badge} • Ghi đè`;
+                    badgeCls = 'ds-item-badge overwrite';
+                }
+            }
+
+            itemsHtml += `
+                <label class="ds-item-row ${enabled ? '' : 'disabled'}">
+                    <div class="ds-item-left">
+                        <input type="checkbox"
+                            ${isChecked ? 'checked' : ''}
+                            ${enabled ? '' : 'disabled'}
+                            onchange="toggleDataSyncItem('${mode}', '${item.id}', this.checked)">
+                        <span class="ds-item-label">${_dsEscapeHtml(item.label)}</span>
+                    </div>
+                    <span class="${badgeCls}" title="${_dsEscapeHtml(badgeText)}">${_dsEscapeHtml(badgeText)}</span>
+                </label>`;
+        });
+
+        const allGrpChecked = grpAvail > 0 && grpSel === grpAvail;
+        const grpDisabled = grpAvail === 0;
+        const grpPillCls = grpSel > 0 ? 'ds-count-pill has-selected' : 'ds-count-pill';
+
+        html += `
+            <div class="ds-group-card">
+                <div class="ds-group-head ${isCollapsed ? 'collapsed' : ''}">
+                    <label class="ds-group-title-wrap">
+                        <input type="checkbox"
+                            data-ds-group-chk="${mode}:${grp.id}"
+                            ${allGrpChecked ? 'checked' : ''}
+                            ${grpDisabled ? 'disabled' : ''}
+                            onchange="toggleDataSyncGroupSelection('${mode}', '${grp.id}', this.checked)">
+                        <span class="ds-group-name">${_dsEscapeHtml(grp.title)}</span>
+                    </label>
+                    <div class="ds-group-right">
+                        <span class="${grpPillCls}">${grpSel}/${grpAvail}</span>
+                        <button type="button" class="ds-collapse-btn" onclick="toggleDataSyncGroupCollapse('${grp.id}')" title="Thu gọn / Mở rộng">${isCollapsed ? '▸' : '▾'}</button>
+                    </div>
+                </div>
+                <div class="ds-group-items ${isCollapsed ? 'collapsed' : ''}">
+                    ${itemsHtml}
+                </div>
+            </div>`;
+    });
+
+    container.innerHTML = html;
+
+    // Set indeterminate states on group checkboxes
+    EM_DATA_GROUPS.forEach(grp => {
+        const chk = container.querySelector(`input[data-ds-group-chk="${mode}:${grp.id}"]`);
+        if (!chk) return;
+        let grpAvail = 0;
+        let grpSel = 0;
+        grp.items.forEach(item => {
+            const info = _dsInspectItem(item, sourceMap);
+            if (info.exists) {
+                grpAvail++;
+                if (selSet.has(item.id)) grpSel++;
+            }
+        });
+        chk.indeterminate = grpSel > 0 && grpSel < grpAvail;
+    });
+
+    if (masterChk) {
+        masterChk.disabled = totalAvailable === 0;
+        masterChk.checked = totalAvailable > 0 && totalSelected === totalAvailable;
+        masterChk.indeterminate = totalSelected > 0 && totalSelected < totalAvailable;
+    }
+
+    const kbText = selectedBytes >= 1024 ? (selectedBytes / 1024).toFixed(1) + ' KB' : selectedBytes + ' B';
+    if (isExport) {
+        const sumEl = document.getElementById('dsExportSummary');
+        if (sumEl) {
+            sumEl.innerHTML = `
+                <span>📦 Có dữ liệu: <b>${totalMeaningful}</b> mục (${totalAvailable} mục khả dụng)</span>
+                <span>Đã chọn: <b>${totalSelected}</b> mục (~${kbText})</span>`;
+        }
+    } else {
+        const sumEl = document.getElementById('dsImportSelectionSummary');
+        if (sumEl) {
+            sumEl.innerText = `Đã chọn ${totalSelected}/${totalAvailable} mục (~${kbText})`;
+        }
+    }
+}
+
+function _dsUpdateActionButton() {
+    const btn = document.getElementById('dsActionBtn');
+    if (!btn) return;
+    if (_dsState.activeTab === 'export') {
+        const cnt = _dsState.exportSelected.size;
+        btn.innerText = cnt > 0 ? `📥 Tải File Backup (${cnt} mục)` : '📥 Tải File Backup (.json)';
+        btn.disabled = cnt === 0;
+    } else {
+        const hasFile = !!(_dsState.importedPayload && _dsState.importedPayload.data);
+        const cnt = _dsState.importSelected.size;
+        btn.innerText = cnt > 0 ? `📥 Nhập Dữ Liệu (${cnt} mục)` : '📥 Nhập Dữ Liệu Đã Chọn';
+        btn.disabled = !hasFile || cnt === 0;
+    }
+}
+
+function _dsShowAlert(type, msg) {
+    const box = document.getElementById('dsAlertBox');
+    if (!box) return;
+    box.className = 'ds-alert ' + (type === 'error' ? 'error' : 'success');
+    box.innerText = msg;
+}
+
+function _dsHideAlert() {
+    const box = document.getElementById('dsAlertBox');
+    if (!box) return;
+    box.className = 'ds-alert';
+    box.innerText = '';
+}
+
+function executeDataSyncAction() {
+    if (_dsState.activeTab === 'export') {
+        executeDataExport();
+    } else {
+        requestDataImportConfirm();
+    }
+}
+
+function executeDataExport() {
+    if (typeof saveUserData === 'function') saveUserData();
+    if (typeof flushSessionLog === 'function') flushSessionLog();
+
+    const sourceMap = _dsReadLocalStorageMap();
+    const selectedIds = Array.from(_dsState.exportSelected);
+    if (selectedIds.length === 0) {
+        _dsShowAlert('error', '⚠️ Vui lòng chọn ít nhất 1 mục để xuất dữ liệu.');
+        return;
+    }
+
+    const exportedData = {};
+    const selectedGroups = new Set();
+    selectedIds.forEach(itemId => {
+        const item = _dsFindItemById(itemId);
+        if (!item) return;
+        const keys = _dsGetItemKeys(item, sourceMap);
+        if (keys.length === 0) return;
+        keys.forEach(k => { exportedData[k] = sourceMap[k]; });
+        const grp = EM_DATA_GROUPS.find(g => g.items.some(it => it.id === itemId));
+        if (grp) selectedGroups.add(grp.id);
+    });
+
+    if (Object.keys(exportedData).length === 0) {
+        _dsShowAlert('error', '⚠️ Các mục đã chọn hiện chưa có dữ liệu trong Local Storage.');
+        return;
+    }
+
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const stamp = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}_${pad(now.getHours())}-${pad(now.getMinutes())}`;
+    const payload = {
+        app: 'English Master',
+        formatVersion: 1,
+        appVersion: '3.5.4',
+        exportedAt: now.toISOString(),
+        selectedGroups: Array.from(selectedGroups),
+        selectedItems: selectedIds,
+        data: exportedData
+    };
+
+    try {
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `english_master_backup_${stamp}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        _dsShowAlert('success', `✅ Đã xuất thành công ${selectedIds.length} mục (${Object.keys(exportedData).length} khóa dữ liệu).`);
+    } catch(err) {
+        _dsShowAlert('error', '❌ Không thể tạo tệp sao lưu: ' + (err && err.message ? err.message : 'Lỗi không xác định'));
+    }
+}
+
+function _dsWireDropzone() {
+    if (_dsState.dropzoneWired) return;
+    const dz = document.getElementById('dsDropzone');
+    if (!dz) return;
+    _dsState.dropzoneWired = true;
+
+    dz.addEventListener('dragover', e => {
+        e.preventDefault();
+        dz.classList.add('dragover');
+    });
+    dz.addEventListener('dragleave', () => {
+        dz.classList.remove('dragover');
+    });
+    dz.addEventListener('drop', e => {
+        e.preventDefault();
+        dz.classList.remove('dragover');
+        const files = e.dataTransfer && e.dataTransfer.files;
+        if (files && files.length > 0) {
+            _dsProcessImportFile(files[0]);
+        }
+    });
+}
+
+function handleImportFileSelected(e) {
+    const file = e && e.target && e.target.files && e.target.files[0];
+    if (file) _dsProcessImportFile(file);
+    if (e && e.target) e.target.value = '';
+}
+
+function _dsProcessImportFile(file) {
+    _dsHideAlert();
+    const reader = new FileReader();
+    reader.onload = () => {
+        try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            const normalized = _dsValidateBackupPayload(parsed);
+            _dsState.importedPayload = normalized;
+            _dsState.importedFileName = file.name || 'backup.json';
+
+            // Auto-select all items present in the imported file
+            _dsState.importSelected.clear();
+            _dsGetAllItems().forEach(item => {
+                const info = _dsInspectItem(item, normalized.data);
+                if (info.exists) _dsState.importSelected.add(item.id);
+            });
+
+            renderImportView();
+            _dsUpdateActionButton();
+        } catch(err) {
+            _dsState.importedPayload = null;
+            _dsState.importedFileName = '';
+            _dsState.importSelected.clear();
+            renderImportView();
+            _dsUpdateActionButton();
+            _dsShowAlert('error', '❌ ' + (err && err.message ? err.message : 'Tệp sao lưu không hợp lệ.'));
+        }
+    };
+    reader.onerror = () => {
+        _dsShowAlert('error', '❌ Không thể đọc tệp đã chọn.');
+    };
+    reader.readAsText(file, 'utf-8');
+}
+
+function _dsValidateBackupPayload(parsed) {
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('Cấu trúc tệp JSON không hợp lệ.');
+    }
+    if (parsed.app && parsed.app !== 'English Master') {
+        throw new Error('Tệp này không phải bản sao lưu của English Master.');
+    }
+
+    const rawData = (parsed.data && typeof parsed.data === 'object' && !Array.isArray(parsed.data))
+        ? parsed.data
+        : parsed;
+
+    const cleanData = {};
+    Object.keys(rawData).forEach(k => {
+        if (!_dsIsKnownAppKey(k)) return;
+        const val = rawData[k];
+        if (val === null || val === undefined) return;
+        const strVal = (typeof val === 'string') ? val : JSON.stringify(val);
+        if (_dsValidateKeyValue(k, strVal)) {
+            cleanData[k] = strVal;
+        }
+    });
+
+    if (Object.keys(cleanData).length === 0) {
+        throw new Error('Không tìm thấy dữ liệu hợp lệ của English Master trong tệp.');
+    }
+
+    return {
+        app: parsed.app || 'English Master',
+        appVersion: parsed.appVersion || '—',
+        exportedAt: parsed.exportedAt || null,
+        data: cleanData
+    };
+}
+
+function _dsValidateKeyValue(key, strVal) {
+    if (typeof strVal !== 'string') return false;
+    if (key === 'flyers_weakWords' || key === 'flyers_favoriteWords' || key === 'em_session_log') {
+        try { return Array.isArray(JSON.parse(strVal)); } catch(e) { return false; }
+    }
+    if (key === 'em_fc_resume' || key === 'em_timeout_config' || key.startsWith('grammarProgress_') || key.startsWith('em_fc_daily_') || key.startsWith('em_word_errors_')) {
+        try {
+            const obj = JSON.parse(strVal);
+            return !!obj && typeof obj === 'object' && !Array.isArray(obj);
+        } catch(e) { return false; }
+    }
+    if (key === 'em_app_theme') {
+        return typeof EM_VALID_THEMES !== 'undefined' ? EM_VALID_THEMES.has(strVal) : true;
+    }
+    if (key === 'em_parent_pin') {
+        return /^\d{4}$/.test(strVal);
+    }
+    if (key === 'flyers_preferred_voice_name') {
+        return strVal.length > 0;
+    }
+    if (/^(em_[A-Za-z0-9]+_|flyers_)(score|streak|total|correct|l_score|r_score|s_score|totalAnswered|correctAnswers)$/.test(key)) {
+        const n = Number(strVal);
+        return Number.isFinite(n) && n >= 0;
+    }
+    return true;
+}
+
+function setDataSyncImportMode(mode) {
+    _dsState.importMode = mode === 'merge' ? 'merge' : 'replace';
+    const repOpt = document.getElementById('dsModeReplaceOpt');
+    const mrgOpt = document.getElementById('dsModeMergeOpt');
+    if (repOpt) {
+        repOpt.classList.toggle('selected', _dsState.importMode === 'replace');
+        const r = repOpt.querySelector('input');
+        if (r) r.checked = (_dsState.importMode === 'replace');
+    }
+    if (mrgOpt) {
+        mrgOpt.classList.toggle('selected', _dsState.importMode === 'merge');
+        const r = mrgOpt.querySelector('input');
+        if (r) r.checked = (_dsState.importMode === 'merge');
+    }
+    if (_dsState.importedPayload) {
+        renderDataSyncChecklist('import');
+    }
+}
+
+function renderImportView() {
+    const loadedSec = document.getElementById('dsImportLoadedSection');
+    const infoEl = document.getElementById('dsImportFileInfo');
+    const dropzone = document.getElementById('dsDropzone');
+    if (!loadedSec || !infoEl || !dropzone) return;
+
+    if (!_dsState.importedPayload) {
+        loadedSec.style.display = 'none';
+        dropzone.style.display = 'block';
+        return;
+    }
+
+    dropzone.style.display = 'none';
+    loadedSec.style.display = 'flex';
+
+    let timeText = 'Không rõ thời gian';
+    if (_dsState.importedPayload.exportedAt) {
+        const d = new Date(_dsState.importedPayload.exportedAt);
+        if (!isNaN(d.getTime())) {
+            timeText = d.toLocaleString('vi-VN');
+        }
+    }
+
+    infoEl.innerHTML = `
+        <div style="min-width:0; flex:1;">
+            <div style="font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📄 ${_dsEscapeHtml(_dsState.importedFileName)}</div>
+            <div style="font-size:0.7rem; opacity:0.85; margin-top:2px;">Phiên bản: ${_dsEscapeHtml(_dsState.importedPayload.appVersion)} • Xuất lúc: ${_dsEscapeHtml(timeText)}</div>
+        </div>
+        <button type="button" class="ds-mini-btn" onclick="document.getElementById('dsImportFileInput').click()">🔄 Đổi tệp</button>`;
+
+    renderDataSyncChecklist('import');
+}
+
+function requestDataImportConfirm() {
+    if (!_dsState.importedPayload || _dsState.importSelected.size === 0) {
+        _dsShowAlert('error', '⚠️ Vui lòng chọn tệp backup và ít nhất 1 mục để nhập.');
+        return;
+    }
+    const modeLabel = _dsState.importMode === 'merge'
+        ? '<strong>Gộp thông minh (Merge)</strong>'
+        : '<strong>Ghi đè (Replace)</strong>';
+    const warnNote = _dsState.importMode === 'replace'
+        ? '<br><span style="color:#dc2626; font-weight:700;">Lưu ý:</span> Dữ liệu hiện tại của các mục đã chọn sẽ bị thay thế.'
+        : '<br>Từ vựng, nhật ký và tiến độ sẽ được gộp tự động để không mất dữ liệu cũ.';
+
+    const bodyEl = document.getElementById('dsConfirmBody');
+    if (bodyEl) {
+        bodyEl.innerHTML = `Bạn sắp nhập <strong>${_dsState.importSelected.size}</strong> mục dữ liệu ở chế độ ${modeLabel}.${warnNote}`;
+    }
+    const ov = document.getElementById('dsConfirmOverlay');
+    if (ov) ov.style.display = 'flex';
+}
+
+function closeDsConfirm() {
+    const ov = document.getElementById('dsConfirmOverlay');
+    if (ov) ov.style.display = 'none';
+}
+
+function _dsMergeWordArrays(existingArr, incomingArr) {
+    const merged = [];
+    const seen = new Set();
+    const pushItem = w => {
+        if (!w || typeof w !== 'object' || !w.en) return;
+        const norm = String(w.en).toLowerCase().trim();
+        if (!norm || seen.has(norm)) return;
+        seen.add(norm);
+        merged.push(w);
+    };
+    (Array.isArray(existingArr) ? existingArr : []).forEach(pushItem);
+    (Array.isArray(incomingArr) ? incomingArr : []).forEach(pushItem);
+    return merged;
+}
+
+function _dsMergeSessionLogs(existingArr, incomingArr) {
+    const map = new Map();
+    const ingest = entry => {
+        if (!entry || typeof entry !== 'object' || !entry.date || !entry.level) return;
+        const k = `${entry.date}|${entry.level}|${entry.mode || ''}|${entry.category || ''}`;
+        const prev = map.get(k);
+        if (!prev) {
+            map.set(k, Object.assign({}, entry));
+        } else {
+            const takeIncoming = (entry.answered || 0) > (prev.answered || 0) ||
+                ((entry.answered || 0) === (prev.answered || 0) && (entry.duration || 0) > (prev.duration || 0));
+            if (takeIncoming) {
+                map.set(k, Object.assign({}, entry));
+            }
+        }
+    };
+    (Array.isArray(existingArr) ? existingArr : []).forEach(ingest);
+    (Array.isArray(incomingArr) ? incomingArr : []).forEach(ingest);
+
+    const cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - 60);
+    const pad = n => String(n).padStart(2, '0');
+    const cutStr = `${cutoff.getFullYear()}-${pad(cutoff.getMonth()+1)}-${pad(cutoff.getDate())}`;
+    return Array.from(map.values()).filter(e => e.date >= cutStr);
+}
+
+function _dsApplyImportedItem(item, importMap, mode) {
+    const impKeys = _dsGetItemKeys(item, importMap);
+    if (impKeys.length === 0) return 0;
+
+    if (item.type === 'score') {
+        const pfx = `em_${item.level}_`;
+        const readFrom = (src, field, legacyKey) => {
+            if (Object.prototype.hasOwnProperty.call(src, pfx + field)) {
+                return parseInt(src[pfx + field], 10) || 0;
+            }
+            if (legacyKey && Object.prototype.hasOwnProperty.call(src, legacyKey)) {
+                return parseInt(src[legacyKey], 10) || 0;
+            }
+            return 0;
+        };
+
+        if (mode === 'merge') {
+            const curTot = parseInt(localStorage.getItem(pfx + 'total') || '0', 10) || 0;
+            const curSco = parseInt(localStorage.getItem(pfx + 'score') || '0', 10) || 0;
+            const impTot = readFrom(importMap, 'total', item.level === 'PreA1' ? 'flyers_total' : null);
+            const impSco = readFrom(importMap, 'score', item.level === 'PreA1' ? 'flyers_score' : null);
+            if (curTot > impTot || (curTot === impTot && curSco >= impSco)) {
+                return 1; // Keep higher existing record
+            }
+        }
+
+        const legacyMap = {
+            score: 'flyers_score', streak: 'flyers_streak', total: 'flyers_total',
+            correct: 'flyers_correct', l_score: 'flyers_l_score', r_score: 'flyers_r_score', s_score: 'flyers_s_score'
+        };
+        EM_SCORE_FIELDS.forEach(f => {
+            const val = readFrom(importMap, f, item.level === 'PreA1' ? legacyMap[f] : null);
+            localStorage.setItem(pfx + f, String(val));
+        });
+        if (item.level === 'PreA1') {
+            EM_LEGACY_PREA1_KEYS.forEach(lk => localStorage.removeItem(lk));
+        }
+        return EM_SCORE_FIELDS.length;
+    }
+
+    if (item.type === 'word_array') {
+        const key = item.keys[0];
+        const inc = _dsSafeParseJson(importMap[key], []);
+        if (mode === 'merge') {
+            const cur = _dsSafeParseJson(localStorage.getItem(key) || '[]', []);
+            localStorage.setItem(key, JSON.stringify(_dsMergeWordArrays(cur, inc)));
+        } else {
+            localStorage.setItem(key, JSON.stringify(inc));
+        }
+        return 1;
+    }
+
+    if (item.type === 'grammar') {
+        const key = item.keys[0];
+        const inc = _dsSafeParseJson(importMap[key], {});
+        if (mode === 'merge') {
+            const cur = _dsSafeParseJson(localStorage.getItem(key) || '{}', {});
+            const merged = Object.assign({}, cur);
+            Object.entries(inc).forEach(([modId, modVal]) => {
+                if (!modVal || typeof modVal !== 'object') return;
+                const prev = merged[modId];
+                if (!prev || (modVal.score || 0) > (prev.score || 0) || (modVal.done && !prev.done)) {
+                    merged[modId] = modVal;
+                }
+            });
+            localStorage.setItem(key, JSON.stringify(merged));
+        } else {
+            localStorage.setItem(key, JSON.stringify(inc));
+        }
+        return 1;
+    }
+
+    if (item.type === 'session_log') {
+        const key = item.keys[0];
+        const inc = _dsSafeParseJson(importMap[key], []);
+        if (mode === 'merge') {
+            const cur = _dsSafeParseJson(localStorage.getItem(key) || '[]', []);
+            localStorage.setItem(key, JSON.stringify(_dsMergeSessionLogs(cur, inc)));
+        } else {
+            localStorage.setItem(key, JSON.stringify(inc));
+        }
+        return 1;
+    }
+
+    if (item.type === 'fc_daily') {
+        if (mode === 'replace') {
+            const toRemove = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && k.startsWith(item.prefix)) toRemove.push(k);
+            }
+            toRemove.forEach(k => localStorage.removeItem(k));
+        }
+        impKeys.forEach(k => {
+            const inc = _dsSafeParseJson(importMap[k], {});
+            if (mode === 'merge') {
+                const cur = _dsSafeParseJson(localStorage.getItem(k) || '{}', {});
+                const merged = Object.assign({}, cur);
+                Object.entries(inc).forEach(([dateStr, words]) => {
+                    merged[dateStr] = _dsMergeWordArrays(merged[dateStr], words);
+                });
+                localStorage.setItem(k, JSON.stringify(merged));
+            } else {
+                localStorage.setItem(k, JSON.stringify(inc));
+            }
+        });
+        return impKeys.length;
+    }
+
+    if (item.type === 'word_errors') {
+        if (mode === 'replace') {
+            const toRemove = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && k.startsWith(item.prefix)) toRemove.push(k);
+            }
+            toRemove.forEach(k => localStorage.removeItem(k));
+        }
+        impKeys.forEach(k => {
+            const inc = _dsSafeParseJson(importMap[k], {});
+            if (mode === 'merge') {
+                const cur = _dsSafeParseJson(localStorage.getItem(k) || '{}', {});
+                const merged = Object.assign({}, cur);
+                Object.entries(inc).forEach(([wk, wv]) => {
+                    if (!wv || typeof wv !== 'object') return;
+                    const prev = merged[wk];
+                    if (!prev) {
+                        merged[wk] = wv;
+                    } else {
+                        merged[wk] = {
+                            en: wv.en || prev.en,
+                            vi: wv.vi || prev.vi || '',
+                            count: Math.max(prev.count || 0, wv.count || 0),
+                            ts: Math.max(prev.ts || 0, wv.ts || 0)
+                        };
+                    }
+                });
+                localStorage.setItem(k, JSON.stringify(merged));
+            } else {
+                localStorage.setItem(k, JSON.stringify(inc));
+            }
+        });
+        return impKeys.length;
+    }
+
+    // Scalar items: resume, pin, theme, timeout, voice
+    impKeys.forEach(k => {
+        localStorage.setItem(k, importMap[k]);
+    });
+    return impKeys.length;
+}
+
+function _dsRefreshRuntimeAfterImport() {
+    try {
+        weakWords = JSON.parse(localStorage.getItem('flyers_weakWords') || '[]') || [];
+    } catch(e) { weakWords = []; }
+    try {
+        favoriteWords = JSON.parse(localStorage.getItem('flyers_favoriteWords') || '[]') || [];
+    } catch(e) { favoriteWords = []; }
+
+    if (typeof loadLevelScores === 'function' && typeof currentCEFRLevel !== 'undefined') {
+        loadLevelScores(currentCEFRLevel);
+    }
+
+    if (typeof QUIZ_TIMEOUT_DEFAULTS !== 'undefined' && typeof QUIZ_TIMEOUT_CONFIG !== 'undefined') {
+        Object.assign(QUIZ_TIMEOUT_CONFIG, QUIZ_TIMEOUT_DEFAULTS);
+        if (typeof loadTimeoutConfigFromStorage === 'function') loadTimeoutConfigFromStorage();
+    }
+
+    if (typeof initTheme === 'function') initTheme();
+    if (typeof updateWeakCategory === 'function') updateWeakCategory();
+    if (typeof updateFavoriteCategory === 'function') updateFavoriteCategory();
+    if (typeof vocabularyData !== 'undefined' && typeof currentCategory !== 'undefined' && vocabularyData[currentCategory]) {
+        currentCardList = [...vocabularyData[currentCategory]];
+        if (typeof currentIndex !== 'undefined' && currentIndex >= currentCardList.length) {
+            currentIndex = Math.max(0, currentCardList.length - 1);
+        }
+    }
+    if (typeof renderCategories === 'function') renderCategories();
+    if (typeof updateStats === 'function') updateStats();
+    if (typeof updateStarButton === 'function') updateStarButton();
+    if (typeof currentMode !== 'undefined' && currentMode === 'card' && typeof loadCard === 'function') {
+        loadCard();
+    }
+
+    if (typeof currentMode !== 'undefined' && currentMode === 'grammar' && typeof renderGrammarHome === 'function') {
+        renderGrammarHome();
+    }
+
+    const pdOv = document.getElementById('parentDashOverlay');
+    if (pdOv && pdOv.style.display === 'flex' && typeof buildParentDashboard === 'function') {
+        buildParentDashboard();
+    }
+}
+
+function confirmExecuteImport() {
+    closeDsConfirm();
+    if (!_dsState.importedPayload || !_dsState.importedPayload.data) return;
+
+    const importMap = _dsState.importedPayload.data;
+    const selectedIds = Array.from(_dsState.importSelected);
+    if (selectedIds.length === 0) return;
+
+    let appliedItems = 0;
+    let writtenKeys = 0;
+    try {
+        selectedIds.forEach(itemId => {
+            const item = _dsFindItemById(itemId);
+            if (!item) return;
+            const count = _dsApplyImportedItem(item, importMap, _dsState.importMode);
+            if (count > 0) {
+                appliedItems++;
+                writtenKeys += count;
+            }
+        });
+        _dsRefreshRuntimeAfterImport();
+        renderDataSyncChecklist('import');
+        _dsShowAlert('success', `✅ Đã nhập thành công ${appliedItems} mục (${writtenKeys} khóa dữ liệu) và đồng bộ ứng dụng.`);
+    } catch(err) {
+        _dsShowAlert('error', '❌ Lỗi khi lưu dữ liệu vào Local Storage: ' + (err && err.message ? err.message : 'Có thể bộ nhớ trình duyệt đã đầy.'));
+    }
 }
 </script>
 </html>

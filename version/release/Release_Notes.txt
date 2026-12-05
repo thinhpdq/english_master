@@ -3,11 +3,12 @@ Release Notes
 ====================================================================================================
 
    * Build Branch:
-        release/github/20261122_1745_english_master_3_5_3
+        release/github/20261205_1115_english_master_3_5_4
 
    * Build Date:
-        2026-11-22 17:45
+        2026-12-05 11:15
 
    * Release Notes:
-        1) ⚡ Tra cứu Động từ Bất quy tắc: Gõ bất kỳ động từ bất quy tắc nào vào ô tìm kiếm (ví dụ: send, keep, buy...) — hệ thống tự động hiển thị flashcard với đầy đủ nghĩa tiếng Việt, V1 → V2 → V3, câu ví dụ kèm bản dịch và phát âm. Hỗ trợ 160+ động từ phổ biến.
-        2) 📐 Module Học Ngữ Pháp: Lộ trình học ngữ pháp theo nhiều cấp độ, gồm 3 bước: Lý thuyết → Luyện tập sửa câu sai (7 câu/chủ điểm) → Kiểm tra. Hệ thống tự động phát hiện và highlight đúng lỗi sai, đưa ra gợi ý có cấu trúc (lỗi ở đâu → tại sao sai → đáp án đúng) và chấp nhận linh hoạt nhiều cách diễn đạt đúng khác nhau.
+        1) 🎨 Mở rộng tùy chỉnh Giao diện (Themes) với 6 bộ màu sắc mới: Sky (Xanh da trời), Emerald (Xanh ngọc lục bảo), Violet (Tím mộng mơ), Rose (Hồng quyến rũ), Midnight (Tối huyền bí), Amber (Vàng hổ phách).
+        2) 💾 Import/Export dữ liệu ứng dụng: Sao lưu & khôi phục dữ liệu theo từng nhóm hoặc tất cả.
+        3) ✨ Bổ sung và tối ưu hóa các tính năng nâng cao giúp cải thiện hiệu suất ứng dụng.

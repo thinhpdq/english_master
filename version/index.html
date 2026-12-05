@@ -1345,7 +1345,7 @@
         <!-- STATS OVERVIEW -->
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-number">3.5.3</div>
+                <div class="stat-number">3.5.4</div>
                 <div class="stat-label">Latest Release</div>
             </div>
             <div class="stat-card">
@@ -1370,8 +1370,8 @@
             </div>
             <div class="filter-tags">
                 <button class="tag-btn active" onclick="setFilter('all', this)">All Versions</button>
-                <button class="tag-btn" onclick="setFilter('latest', this)">✨ Latest (3.5.3)</button>
-                <button class="tag-btn" onclick="setFilter('stable', this)">🛡️ Stable (3.5.2 - 3.0.0)</button>
+                <button class="tag-btn" onclick="setFilter('latest', this)">✨ Latest (3.5.4)</button>
+                <button class="tag-btn" onclick="setFilter('stable', this)">🛡️ Stable (3.5.3 - 3.0.0)</button>
                 <button class="tag-btn" onclick="setFilter('archive', this)">📜 Archive (2.0.0 - 1.0.0)</button>
             </div>
         </div>
@@ -1379,12 +1379,44 @@
         <!-- VERSION CARDS LIST -->
         <div class="version-grid" id="versionGrid">
 
-            <!-- VERSION 3.5.3 (LATEST BUILD) -->
-            <div class="version-card latest" data-category="latest" data-keywords="3.5.3 Grammar Module & Irregular Verb Lookup">
+            <!-- VERSION 3.5.4 (LATEST BUILD) -->
+            <div class="version-card latest" data-category="latest" data-keywords="3.5.4 Enhance application with advanced features">
+                <div class="card-header">
+                    <div class="version-title-group">
+                        <div class="version-title">english_master_3_5_4.html</div>
+                        <span class="status-badge badge-latest">✨ Latest Release</span>
+                    </div>
+                    <div class="meta-info">
+                        <span>📅 12/2026</span>
+                        <span>📦 ~13.1 MB</span>
+                    </div>
+                </div>
+
+                <div class="release-notes-box">
+                    <div class="release-notes-title">📋 3.5.4 — Enhance application with advanced features:</div>
+                    <ul class="release-notes-list">
+                        <li>🎨 Mở rộng tùy chỉnh Giao diện (Themes) với 6 bộ màu sắc mới: Sky (Xanh da trời), Emerald (Xanh ngọc lục bảo), Violet (Tím mộng mơ), Rose (Hồng quyến rũ), Midnight (Tối huyền bí), Amber (Vàng hổ phách). </li>
+                        <li>💾 Import/Export dữ liệu ứng dụng: Sao lưu & khôi phục dữ liệu theo từng nhóm hoặc tất cả.</li>
+                        <li>✨ Bổ sung và tối ưu hóa các tính năng nâng cao giúp cải thiện hiệu suất ứng dụng. </li>
+                    </ul>
+                </div>
+
+                <div class="card-actions">
+                    <button onclick="downloadVersionFile('./release/english_master_3_5_4.html', 'english_master_3_5_4.html', event)" class="btn btn-download">
+                        📥 Tải File HTML (3.5.4)
+                    </button>
+                    <a href="./release/english_master_3_5_4.html" target="_blank" rel="noopener" class="btn btn-launch">
+                        🚀 Chạy Trực Tiếp
+                    </a>
+                </div>
+            </div>
+
+            <!-- VERSION 3.5.3 -->
+            <div class="version-card latest" data-category="stable" data-keywords="3.5.3 Grammar Module & Irregular Verb Lookup">
                 <div class="card-header">
                     <div class="version-title-group">
                         <div class="version-title">english_master_3_5_3.html</div>
-                        <span class="status-badge badge-latest">✨ Latest Release</span>
+                        <span class="status-badge badge-stable">🛡️ Stable</span>
                     </div>
                     <div class="meta-info">
                         <span>📅 11/2026</span>

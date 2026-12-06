@@ -12,3 +12,14 @@ Release Notes
         1) 🎨 Mở rộng tùy chỉnh Giao diện (Themes) với 6 bộ màu sắc mới: Sky (Xanh da trời), Emerald (Xanh ngọc lục bảo), Violet (Tím mộng mơ), Rose (Hồng quyến rũ), Midnight (Tối huyền bí), Amber (Vàng hổ phách).
         2) 💾 Import/Export dữ liệu ứng dụng: Sao lưu & khôi phục dữ liệu theo từng nhóm hoặc tất cả.
         3) ✨ Bổ sung và tối ưu hóa các tính năng nâng cao giúp cải thiện hiệu suất ứng dụng.
+
+----------------------------------------------------------------------------------------------------
+    🌐 Truy cập ngay không cần cài đặt, không cần đăng ký:
+        👉 https://thinhpdq.github.io/english_master
+
+    📦 Tải bản Offline (chạy không cần Internet):
+        👉 https://thinhpdq.github.io/english_master/version
+
+    🎉 Miễn phí hoàn toàn, không quảng cáo, không thu thập dữ liệu.
+       (Khuyến nghị dùng trình duyệt Chrome để có giọng đọc TTS chuẩn nhất)
+----------------------------------------------------------------------------------------------------

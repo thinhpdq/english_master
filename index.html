@@ -296958,6 +296958,15 @@ function _evaluateShadowingText(spokenText, targetSentence) {
     };
 }
 
+function _isSpeechOfflineError(errCode) {
+    const code = String(errCode || '').toLowerCase();
+    if (code === 'network' || code === 'service-not-allowed' || code === 'language-not-supported') return true;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false && code !== 'not-allowed' && code !== 'audio-capture' && code !== 'no-speech' && code !== 'aborted') {
+        return true;
+    }
+    return false;
+}
+
 function _renderShadowingCompareBox(metrics) {
     const cmpBox = document.getElementById('shadowingCompareBox');
     if (!cmpBox || !metrics) return;
@@ -296979,10 +296988,13 @@ function _renderShadowingCompareBox(metrics) {
             <div style="font-size:0.75rem; opacity:0.9; margin-top:5px;">🗣️ Âm nghe được: "${_dlEscapeHtml(ev.transcript)}"</div>
         `);
     } else {
-        const mobileHint = _dlIsMobileDevice()
-            ? '📱 Chưa nhận được lời nói rõ từ Micro — hãy bấm lại <b>🎙️ Thu âm</b> hoặc chạm vào ô bên dưới để nói bằng <b>Micro 🎤 bàn phím</b>!'
-            : '💡 Chưa nhận được lời nói tự động từ Micro (kiểm tra kết nối hoặc quyền Mic) — bạn có thể bấm lại <b>🎙️ Thu âm</b> hoặc nhập câu vào ô bên dưới để kiểm tra.';
-        lines.push(`<div style="font-size:0.78rem; font-weight:700; color:var(--dl-text); line-height:1.45;">${mobileHint}</div>`);
+        const isOfflineErr = _isSpeechOfflineError(_shadowingRecError) || (typeof navigator !== 'undefined' && navigator.onLine === false);
+        const hintHtml = isOfflineErr
+            ? '📶 <b>Đang Offline:</b> Trình duyệt cần Wi-Fi/4G để Google nhận diện chữ từ giọng nói. Bản thu vẫn chạy <b>100% offline</b> để bạn nghe <b>▶️ Nghe giọng bạn</b> / <b>🔁 Mẫu → Giọng bạn</b>, hoặc dùng <b>Micro 🎤 bàn phím</b> bên dưới (nếu máy đã tải gói Offline)!'
+            : (_dlIsMobileDevice()
+                ? '📱 Chưa nhận được lời nói rõ từ Micro — hãy bấm lại <b>🎙️ Thu âm</b> hoặc chạm vào ô bên dưới để nói bằng <b>Micro 🎤 bàn phím</b>!'
+                : '💡 Chưa nhận được lời nói tự động từ Micro (kiểm tra kết nối hoặc quyền Mic) — bạn có thể bấm lại <b>🎙️ Thu âm</b> hoặc nhập câu vào ô bên dưới để kiểm tra.');
+        lines.push(`<div style="font-size:0.78rem; font-weight:700; color:var(--dl-text); line-height:1.45;">${hintHtml}</div>`);
     }
 
     if (Number.isFinite(metrics.voicedSec)) {
@@ -297430,8 +297442,12 @@ function startShadowingSpeechCheck() {
         rec.onerror = (err) => {
             if (sessionSeq !== _shadowingSessionSeq) return;
             const errCode = (err && err.error) ? err.error : 'blocked';
+            _shadowingRecError = errCode;
             _stopShadowingSpeechCheck(true);
-            if (errCode === 'no-speech') {
+            if (_isSpeechOfflineError(errCode)) {
+                // Mất mạng / không có Wi-Fi: Google SpeechRecognition không chạy được, tự chuyển sang MediaRecorder offline để user vẫn thu & nghe đối chiếu!
+                _startShadowingMediaRecorder(sessionSeq, true, true, true);
+            } else if (errCode === 'no-speech') {
                 if (statusEl) statusEl.innerText = '⚠️ Chưa nghe thấy giọng nói. Hãy bấm "🎙️ Thu âm" và nói to rõ hơn hoặc dùng ô Micro bàn phím bên dưới!';
             } else {
                 if (statusEl) statusEl.innerText = `🎙️ Micro bị chặn (${errCode}). Hãy chạm vào ô bên dưới → bấm Micro 🎤 trên Bàn phím Điện thoại!`;
@@ -297497,24 +297513,7 @@ function submitShadowingVoiceResult() {
     _renderShadowingCompareBox(_shadowingMetrics);
 }
 
-async function toggleShadowingRecord() {
-    if (_shadowingSpeechCheckActive) {
-        _stopShadowingSpeechCheck(false);
-        return;
-    }
-    if (_shadowingActive) {
-        stopShadowingRecording(false);
-        return;
-    }
-    const isMobile = _dlIsMobileDevice();
-    const hasSpeechRec = ('webkitSpeechRecognition' in window) || ('SpeechRecognition' in window);
-    // Trên Mobile (Android PWA / Chrome) có SpeechRecognition: hoạt động giống nút Micro của 🗣️ Luyện Nói
-    // (không mở song song getUserMedia vì Android khóa Micro độc quyền khiến SpeechRecognition không nhận được âm thanh).
-    if (isMobile && hasSpeechRec) {
-        startShadowingSpeechCheck();
-        return;
-    }
-
+async function _startShadowingMediaRecorder(sessionSeq, isMobile, skipRecognition, offlineFallback) {
     const recBtn = document.getElementById('btnShadowingRecord');
     const statusEl = document.getElementById('shadowingStatus');
     const playMineBtn = document.getElementById('btnShadowingPlayMine');
@@ -297522,26 +297521,33 @@ async function toggleShadowingRecord() {
     const voiceInp = document.getElementById('shadowingVoiceTextInput');
     const cmpBox = document.getElementById('shadowingCompareBox');
 
-    stopSpeechAudio();
-    _stopShadowingSpeechCheck(true);
-    const sessionSeq = ++_shadowingSessionSeq;
-    _shadowingTranscript = '';
-    _shadowingRecError = '';
-    _shadowingMetrics = null;
-    if (voiceInp) voiceInp.value = '';
-    if (cmpBox) { cmpBox.style.display = 'none'; cmpBox.innerHTML = ''; }
+    if (!offlineFallback) {
+        stopSpeechAudio();
+        _stopShadowingSpeechCheck(true);
+        _shadowingTranscript = '';
+        _shadowingRecError = '';
+        _shadowingMetrics = null;
+        if (voiceInp) voiceInp.value = '';
+        if (cmpBox) { cmpBox.style.display = 'none'; cmpBox.innerHTML = ''; }
+    }
 
-    if (!isMobile) {
+    if (!isMobile && !skipRecognition) {
         _startShadowingSpeechRecognizer(sessionSeq);
     }
 
     const stream = await initPersistentMicStream();
+    if (sessionSeq !== _shadowingSessionSeq) {
+        if (isMobile) _releaseGlobalMicStream();
+        return;
+    }
     if (!stream || typeof MediaRecorder === 'undefined') {
         _stopShadowingRecognition(true);
         if (statusEl) {
-            statusEl.innerText = isMobile
-                ? '📱 Trình duyệt di động: Hãy chạm vào ô bên dưới → bấm Micro 🎤 trên Bàn phím Điện thoại để nói & chấm %!'
-                : '⚠️ Trình duyệt chưa cấp quyền Micro hoặc không hỗ trợ ghi âm.';
+            statusEl.innerText = offlineFallback
+                ? '📶 Nhận diện giọng nói cần Wi-Fi/4G! Hãy chạm vào ô bên dưới → bấm Micro 🎤 trên bàn phím để nói offline.'
+                : (isMobile
+                    ? '📱 Trình duyệt di động: Hãy chạm vào ô bên dưới → bấm Micro 🎤 trên Bàn phím Điện thoại để nói & chấm %!'
+                    : '⚠️ Trình duyệt chưa cấp quyền Micro hoặc không hỗ trợ ghi âm.');
         }
         if (voiceInp) { try { voiceInp.focus(); } catch(e) {} }
         return;
@@ -297571,7 +297577,11 @@ async function toggleShadowingRecord() {
                 if (playMineBtn) playMineBtn.disabled = false;
                 if (cmpBtn) cmpBtn.disabled = false;
                 if (clrBtn) clrBtn.disabled = false;
-                if (statusEl) statusEl.innerText = '✅ Đã ghi âm xong! Bấm "▶️ Nghe giọng bạn" hoặc "🔁 Mẫu → Giọng bạn" để đối chiếu.';
+                if (statusEl) {
+                    statusEl.innerText = offlineFallback
+                        ? '✅ Đã ghi âm offline! Bấm "▶️ Nghe giọng bạn" hoặc "🔁 Mẫu → Giọng bạn" để đối chiếu (Google chấm % chữ cần Wi-Fi).'
+                        : '✅ Đã ghi âm xong! Bấm "▶️ Nghe giọng bạn" hoặc "🔁 Mẫu → Giọng bạn" để đối chiếu.';
+                }
 
                 const curItem = currentCardList && currentCardList[currentIndex];
                 const curTarget = _getDictationTargetSentence(curItem);
@@ -297589,7 +297599,11 @@ async function toggleShadowingRecord() {
         _shadowingRecorder.start(100);
         startAudioVisualizer('shadowingVisualizer');
         if (recBtn) { recBtn.classList.add('recording'); recBtn.innerText = '⏹️ Đang thu... (Bấm dừng)'; }
-        if (statusEl) statusEl.innerText = '🎤 Đang thu âm... Hãy đọc rõ ràng theo câu mẫu!';
+        if (statusEl) {
+            statusEl.innerText = offlineFallback
+                ? '📶 Đang Offline (Google chấm % cần Wi-Fi) — đang thu âm để bạn nghe lại & đối chiếu trực tiếp...'
+                : '🎤 Đang thu âm... Hãy đọc rõ ràng theo câu mẫu!';
+        }
 
         _shadowingStopTimer = setTimeout(() => {
             stopShadowingRecording(false);
@@ -297602,6 +297616,28 @@ async function toggleShadowingRecord() {
         if (recBtn) { recBtn.classList.remove('recording'); recBtn.innerText = '🎙️ Thu âm'; }
         if (statusEl) statusEl.innerText = '⚠️ Không thể khởi tạo bộ thu âm. Hãy chạm vào ô bên dưới → dùng Micro 🎤 trên bàn phím!';
     }
+}
+
+async function toggleShadowingRecord() {
+    if (_shadowingSpeechCheckActive) {
+        _stopShadowingSpeechCheck(false);
+        return;
+    }
+    if (_shadowingActive) {
+        stopShadowingRecording(false);
+        return;
+    }
+    const isMobile = _dlIsMobileDevice();
+    const hasSpeechRec = ('webkitSpeechRecognition' in window) || ('SpeechRecognition' in window);
+    // Trên Mobile (Android PWA / Chrome) có SpeechRecognition: hoạt động giống nút Micro của 🗣️ Luyện Nói
+    // (không mở song song getUserMedia vì Android khóa Micro độc quyền khiến SpeechRecognition không nhận được âm thanh).
+    if (isMobile && hasSpeechRec) {
+        startShadowingSpeechCheck();
+        return;
+    }
+
+    const sessionSeq = ++_shadowingSessionSeq;
+    await _startShadowingMediaRecorder(sessionSeq, isMobile, false, false);
 }
 
 function stopShadowingRecording(silent) {
@@ -298111,7 +298147,15 @@ function startSpeechRecognition() {
 
         recognition.onerror = (err) => {
             micBtn.classList.remove('listening');
-            resultBox.innerText = `🎙️ Micro local bị chặn (${err.error || 'quyền'}). Hãy thử lại hoặc chạm vào ô bàn phím bên dưới!`;
+            const errCode = (err && err.error) ? err.error : 'quyền';
+            if (typeof _isSpeechOfflineError === 'function' && _isSpeechOfflineError(errCode)) {
+                resultBox.innerText = '📶 Nhận diện giọng nói trên trình duyệt cần có Wi-Fi / 4G (Google Speech). Khi Offline, bạn hãy chạm vào ô bên dưới → bấm Micro 🎤 trên bàn phím (nếu đã tải gói Offline) để nói nhé!';
+                if (inputField) { try { inputField.focus(); } catch(e) {} }
+            } else if (errCode === 'no-speech') {
+                resultBox.innerText = '⚠️ Chưa nghe thấy giọng nói. Hãy bấm nút 🎤 và nói to rõ hơn hoặc dùng ô Micro bàn phím bên dưới!';
+            } else {
+                resultBox.innerText = `🎙️ Micro chưa thu được (${errCode}). Hãy thử lại hoặc chạm vào ô bàn phím bên dưới!`;
+            }
         };
 
         recognition.onend = () => {
@@ -298543,8 +298587,12 @@ function startMockSpeakingRecognition() {
     const inputArea = document.getElementById('mockSpeakingInputArea');
     const inputField = document.getElementById('mockSpeakingInput');
 
-    initPersistentMicStream();
-    startAudioVisualizer('mockWaveCanvas');
+    const isMobileRec = (typeof _dlIsMobileDevice === 'function') && _dlIsMobileDevice();
+    if (typeof _releaseGlobalMicStream === 'function' && isMobileRec) _releaseGlobalMicStream();
+    if (!isMobileRec) {
+        initPersistentMicStream();
+        startAudioVisualizer('mockWaveCanvas');
+    }
 
     micBtn.classList.add('listening');
     resultBox.style.display = 'block';
@@ -298574,11 +298622,17 @@ function startMockSpeakingRecognition() {
         submitMockSpeakingText();
     };
 
-    recognition.onerror = () => {
+    recognition.onerror = (err) => {
         micBtn.classList.remove('listening');
         stopAudioVisualizer();
         if (mockMicWatchdog) clearTimeout(mockMicWatchdog);
-        resultBox.querySelector('span').innerText = '❌ Chưa nghe rõ giọng đọc. Hãy bấm nút 🎤 để đọc lại hoặc sử dụng ô nhập bên dưới!';
+        const errCode = (err && err.error) ? err.error : '';
+        if (typeof _isSpeechOfflineError === 'function' && _isSpeechOfflineError(errCode)) {
+            resultBox.querySelector('span').innerText = '📶 Nhận diện giọng nói cần Wi-Fi/4G! Hãy chạm vào ô bên dưới → bấm Micro 🎤 trên bàn phím (hoặc nhập chữ) để nộp bài.';
+            if (inputField) { try { inputField.focus(); } catch(e) {} }
+        } else {
+            resultBox.querySelector('span').innerText = '❌ Chưa nghe rõ giọng đọc. Hãy bấm nút 🎤 để đọc lại hoặc sử dụng ô nhập bên dưới!';
+        }
     };
 
     try {

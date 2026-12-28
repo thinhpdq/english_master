@@ -274597,7 +274597,7 @@ window.grammarData['B1'] = {
                 <button type="button" class="tool-btn" onclick="playShadowingModel(true)">🐢 Nghe chậm (0.65x)</button>
             </div>
             <div class="dl-shadow-controls">
-                <button type="button" class="dl-rec-btn" id="btnShadowingRecord" onclick="toggleShadowingRecord()" title="Thu âm giọng đọc để đối chiếu & chấm % phát âm (Desktop)">🎙️ Thu âm</button>
+                <button type="button" class="dl-rec-btn" id="btnShadowingRecord" onclick="toggleShadowingRecord()" title="Thu âm giọng đọc &amp; nhận diện chấm % phát âm">🎙️ Thu âm</button>
                 <button type="button" class="tool-btn" id="btnShadowingPlayMine" onclick="playShadowingRecording()" disabled>▶️ Nghe giọng bạn</button>
                 <button type="button" class="tool-btn" id="btnShadowingCompare" onclick="compareShadowingAudio()" disabled>🔁 Mẫu → Giọng bạn</button>
                 <button type="button" class="tool-btn" id="btnShadowingClear" onclick="clearShadowingRecording(true)" title="Xóa bản ghi âm tạm trong RAM" disabled>🗑️ Xóa bản thu</button>
@@ -296860,15 +296860,25 @@ let _shadowingStopTimer = null;
 let _shadowingCompareTimer = null;
 let _shadowingPlaybackAudio = null;
 let _shadowingRecognition = null;
+let _shadowingSpeechCheckRec = null;
+let _shadowingSpeechCheckActive = false;
 let _shadowingTranscript = '';
 let _shadowingRecError = '';
 let _shadowingMetrics = null;
 let _shadowingActive = false;
+let _shadowingSessionSeq = 0;
 
 function _dlIsMobileDevice() {
-    return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
-        || ('ontouchstart' in window)
-        || (window.innerWidth <= 768);
+    const ua = navigator.userAgent || '';
+    return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua)
+        || (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1);
+}
+
+function _releaseGlobalMicStream() {
+    if (typeof globalAudioStream !== 'undefined' && globalAudioStream && typeof globalAudioStream.getTracks === 'function') {
+        try { globalAudioStream.getTracks().forEach(t => t.stop()); } catch(e) {}
+        globalAudioStream = null;
+    }
 }
 
 function _stopShadowingRecognition(abortNow) {
@@ -296881,9 +296891,27 @@ function _stopShadowingRecognition(abortNow) {
     }
 }
 
+function _stopShadowingSpeechCheck(abortNow) {
+    _shadowingSpeechCheckActive = false;
+    const recBtn = document.getElementById('btnShadowingRecord');
+    if (recBtn && !_shadowingActive) {
+        recBtn.classList.remove('recording');
+        recBtn.innerText = '🎙️ Thu âm';
+    }
+    if (_shadowingSpeechCheckRec) {
+        try {
+            if (abortNow) _shadowingSpeechCheckRec.abort();
+            else _shadowingSpeechCheckRec.stop();
+        } catch(e) {}
+        if (abortNow) _shadowingSpeechCheckRec = null;
+    }
+}
+
 function clearShadowingRecording(userTriggered) {
+    _shadowingSessionSeq++;
     if (_shadowingCompareTimer) { clearTimeout(_shadowingCompareTimer); _shadowingCompareTimer = null; }
     _stopShadowingRecognition(true);
+    _stopShadowingSpeechCheck(true);
     _shadowingTranscript = '';
     _shadowingRecError = '';
     _shadowingMetrics = null;
@@ -296952,8 +296980,8 @@ function _renderShadowingCompareBox(metrics) {
         `);
     } else {
         const mobileHint = _dlIsMobileDevice()
-            ? '📱 Điện thoại đang dùng Micro bàn phím: Hãy chạm vào ô phía trên và bấm <b>Micro 🎤 trên Bàn phím Điện thoại</b> để đọc &amp; chấm <b>%</b>!'
-            : '💡 Chưa nhận được lời nói tự động từ Micro (kiểm tra kết nối hoặc quyền Mic) — bạn có thể thu lại bằng <b>🎙️ Thu âm</b> hoặc nhập câu vào ô phía trên để kiểm tra.';
+            ? '📱 Chưa nhận được lời nói rõ từ Micro — hãy bấm lại <b>🎙️ Thu âm</b> hoặc chạm vào ô bên dưới để nói bằng <b>Micro 🎤 bàn phím</b>!'
+            : '💡 Chưa nhận được lời nói tự động từ Micro (kiểm tra kết nối hoặc quyền Mic) — bạn có thể bấm lại <b>🎙️ Thu âm</b> hoặc nhập câu vào ô bên dưới để kiểm tra.';
         lines.push(`<div style="font-size:0.78rem; font-weight:700; color:var(--dl-text); line-height:1.45;">${mobileHint}</div>`);
     }
 
@@ -297240,7 +297268,7 @@ function startShadowingPractice() {
     if (viEl) viEl.innerText = item.exampleVi || item.vi || '';
     if (statusEl) {
         statusEl.innerText = _dlIsMobileDevice()
-            ? '📱 Điện thoại: Chạm vào ô phía dưới → bấm Micro 🎤 trên bàn phím để nói & chấm % (hoặc bấm "🎙️ Thu âm").'
+            ? '📱 Điện thoại: Bấm "🎙️ Thu âm" để đọc qua Micro (hoặc chạm ô bên dưới dùng Micro 🎤 bàn phím).'
             : '💻 Desktop: Bấm "🎙️ Thu âm" để vừa thu âm đối chiếu vừa tự động chấm % phát âm.';
     }
     if (playMineBtn) playMineBtn.disabled = !_shadowingBlobUrl;
@@ -297256,7 +297284,24 @@ function playShadowingModel(slow) {
     if (target) speakText(null, target, slow ? 0.65 : 1.0);
 }
 
-function _startShadowingSpeechRecognizer() {
+function _refreshShadowingCompareFromTranscript(expectedSeq) {
+    if (expectedSeq !== _shadowingSessionSeq) return;
+    if (currentMode !== 'listening' || listeningSubMode !== 'shadowing') return;
+    const item = currentCardList && currentCardList[currentIndex];
+    const target = _getDictationTargetSentence(item);
+    const spoken = String(_shadowingTranscript || '').trim();
+    if (!target || !spoken) return;
+    const speechEval = _evaluateShadowingText(spoken, target);
+    if (!speechEval) return;
+    _shadowingMetrics = Object.assign({}, _shadowingMetrics || {}, { speechEval });
+    const statusEl = document.getElementById('shadowingStatus');
+    if (statusEl && !_shadowingActive) {
+        statusEl.innerText = `✅ Độ khớp phát âm: ${speechEval.overallPct}% — Bấm "▶️ Nghe giọng bạn" hoặc "🔁 Mẫu → Giọng bạn" để đối chiếu.`;
+    }
+    _renderShadowingCompareBox(_shadowingMetrics);
+}
+
+function _startShadowingSpeechRecognizer(sessionSeq) {
     if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
         return null;
     }
@@ -297265,11 +297310,12 @@ function _startShadowingSpeechRecognizer() {
         const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
         const rec = new SpeechRec();
         rec.lang = 'en-US';
-        rec.continuous = true;
+        rec.continuous = !_dlIsMobileDevice();
         rec.interimResults = true;
         rec.maxAlternatives = 1;
 
         rec.onresult = (ev) => {
+            if (typeof sessionSeq === 'number' && sessionSeq !== _shadowingSessionSeq) return;
             let finalParts = [];
             let interimParts = [];
             for (let i = 0; i < ev.results.length; i++) {
@@ -297283,11 +297329,20 @@ function _startShadowingSpeechRecognizer() {
                 _shadowingTranscript = combined;
                 const voiceInp = document.getElementById('shadowingVoiceTextInput');
                 if (voiceInp) voiceInp.value = combined;
+                if (!_shadowingActive && _shadowingMetrics) {
+                    _refreshShadowingCompareFromTranscript(_shadowingSessionSeq);
+                }
             }
         };
 
         rec.onerror = (err) => {
             _shadowingRecError = (err && err.error) ? err.error : 'blocked';
+        };
+
+        rec.onend = () => {
+            if (typeof sessionSeq === 'number' && sessionSeq === _shadowingSessionSeq && !_shadowingActive && _shadowingTranscript && _shadowingMetrics) {
+                _refreshShadowingCompareFromTranscript(_shadowingSessionSeq);
+            }
         };
 
         _shadowingRecognition = rec;
@@ -297296,6 +297351,113 @@ function _startShadowingSpeechRecognizer() {
     } catch(e) {
         _shadowingRecognition = null;
         return null;
+    }
+}
+
+function startShadowingSpeechCheck() {
+    if (_shadowingSpeechCheckActive) {
+        _stopShadowingSpeechCheck(false);
+        return;
+    }
+    const statusEl = document.getElementById('shadowingStatus');
+    const voiceInp = document.getElementById('shadowingVoiceTextInput');
+    const recBtn = document.getElementById('btnShadowingRecord');
+    const cmpBox = document.getElementById('shadowingCompareBox');
+    const item = currentCardList && currentCardList[currentIndex];
+    const target = _getDictationTargetSentence(item);
+    if (!target) return;
+
+    stopSpeechAudio();
+    if (_shadowingActive) stopShadowingRecording(true);
+    _stopShadowingRecognition(true);
+    // Giải phóng luồng getUserMedia trước để Android PWA không bị khóa phần cứng Micro
+    _releaseGlobalMicStream();
+
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+        if (statusEl) statusEl.innerText = '🎙️ Trình duyệt di động: Hãy chạm vào ô bên dưới → Bấm Micro 🎤 trên Bàn phím Điện thoại để nói & chấm %!';
+        if (voiceInp) { try { voiceInp.focus(); } catch(e) {} }
+        return;
+    }
+
+    const sessionSeq = ++_shadowingSessionSeq;
+    _shadowingTranscript = '';
+    if (voiceInp) voiceInp.value = '';
+    if (cmpBox) { cmpBox.style.display = 'none'; cmpBox.innerHTML = ''; }
+
+    try {
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const rec = new SpeechRec();
+        rec.lang = 'en-US';
+        rec.continuous = false;
+        rec.interimResults = true;
+        rec.maxAlternatives = 1;
+
+        _shadowingSpeechCheckRec = rec;
+        _shadowingSpeechCheckActive = true;
+        if (recBtn) {
+            recBtn.classList.add('recording');
+            recBtn.innerText = '⏹️ Đang nghe... (Bấm dừng)';
+        }
+        if (statusEl) statusEl.innerText = '🎤 Đang lắng nghe trực tiếp từ Micro... Hãy đọc câu mẫu bằng tiếng Anh!';
+
+        let latestTranscript = '';
+        let scored = false;
+
+        rec.onresult = (ev) => {
+            if (sessionSeq !== _shadowingSessionSeq) return;
+            let finalParts = [];
+            let interimParts = [];
+            for (let i = 0; i < ev.results.length; i++) {
+                const r = ev.results[i];
+                if (!r || !r[0] || !r[0].transcript) continue;
+                if (r.isFinal) finalParts.push(r[0].transcript);
+                else interimParts.push(r[0].transcript);
+            }
+            const combined = (finalParts.join(' ') + ' ' + interimParts.join(' ')).trim();
+            if (combined) {
+                latestTranscript = combined;
+                _shadowingTranscript = combined;
+                if (voiceInp) voiceInp.value = combined;
+                if (statusEl) statusEl.innerText = `🗣️ Đang nhận diện: "${combined}"`;
+            }
+            if (finalParts.length > 0 && !scored) {
+                scored = true;
+                _stopShadowingSpeechCheck(false);
+                submitShadowingVoiceResult();
+            }
+        };
+
+        rec.onerror = (err) => {
+            if (sessionSeq !== _shadowingSessionSeq) return;
+            const errCode = (err && err.error) ? err.error : 'blocked';
+            _stopShadowingSpeechCheck(true);
+            if (errCode === 'no-speech') {
+                if (statusEl) statusEl.innerText = '⚠️ Chưa nghe thấy giọng nói. Hãy bấm "🎙️ Thu âm" và nói to rõ hơn hoặc dùng ô Micro bàn phím bên dưới!';
+            } else {
+                if (statusEl) statusEl.innerText = `🎙️ Micro bị chặn (${errCode}). Hãy chạm vào ô bên dưới → bấm Micro 🎤 trên Bàn phím Điện thoại!`;
+                if (voiceInp) { try { voiceInp.focus(); } catch(e) {} }
+            }
+        };
+
+        rec.onend = () => {
+            if (sessionSeq !== _shadowingSessionSeq) return;
+            _shadowingSpeechCheckActive = false;
+            _shadowingSpeechCheckRec = null;
+            if (recBtn && !_shadowingActive) {
+                recBtn.classList.remove('recording');
+                recBtn.innerText = '🎙️ Thu âm';
+            }
+            if (!scored && latestTranscript) {
+                scored = true;
+                submitShadowingVoiceResult();
+            }
+        };
+
+        rec.start();
+    } catch (err) {
+        _stopShadowingSpeechCheck(true);
+        if (statusEl) statusEl.innerText = '⚠️ Không khởi động được Micro. Hãy chạm vào ô bên dưới → bấm Micro 🎤 trên bàn phím!';
+        if (voiceInp) { try { voiceInp.focus(); } catch(e) {} }
     }
 }
 
@@ -297336,10 +297498,23 @@ function submitShadowingVoiceResult() {
 }
 
 async function toggleShadowingRecord() {
+    if (_shadowingSpeechCheckActive) {
+        _stopShadowingSpeechCheck(false);
+        return;
+    }
     if (_shadowingActive) {
         stopShadowingRecording(false);
         return;
     }
+    const isMobile = _dlIsMobileDevice();
+    const hasSpeechRec = ('webkitSpeechRecognition' in window) || ('SpeechRecognition' in window);
+    // Trên Mobile (Android PWA / Chrome) có SpeechRecognition: hoạt động giống nút Micro của 🗣️ Luyện Nói
+    // (không mở song song getUserMedia vì Android khóa Micro độc quyền khiến SpeechRecognition không nhận được âm thanh).
+    if (isMobile && hasSpeechRec) {
+        startShadowingSpeechCheck();
+        return;
+    }
+
     const recBtn = document.getElementById('btnShadowingRecord');
     const statusEl = document.getElementById('shadowingStatus');
     const playMineBtn = document.getElementById('btnShadowingPlayMine');
@@ -297348,21 +297523,24 @@ async function toggleShadowingRecord() {
     const cmpBox = document.getElementById('shadowingCompareBox');
 
     stopSpeechAudio();
+    _stopShadowingSpeechCheck(true);
+    const sessionSeq = ++_shadowingSessionSeq;
     _shadowingTranscript = '';
     _shadowingRecError = '';
     _shadowingMetrics = null;
     if (voiceInp) voiceInp.value = '';
     if (cmpBox) { cmpBox.style.display = 'none'; cmpBox.innerHTML = ''; }
 
-    // Khởi động SpeechRecognition đồng bộ trong cử chỉ click (trước await getUserMedia)
-    _startShadowingSpeechRecognizer();
+    if (!isMobile) {
+        _startShadowingSpeechRecognizer(sessionSeq);
+    }
 
     const stream = await initPersistentMicStream();
     if (!stream || typeof MediaRecorder === 'undefined') {
         _stopShadowingRecognition(true);
         if (statusEl) {
-            statusEl.innerText = _dlIsMobileDevice()
-                ? '📱 Trình duyệt di động đang chặn Micro trực tiếp. Hãy chạm vào ô bên dưới → bấm Micro 🎤 trên Bàn phím Điện thoại để nói & chấm %!'
+            statusEl.innerText = isMobile
+                ? '📱 Trình duyệt di động: Hãy chạm vào ô bên dưới → bấm Micro 🎤 trên Bàn phím Điện thoại để nói & chấm %!'
                 : '⚠️ Trình duyệt chưa cấp quyền Micro hoặc không hỗ trợ ghi âm.';
         }
         if (voiceInp) { try { voiceInp.focus(); } catch(e) {} }
@@ -297380,10 +297558,13 @@ async function toggleShadowingRecord() {
             if (_shadowingStopTimer) { clearTimeout(_shadowingStopTimer); _shadowingStopTimer = null; }
             _stopShadowingRecognition(false);
             stopAudioVisualizer('shadowingVisualizer');
+            // Trên Mobile giải phóng stream ngay sau khi thu xong để không khóa phần cứng Micro
+            if (isMobile) _releaseGlobalMicStream();
             if (recBtn) { recBtn.classList.remove('recording'); recBtn.innerText = '🎙️ Thu âm'; }
-            if (_shadowingChunks.length > 0) {
+            if (_shadowingChunks.length > 0 && sessionSeq === _shadowingSessionSeq) {
                 if (_shadowingBlobUrl) { try { URL.revokeObjectURL(_shadowingBlobUrl); } catch(e) {} }
-                const blob = new Blob(_shadowingChunks, { type: 'audio/webm' });
+                const mime = (_shadowingRecorder && _shadowingRecorder.mimeType) ? _shadowingRecorder.mimeType : 'audio/webm';
+                const blob = new Blob(_shadowingChunks, { type: mime });
                 _shadowingChunks = [];
                 _shadowingBlobUrl = URL.createObjectURL(blob);
                 const clrBtn = document.getElementById('btnShadowingClear');
@@ -297395,10 +297576,12 @@ async function toggleShadowingRecord() {
                 const curItem = currentCardList && currentCardList[currentIndex];
                 const curTarget = _getDictationTargetSentence(curItem);
                 setTimeout(async () => {
-                    if (!_shadowingBlobUrl || currentMode !== 'listening' || listeningSubMode !== 'shadowing') return;
+                    if (sessionSeq !== _shadowingSessionSeq || !_shadowingBlobUrl || currentMode !== 'listening' || listeningSubMode !== 'shadowing') return;
                     _shadowingMetrics = await _analyzeShadowingBlob(blob, curTarget);
                     _renderShadowingCompareBox(_shadowingMetrics);
                 }, 380);
+            } else {
+                _shadowingChunks = [];
             }
         };
 
@@ -297415,20 +297598,23 @@ async function toggleShadowingRecord() {
         _shadowingActive = false;
         _stopShadowingRecognition(true);
         stopAudioVisualizer('shadowingVisualizer');
+        if (isMobile) _releaseGlobalMicStream();
         if (recBtn) { recBtn.classList.remove('recording'); recBtn.innerText = '🎙️ Thu âm'; }
-        if (statusEl) statusEl.innerText = '⚠️ Không thể khởi tạo bộ thu âm. Bạn có thể dùng ô Micro bàn phím bên dưới!';
+        if (statusEl) statusEl.innerText = '⚠️ Không thể khởi tạo bộ thu âm. Hãy chạm vào ô bên dưới → dùng Micro 🎤 trên bàn phím!';
     }
 }
 
 function stopShadowingRecording(silent) {
     if (_shadowingStopTimer) { clearTimeout(_shadowingStopTimer); _shadowingStopTimer = null; }
     _stopShadowingRecognition(!!silent);
+    if (silent) _stopShadowingSpeechCheck(true);
     if (_shadowingRecorder && _shadowingRecorder.state === 'recording') {
         try { _shadowingRecorder.stop(); } catch (e) {}
     }
     _shadowingActive = false;
     stopAudioVisualizer('shadowingVisualizer');
     if (silent) {
+        if (_dlIsMobileDevice()) _releaseGlobalMicStream();
         const recBtn = document.getElementById('btnShadowingRecord');
         if (recBtn) { recBtn.classList.remove('recording'); recBtn.innerText = '🎙️ Thu âm'; }
     }
@@ -297871,6 +298057,7 @@ function submitMobileVoiceResult() {
 
 function startSpeechRecognition() {
     clearInterval(timerInterval);
+    if (typeof _releaseGlobalMicStream === 'function') _releaseGlobalMicStream();
     const micBtn = document.getElementById('micBtn');
     const resultBox = document.getElementById('speakingResult');
     const inputField = document.getElementById('speakingVoiceTextInput');

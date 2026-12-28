@@ -1,0 +1,40 @@
+{
+  "id": "./",
+  "name": "English Master — Tự Học Tiếng Anh Toàn Diện",
+  "short_name": "English Master",
+  "description": "Ứng dụng tự học tiếng Anh 100% Offline: 15,000+ từ vựng CEFR (Pre-A1 → B2), IELTS Academic, IT, Giao Tiếp, Ngữ pháp, True SRS, Deep Listening, Đọc hiểu & 44 âm IPA.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0284c7",
+  "background_color": "#f0f9ff",
+  "lang": "vi",
+  "categories": ["education", "books"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

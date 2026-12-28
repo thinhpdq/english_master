@@ -628,6 +628,16 @@
             font-weight: bold;
         }
 
+        .release-notes-list code {
+            background: rgba(56, 189, 248, 0.14);
+            color: #7dd3fc;
+            padding: 1px 6px;
+            border-radius: 4px;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            font-family: Consolas, Monaco, monospace;
+            font-size: 0.84em;
+        }
+
         .card-actions {
             display: flex;
             gap: 12px;
@@ -1345,7 +1355,7 @@
         <!-- STATS OVERVIEW -->
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-number">3.5.4</div>
+                <div class="stat-number">3.9.0</div>
                 <div class="stat-label">Latest Release</div>
             </div>
             <div class="stat-card">
@@ -1366,12 +1376,12 @@
         <div class="controls-bar">
             <div class="search-box">
                 <span class="search-icon">🔍</span>
-                <input type="text" id="searchInput" placeholder="Tìm kiếm phiên bản (VD: 3.5.0, IELTS, B2, PCM WAV)..." onkeyup="filterVersions()">
+                <input type="text" id="searchInput" placeholder="Tìm kiếm phiên bản (VD: 3.9.0, SRS, PWA, IPA, IELTS)..." onkeyup="filterVersions()">
             </div>
             <div class="filter-tags">
                 <button class="tag-btn active" onclick="setFilter('all', this)">All Versions</button>
-                <button class="tag-btn" onclick="setFilter('latest', this)">✨ Latest (3.5.4)</button>
-                <button class="tag-btn" onclick="setFilter('stable', this)">🛡️ Stable (3.5.3 - 3.0.0)</button>
+                <button class="tag-btn" onclick="setFilter('latest', this)">✨ Latest (3.9.0)</button>
+                <button class="tag-btn" onclick="setFilter('stable', this)">🛡️ Stable (3.8.0 - 3.0.0)</button>
                 <button class="tag-btn" onclick="setFilter('archive', this)">📜 Archive (2.0.0 - 1.0.0)</button>
             </div>
         </div>
@@ -1379,12 +1389,173 @@
         <!-- VERSION CARDS LIST -->
         <div class="version-grid" id="versionGrid">
 
-            <!-- VERSION 3.5.4 (LATEST BUILD) -->
-            <div class="version-card latest" data-category="latest" data-keywords="3.5.4 Enhance application with advanced features">
+            <!-- VERSION 3.9.0 (LATEST BUILD) -->
+            <div class="version-card latest" data-category="latest" data-keywords="3.9.0 Platform Evolution Dual-Target PWA AppState Refactor service worker manifest offline ios android">
+                <div class="card-header">
+                    <div class="version-title-group">
+                        <div class="version-title">english_master_3_9_0.html</div>
+                        <span class="status-badge badge-latest">✨ Latest Release</span>
+                    </div>
+                    <div class="meta-info">
+                        <span>📅 12/2026</span>
+                        <span>📦 ~13.4 MB</span>
+                    </div>
+                </div>
+
+                <div class="release-notes-box">
+                    <div class="release-notes-title">📋 3.9.0 — Platform Evolution: Dual-Target PWA &amp; AppState Refactor:</div>
+                    <ul class="release-notes-list">
+                        <li><span>🧩 Chuẩn hóa toàn bộ trạng thái ứng dụng về namespace <code>window.AppState</code> (nav, scores, vocab, timers, audio, features, mockExam) kèm alias tương thích ngược 100%.</span></li>
+                        <li><span>📱 Hỗ trợ <b>Dual-Target Build</b>: giữ nguyên bản Single-File Offline (<code>file://</code>/USB) đồng thời bổ sung bộ PWA (<code>manifest.json</code>, Service Worker <code>sw.js</code>, icon SVG/PNG) cho phép cài đặt ra màn hình chính trên iOS/Android và chạy offline trên web.</span></li>
+                    </ul>
+                </div>
+
+                <div class="card-actions">
+                    <button onclick="downloadVersionFile('./release/english_master_3_9_0.html', 'english_master_3_9_0.html', event)" class="btn btn-download">
+                        📥 Tải File HTML (3.9.0)
+                    </button>
+                    <a href="./release/english_master_3_9_0.html" target="_blank" rel="noopener" class="btn btn-launch">
+                        🚀 Chạy Trực Tiếp
+                    </a>
+                </div>
+            </div>
+
+            <!-- VERSION 3.8.0 -->
+            <div class="version-card" data-category="stable" data-keywords="3.8.0 Content Depth Daily Grammar Reading Passage IELTS Builder Writing IPA Minimal Pairs">
+                <div class="card-header">
+                    <div class="version-title-group">
+                        <div class="version-title">english_master_3_8_0.html</div>
+                        <span class="status-badge badge-stable">🛡️ Stable</span>
+                    </div>
+                    <div class="meta-info">
+                        <span>📅 12/2026</span>
+                        <span>📦 ~13.4 MB</span>
+                    </div>
+                </div>
+
+                <div class="release-notes-box">
+                    <div class="release-notes-title">📋 3.8.0 — Content Depth: Daily Grammar, Reading Passage, IELTS Builder &amp; IPA:</div>
+                    <ul class="release-notes-list">
+                        <li><span>💬 Ngữ pháp Giao Tiếp Hàng Ngày (<code>data/grammar/daily_grammar.js</code>): 8 chủ điểm khẩu ngữ thực dụng × 7 bài tập tương tác, hoàn thiện 8/8 trình độ có lộ trình Ngữ pháp.</span></li>
+                        <li><span>📖 Thẻ chuyên đề <b>Đọc Hiểu</b> riêng (hiển thị đúng ở A2/B1/B2/IELTS): 16 bài đọc hiểu kèm câu hỏi MCQ &amp; True/False/Not Given, đọc mẫu TTS và bôi sáng dẫn chứng theo trình độ đang chọn.</span></li>
+                        <li><span>🏛️ Thẻ chuyên đề <b>IELTS Writing</b> riêng (chỉ hiển thị ở trình độ IELTS): Ghép khung đoạn Task 1/2 kết nối kho cụm từ <code>ielts_part39–44</code>, đếm từ trực tiếp &amp; checklist 4 tiêu chí.</span></li>
+                        <li><span>🔤 Thẻ chuyên đề <b>Phát Âm IPA</b> riêng: Bảng 44 âm IPA lọc từ thực tế theo đúng trình độ đang chọn &amp; 👂 24 cặp âm tối thiểu (Minimal Pairs) phân tầng theo trình độ.</span></li>
+                    </ul>
+                </div>
+
+                <div class="card-actions">
+                    <button onclick="downloadVersionFile('./release/english_master_3_8_0.html', 'english_master_3_8_0.html', event)" class="btn btn-download">
+                        📥 Tải File HTML (3.8.0)
+                    </button>
+                    <a href="./release/english_master_3_8_0.html" target="_blank" rel="noopener" class="btn btn-launch">
+                        🚀 Chạy Trực Tiếp
+                    </a>
+                </div>
+            </div>
+
+            <!-- VERSION 3.7.0 -->
+            <div class="version-card" data-category="stable" data-keywords="3.7.0 Daily Habits Custom Decks Per-Level Lists heatmap daily goal notes">
+                <div class="card-header">
+                    <div class="version-title-group">
+                        <div class="version-title">english_master_3_7_0.html</div>
+                        <span class="status-badge badge-stable">🛡️ Stable</span>
+                    </div>
+                    <div class="meta-info">
+                        <span>📅 12/2026</span>
+                        <span>📦 ~13.3 MB</span>
+                    </div>
+                </div>
+
+                <div class="release-notes-box">
+                    <div class="release-notes-title">📋 3.7.0 — Daily Habits, Custom Decks &amp; Per-Level Lists:</div>
+                    <ul class="release-notes-list">
+                        <li><span>🎯 Mục tiêu học hằng ngày (<code>em_daily_goal</code>) &amp; 🗓️ Heatmap 90 ngày trực quan trong Bảng Theo Dõi Học Tập.</span></li>
+                        <li><span>🃏 Bộ thẻ tự tạo (<code>em_custom_decks</code>) hỗ trợ dán nhanh danh sách từ hoặc thêm từ đang xem + 📝 Ghi chú mẹo nhớ cá nhân (<code>em_word_notes</code>) ngay trên mặt sau thẻ.</span></li>
+                        <li><span>🗂️ Tách biệt danh sách Yêu Thích &amp; Chưa Thuộc độc lập theo từng trình độ (<code>em_&lt;Level&gt;_*</code>) kèm Auto-Migration an toàn và đồng bộ qua Import/Export.</span></li>
+                    </ul>
+                </div>
+
+                <div class="card-actions">
+                    <button onclick="downloadVersionFile('./release/english_master_3_7_0.html', 'english_master_3_7_0.html', event)" class="btn btn-download">
+                        📥 Tải File HTML (3.7.0)
+                    </button>
+                    <a href="./release/english_master_3_7_0.html" target="_blank" rel="noopener" class="btn btn-launch">
+                        🚀 Chạy Trực Tiếp
+                    </a>
+                </div>
+            </div>
+
+            <!-- VERSION 3.6.0 -->
+            <div class="version-card" data-category="stable" data-keywords="3.6.0 True SRS Deep Listening Dictation Shadowing SM-2">
+                <div class="card-header">
+                    <div class="version-title-group">
+                        <div class="version-title">english_master_3_6_0.html</div>
+                        <span class="status-badge badge-stable">🛡️ Stable</span>
+                    </div>
+                    <div class="meta-info">
+                        <span>📅 12/2026</span>
+                        <span>📦 ~13.2 MB</span>
+                    </div>
+                </div>
+
+                <div class="release-notes-box">
+                    <div class="release-notes-title">📋 3.6.0 — True SRS &amp; Deep Listening (Dictation + Shadowing):</div>
+                    <ul class="release-notes-list">
+                        <li><span>🧠 Lặp lại ngắt quãng chuẩn SM-2 (True SRS): 4 mức đánh giá trí nhớ (Chưa nhớ / Khó nhớ / Đã nhớ / Quá dễ) với lịch ôn động (<code>em_srs_*</code>), nhãn mức nhớ trên thẻ, bộ lọc <b>🔔 Đến Hạn</b> + phím tắt <code>1–4</code>.</span></li>
+                        <li><span>🎧 Nghe sâu 3 chế độ (Deep Listening): Bổ sung <b>✍️ Nghe Chép Câu (Dictation)</b> so khớp từng từ sai/thiếu trực quan và <b>🎙️ Nhại Âm (Shadowing)</b> ghi âm giọng nói, vẽ sóng âm &amp; phát đối chiếu Audio mẫu.</span></li>
+                        <li><span>💾 Đồng bộ Dữ Liệu SRS: Hỗ trợ sao lưu, kiểm tra và hợp nhất thông minh (Smart Merge) lịch sử SRS theo từng trình độ.</span></li>
+                    </ul>
+                </div>
+
+                <div class="card-actions">
+                    <button onclick="downloadVersionFile('./release/english_master_3_6_0.html', 'english_master_3_6_0.html', event)" class="btn btn-download">
+                        📥 Tải File HTML (3.6.0)
+                    </button>
+                    <a href="./release/english_master_3_6_0.html" target="_blank" rel="noopener" class="btn btn-launch">
+                        🚀 Chạy Trực Tiếp
+                    </a>
+                </div>
+            </div>
+
+            <!-- VERSION 3.5.5 -->
+            <div class="version-card" data-category="stable" data-keywords="3.5.5 Flashcard UX Keyboard Shortcuts Code Hygiene Active Recall Auto-Play">
+                <div class="card-header">
+                    <div class="version-title-group">
+                        <div class="version-title">english_master_3_5_5.html</div>
+                        <span class="status-badge badge-stable">🛡️ Stable</span>
+                    </div>
+                    <div class="meta-info">
+                        <span>📅 12/2026</span>
+                        <span>📦 ~13.1 MB</span>
+                    </div>
+                </div>
+
+                <div class="release-notes-box">
+                    <div class="release-notes-title">📋 3.5.5 — Flashcard UX, Keyboard Shortcuts &amp; Code Hygiene:</div>
+                    <ul class="release-notes-list">
+                        <li><span>🔁 Thẻ học ngược (Việt → Anh): Luyện nhớ chủ động (Active Recall), đảo mặt trước/sau và tự động ẩn nút phát âm mặt trước cho đến khi kiểm tra.</span></li>
+                        <li><span>▶️ Chế độ Tự động học (Auto-Play): Tự phát âm, lật thẻ, đọc câu mẫu và chuyển thẻ kế tiếp rảnh tay (tự dừng khi chuyển tab/chế độ).</span></li>
+                        <li><span>⌨️ Phím tắt bàn phím toàn diện: Hỗ trợ lật thẻ (Space), chuyển thẻ (←/→), nghe lại (R/E/S), đánh dấu (1/2), yêu thích (F), chọn đáp án Quiz/Ngữ pháp (1–4) và đóng modal (Esc).</span></li>
+                        <li><span>🧹 Dọn dẹp các hàm JS trùng tên trong mã nguồn &amp; nâng cấp bộ kiểm tra build tự động.</span></li>
+                    </ul>
+                </div>
+
+                <div class="card-actions">
+                    <button onclick="downloadVersionFile('./release/english_master_3_5_5.html', 'english_master_3_5_5.html', event)" class="btn btn-download">
+                        📥 Tải File HTML (3.5.5)
+                    </button>
+                    <a href="./release/english_master_3_5_5.html" target="_blank" rel="noopener" class="btn btn-launch">
+                        🚀 Chạy Trực Tiếp
+                    </a>
+                </div>
+            </div>
+
+            <!-- VERSION 3.5.4 -->
+            <div class="version-card" data-category="stable" data-keywords="3.5.4 Enhance application with advanced features themes import export">
                 <div class="card-header">
                     <div class="version-title-group">
                         <div class="version-title">english_master_3_5_4.html</div>
-                        <span class="status-badge badge-latest">✨ Latest Release</span>
+                        <span class="status-badge badge-stable">🛡️ Stable</span>
                     </div>
                     <div class="meta-info">
                         <span>📅 12/2026</span>

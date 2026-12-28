@@ -4,9 +4,9 @@
 
 **Ứng dụng tự học tiếng Anh toàn diện, chạy Offline chỉ với một file HTML duy nhất trên mọi thiết bị.**
 
-![Version](https://img.shields.io/badge/Version-3.5.4-be185d?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-3.9.0-be185d?style=for-the-badge)
 ![Release Date](https://img.shields.io/badge/Release-Dec%202026-6366f1?style=for-the-badge)
-![Platform](https://img.shields.io/badge/Platform-100%25%20Offline%20HTML-8b5cf6?style=for-the-badge)
+![Platform](https://img.shields.io/badge/Platform-Single--File%20%2B%20PWA-8b5cf6?style=for-the-badge)
 ![Vocabulary](https://img.shields.io/badge/Vocabulary-15%2C000%2B%20Words-ec4899?style=for-the-badge)
 
 🌐 **[English Master Online — Trang Chủ & Phiên Bản Mới Nhất](https://thinhpdq.github.io/english_master/version)**
@@ -34,6 +34,33 @@
 ---
 
 ## 📋 Nhật Ký Cập Nhật
+
+### `3.9.0` — Platform Evolution: Dual-Target PWA & AppState Refactor *(12/2026)*
+- 🧩 **Kiến trúc `window.AppState`**: Quy tụ hơn 35 biến trạng thái rời rạc (`nav`, `scores`, `vocab`, `timers`, `audio`, `features`, `mockExam`) về một namespace thống nhất kèm alias tương thích ngược 100%.
+- 📱 **Dual-Target Build (Single-File Offline + PWA)**: Nâng cấp `build_single_file.py` vừa xuất tệp độc lập `english_master_3_9_0.html` (chạy trực tiếp `file://` qua USB/Zalo), vừa đồng bộ `manifest.json`, Service Worker `sw.js` (pre-cache toàn bộ 248 tệp dữ liệu) và gói `deploy/pwa/` để cài đặt ra màn hình chính trên iOS/Android.
+
+### `3.8.0` — Content Depth: Daily Grammar, Reading Passage, IELTS Builder & IPA *(12/2026)*
+- 💬 **Ngữ pháp Giao Tiếp Hàng Ngày (`data/grammar/daily_grammar.js`)**: 8 chủ điểm khẩu ngữ thực dụng × 7 bài tập tương tác, hoàn thiện 8/8 trình độ đều có lộ trình Ngữ pháp và đồng bộ qua Import/Export.
+- 📖 **Thẻ chuyên đề Đọc Hiểu (`📖 Đọc Hiểu` — chỉ hiển thị ở A2/B1/B2/IELTS)**: 16 đoạn văn đọc hiểu đúng theo trình độ đang chọn, kèm 64 câu hỏi MCQ & True/False/Not Given, đọc mẫu TTS và bôi sáng trực tiếp câu dẫn chứng.
+- 🏛️ **Thẻ chuyên đề IELTS Writing (`🏛️ IELTS Writing` — chỉ hiển thị ở trình độ IELTS)**: Hỗ trợ ghép khung câu Task 1/Task 2 kết nối trực tiếp kho cụm từ học thuật (`ielts_part39–44`), bộ đếm từ mục tiêu và checklist tự kiểm tra 4 tiêu chí.
+- 🔤 **Thẻ chuyên đề Phát Âm IPA (`🔤 Phát Âm IPA`)**: Bảng 44 âm IPA tương tác lọc từ thực tế theo đúng trình độ đang chọn, kết hợp luyện phân biệt 24 cặp âm tối thiểu (Minimal Pairs) phân tầng theo trình độ.
+
+### `3.7.0` — Daily Habits, Custom Decks & Per-Level Lists *(12/2026)*
+- 🎯 **Mục tiêu học hằng ngày (`em_daily_goal`)**: Theo dõi số từ/câu & số phút học mỗi ngày bằng thanh tiến độ trực quan ngay dưới bảng điểm và tùy chỉnh mục tiêu cá nhân.
+- 🗓️ **Heatmap Học Tập 90 ngày**: Lịch nhiệt trực quan ngay trong `📊 Theo Dõi Học Tập` (tự thích ứng cả **6 Themes**), lưu lịch sử tối đa 90 ngày.
+- 🃏 **Bộ Thẻ Tự Tạo (`em_custom_decks`) & 📝 Ghi Chú Mẹo Nhớ (`em_word_notes`)**: Tự tạo bộ từ cá nhân bằng cách dán nhanh danh sách hoặc thêm trực tiếp từ thẻ đang học; ghi chú mẹo nhớ cá nhân hiển thị ngay mặt sau thẻ.
+- 🗂️ **Tách danh sách Yêu Thích & Chưa Thuộc theo từng trình độ (`em_<Level>_*`)**: Tự động di chuyển (Auto-Migration) dữ liệu cũ không mất từ, đồng thời giữ tương thích ngược 100% khi nhập file backup cũ qua Import/Export.
+
+### `3.6.0` — True SRS & Deep Listening (Dictation + Shadowing) *(12/2026)*
+- 🧠 **Lặp lại ngắt quãng chuẩn SM-2 (True SRS)**: 4 mức đánh giá trí nhớ (**Chưa nhớ / Khó nhớ / Đã nhớ / Quá dễ**) với lịch ôn động (`em_srs_<Level>`), nhãn mức nhớ trên thẻ, phím tắt `1`–`4` & bộ lọc **🔔 Đến Hạn**.
+- 🎧 **Nghe sâu 3 chế độ (Deep Listening)**: Bổ sung **✍️ Nghe Chép Câu (Dictation)** so khớp từng từ sai/thiếu trực quan kèm gợi ý và **🎙️ Nhại Âm (Shadowing)** ghi âm giọng nói qua Microphone, vẽ sóng âm trực tiếp & phát đối chiếu Audio mẫu.
+- 💾 **Đồng bộ Dữ Liệu SRS**: Hỗ trợ sao lưu, kiểm tra và hợp nhất thông minh (Smart Merge) lịch sử SRS theo từng trình độ.
+
+### `3.5.5` — Flashcard UX, Keyboard Shortcuts & Code Hygiene *(12/2026)*
+- 🔁 **Thẻ học ngược (Việt → Anh)**: Luyện nhớ chủ động (Active Recall), đảo mặt trước/sau và tự động ẩn nút phát âm mặt trước cho đến khi kiểm tra.
+- ▶️ **Chế độ Tự động học (Auto-Play)**: Tự phát âm, lật thẻ, đọc câu mẫu và chuyển thẻ kế tiếp rảnh tay (tự dừng khi chuyển tab/chế độ).
+- ⌨️ **Phím tắt bàn phím toàn diện**: Hỗ trợ lật thẻ (`Space`), chuyển thẻ (`←`/`→`), nghe lại (`R`/`E`/`S`), đánh dấu (`1`/`2`), yêu thích (`F`), chọn đáp án Quiz/Ngữ pháp (`1`–`4`) và đóng modal (`Esc`).
+- 🧹 **Dọn dẹp các hàm JS trùng tên** trong mã nguồn & nâng cấp bộ kiểm tra build tự động.
 
 ### `3.5.4` — Enhance application with advanced features *(12/2026)*
 - 🎨 Mở rộng tùy chỉnh Giao diện (Themes) với 6 bộ màu sắc mới: **Sky** (Xanh da trời), **Emerald** (Xanh ngọc lục bảo), **Violet** (Tím mộng mơ), **Rose** (Hồng quyến rũ), **Midnight** (Tối huyền bí), **Amber** (Vàng hổ phách).

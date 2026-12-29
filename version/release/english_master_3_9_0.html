@@ -296863,6 +296863,7 @@ let _shadowingPlaybackAudio = null;
 let _shadowingRecognition = null;
 let _shadowingSpeechCheckRec = null;
 let _shadowingSpeechCheckActive = false;
+let _shadowingWatchdogTimer = null;
 let _shadowingTranscript = '';
 let _shadowingRecError = '';
 let _shadowingMetrics = null;
@@ -296892,8 +296893,32 @@ function _stopShadowingRecognition(abortNow) {
     }
 }
 
+function _getPreferredSpeechRecLang() {
+    try {
+        const saved = localStorage.getItem('em_rec_lang');
+        if (saved === 'en-GB' || saved === 'en-US') return saved;
+    } catch(e) {}
+    try {
+        const voice = (typeof getBestEnglishVoice === 'function') ? getBestEnglishVoice() : null;
+        if (voice && voice.lang && /en[-_](gb|uk)/i.test(voice.lang)) return 'en-GB';
+    } catch(e) {}
+    const navLang = (typeof navigator !== 'undefined' && navigator.language) ? navigator.language : '';
+    if (/en[-_](gb|uk)/i.test(navLang)) return 'en-GB';
+    return 'en-US';
+}
+
+function _getAltSpeechRecLang(curLang) {
+    return (curLang === 'en-GB') ? 'en-US' : 'en-GB';
+}
+
+function _saveWorkingSpeechRecLang(lang) {
+    if (lang !== 'en-GB' && lang !== 'en-US') return;
+    try { localStorage.setItem('em_rec_lang', lang); } catch(e) {}
+}
+
 function _stopShadowingSpeechCheck(abortNow) {
     _shadowingSpeechCheckActive = false;
+    if (_shadowingWatchdogTimer) { clearTimeout(_shadowingWatchdogTimer); _shadowingWatchdogTimer = null; }
     const recBtn = document.getElementById('btnShadowingRecord');
     if (recBtn && !_shadowingActive) {
         recBtn.classList.remove('recording');
@@ -297367,8 +297392,8 @@ function _startShadowingSpeechRecognizer(sessionSeq) {
     }
 }
 
-function startShadowingSpeechCheck() {
-    if (_shadowingSpeechCheckActive) {
+function startShadowingSpeechCheck(forcedLang, triedAltLang) {
+    if (!forcedLang && _shadowingSpeechCheckActive) {
         _stopShadowingSpeechCheck(false);
         return;
     }
@@ -297383,6 +297408,7 @@ function startShadowingSpeechCheck() {
     stopSpeechAudio();
     if (_shadowingActive) stopShadowingRecording(true);
     _stopShadowingRecognition(true);
+    if (_shadowingWatchdogTimer) { clearTimeout(_shadowingWatchdogTimer); _shadowingWatchdogTimer = null; }
     // Giải phóng luồng getUserMedia trước để Android PWA không bị khóa phần cứng Micro
     _releaseGlobalMicStream();
 
@@ -297393,6 +297419,8 @@ function startShadowingSpeechCheck() {
     }
 
     const sessionSeq = ++_shadowingSessionSeq;
+    const recLang = forcedLang || _getPreferredSpeechRecLang();
+    const isOfflineNow = (typeof navigator !== 'undefined' && navigator.onLine === false);
     _shadowingTranscript = '';
     if (voiceInp) voiceInp.value = '';
     if (cmpBox) { cmpBox.style.display = 'none'; cmpBox.innerHTML = ''; }
@@ -297400,7 +297428,7 @@ function startShadowingSpeechCheck() {
     try {
         const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
         const rec = new SpeechRec();
-        rec.lang = 'en-US';
+        rec.lang = recLang;
         rec.continuous = false;
         rec.interimResults = true;
         rec.maxAlternatives = 1;
@@ -297411,13 +297439,48 @@ function startShadowingSpeechCheck() {
             recBtn.classList.add('recording');
             recBtn.innerText = '⏹️ Đang nghe... (Bấm dừng)';
         }
-        if (statusEl) statusEl.innerText = '🎤 Đang lắng nghe trực tiếp từ Micro... Hãy đọc câu mẫu bằng tiếng Anh!';
+        if (statusEl) {
+            statusEl.innerText = forcedLang
+                ? `🔄 Đang thử lại nhận diện (${recLang})... Hãy đọc câu mẫu bằng tiếng Anh!`
+                : `🎤 Đang lắng nghe trực tiếp từ Micro (${recLang})... Hãy đọc câu mẫu bằng tiếng Anh!`;
+        }
 
         let latestTranscript = '';
         let scored = false;
+        let gotResult = false;
+        let fallbackTriggered = false;
+
+        const armWatchdog = (ms) => {
+            if (_shadowingWatchdogTimer) clearTimeout(_shadowingWatchdogTimer);
+            _shadowingWatchdogTimer = setTimeout(() => {
+                if (sessionSeq !== _shadowingSessionSeq || scored || gotResult || fallbackTriggered) return;
+                fallbackTriggered = true;
+                _stopShadowingSpeechCheck(true);
+                if (isOfflineNow && !triedAltLang) {
+                    startShadowingSpeechCheck(_getAltSpeechRecLang(recLang), true);
+                    return;
+                }
+                _shadowingRecError = isOfflineNow ? 'network' : 'timeout';
+                if (isOfflineNow) {
+                    _startShadowingMediaRecorder(sessionSeq, true, true, true);
+                } else {
+                    if (statusEl) statusEl.innerText = '⏱️ Chưa thấy phản hồi từ Micro. Hãy bấm "🎙️ Thu âm" và nói to rõ hơn hoặc dùng ô Micro bàn phím bên dưới!';
+                }
+            }, ms);
+        };
+
+        armWatchdog(isOfflineNow ? 4200 : 8500);
+
+        rec.onspeechstart = () => {
+            if (sessionSeq !== _shadowingSessionSeq || gotResult) return;
+            armWatchdog(isOfflineNow ? 4500 : 7500);
+        };
 
         rec.onresult = (ev) => {
-            if (sessionSeq !== _shadowingSessionSeq) return;
+            if (sessionSeq !== _shadowingSessionSeq || fallbackTriggered) return;
+            gotResult = true;
+            if (_shadowingWatchdogTimer) { clearTimeout(_shadowingWatchdogTimer); _shadowingWatchdogTimer = null; }
+            _saveWorkingSpeechRecLang(recLang);
             let finalParts = [];
             let interimParts = [];
             for (let i = 0; i < ev.results.length; i++) {
@@ -297441,17 +297504,23 @@ function startShadowingSpeechCheck() {
         };
 
         rec.onnomatch = () => {
-            if (sessionSeq !== _shadowingSessionSeq) return;
+            if (sessionSeq !== _shadowingSessionSeq || fallbackTriggered) return;
             _stopShadowingSpeechCheck(true);
             if (statusEl) statusEl.innerText = '⚠️ Chưa khớp từ tiếng Anh rõ ràng. Hãy bấm "🎙️ Thu âm" và đọc lại rõ từng từ nhé!';
         };
 
         rec.onerror = (err) => {
-            if (sessionSeq !== _shadowingSessionSeq) return;
+            if (sessionSeq !== _shadowingSessionSeq || fallbackTriggered) return;
             const errCode = (err && err.error) ? err.error : 'blocked';
             _shadowingRecError = errCode;
             _stopShadowingSpeechCheck(true);
+            if ((errCode === 'language-not-supported' || (isOfflineNow && _isSpeechOfflineError(errCode))) && !triedAltLang) {
+                fallbackTriggered = true;
+                startShadowingSpeechCheck(_getAltSpeechRecLang(recLang), true);
+                return;
+            }
             if (_isSpeechOfflineError(errCode)) {
+                fallbackTriggered = true;
                 // Thiết bị/OS không hỗ trợ nhận diện chữ offline (VD: Android mới / Chrome Desktop): tự chuyển sang MediaRecorder offline để user vẫn thu & nghe đối chiếu!
                 _startShadowingMediaRecorder(sessionSeq, true, true, true);
             } else if (errCode === 'no-speech') {
@@ -297465,7 +297534,8 @@ function startShadowingSpeechCheck() {
         };
 
         rec.onend = () => {
-            if (sessionSeq !== _shadowingSessionSeq) return;
+            if (sessionSeq !== _shadowingSessionSeq || fallbackTriggered) return;
+            if (_shadowingWatchdogTimer) { clearTimeout(_shadowingWatchdogTimer); _shadowingWatchdogTimer = null; }
             _shadowingSpeechCheckActive = false;
             _shadowingSpeechCheckRec = null;
             if (recBtn && !_shadowingActive) {
@@ -297979,8 +298049,12 @@ function checkWritingAnswer() {
 }
 
 let _speakingRecognition = null;
+let _speakingWatchdogTimer = null;
+let _speakingSessionSeq = 0;
 
 function _stopSpeakingRecognition() {
+    _speakingSessionSeq++;
+    if (_speakingWatchdogTimer) { clearTimeout(_speakingWatchdogTimer); _speakingWatchdogTimer = null; }
     if (_speakingRecognition) {
         try { _speakingRecognition.abort(); } catch(e) {}
         _speakingRecognition = null;
@@ -298112,7 +298186,34 @@ function submitMobileVoiceResult() {
     }
 }
 
-function startSpeechRecognition() {
+function _scoreSpeakingRecognitionTranscript(rawTranscript, targetWord, item, inputField, resultBox) {
+    const transcript = String(rawTranscript || '').toLowerCase().trim();
+    if (!transcript) return;
+    if (inputField) inputField.value = transcript;
+
+    const matchScore = calculateStringMatch(transcript, targetWord);
+    if (matchScore >= 70) {
+        playSound('correct');
+        resultBox.innerText = `🎯 CHÍNH XÁC! Âm nghe được: "${transcript}" | Đáp án: "${targetWord}" (Độ khớp: ${matchScore}%)`;
+        totalAnswered++; score += 20; speakingScore += 5; correctAnswers++;
+        if (item) removeWeakWord(item);
+        saveUserData(); updateStats();
+        scheduleQuizNext(() => {
+            currentIndex = (currentIndex + 1) % currentCardList.length;
+            startSpeakingQuiz();
+        }, true, 'speakingNextBar');
+    } else {
+        playSound('wrong');
+        if (item) addWeakWord(item);
+        resultBox.innerText = `❌ CHƯA ĐÚNG! Âm nghe được: "${transcript}" | Đáp án chuẩn: "${targetWord}" (Độ khớp: ${matchScore}%)`;
+        scheduleQuizNext(() => {
+            currentIndex = (currentIndex + 1) % currentCardList.length;
+            startSpeakingQuiz();
+        }, false, 'speakingNextBar');
+    }
+}
+
+function startSpeechRecognition(forcedLang, triedAltLang) {
     clearInterval(timerInterval);
     stopSpeechAudio();
     if (typeof _releaseGlobalMicStream === 'function') _releaseGlobalMicStream();
@@ -298122,15 +298223,22 @@ function startSpeechRecognition() {
     const item = currentCardList[currentIndex];
     const targetWord = item ? item.en.toLowerCase().trim() : '';
 
-    if (_speakingRecognition) {
+    if (!forcedLang && _speakingRecognition) {
         _stopSpeakingRecognition();
         if (resultBox) resultBox.innerText = '⏹️ Đã dừng nghe Micro. Bấm lại 🎤 để đọc tiếp!';
         return;
     }
 
+    if (_speakingWatchdogTimer) { clearTimeout(_speakingWatchdogTimer); _speakingWatchdogTimer = null; }
+    const sessionSeq = ++_speakingSessionSeq;
+    const recLang = forcedLang || _getPreferredSpeechRecLang();
+    const isOfflineNow = (typeof navigator !== 'undefined' && navigator.onLine === false);
+
     if (inputField) inputField.value = '';
     micBtn.classList.add('listening');
-    resultBox.innerText = "Đang lắng nghe trực tiếp từ Micro... 🎤 (Hãy đọc từ bằng tiếng Anh)";
+    resultBox.innerText = forcedLang
+        ? `🔄 Đang thử nhận diện bằng gói ${recLang}... 🎤 (Hãy đọc từ "${targetWord}")`
+        : `Đang lắng nghe trực tiếp từ Micro (${recLang})... 🎤 (Hãy đọc từ bằng tiếng Anh)`;
 
     if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
         micBtn.classList.remove('listening');
@@ -298141,50 +298249,90 @@ function startSpeechRecognition() {
     try {
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         const recognition = new SpeechRecognition();
-        recognition.lang = 'en-US';
-        recognition.interimResults = false;
+        recognition.lang = recLang;
+        recognition.continuous = false;
+        recognition.interimResults = true;
         recognition.maxAlternatives = 1;
         _speakingRecognition = recognition;
 
+        let latestTranscript = '';
+        let scored = false;
+        let gotResult = false;
+        let fallbackTriggered = false;
+
+        const armWatchdog = (ms) => {
+            if (_speakingWatchdogTimer) clearTimeout(_speakingWatchdogTimer);
+            _speakingWatchdogTimer = setTimeout(() => {
+                if (sessionSeq !== _speakingSessionSeq || scored || gotResult || fallbackTriggered) return;
+                fallbackTriggered = true;
+                if (_speakingRecognition === recognition) _speakingRecognition = null;
+                try { recognition.abort(); } catch(e) {}
+                micBtn.classList.remove('listening');
+                if (isOfflineNow && !triedAltLang) {
+                    startSpeechRecognition(_getAltSpeechRecLang(recLang), true);
+                    return;
+                }
+                resultBox.innerText = isOfflineNow
+                    ? '📶 Trình duyệt trên máy này không phản hồi gói Offline khi tắt mạng. Hãy bật Wi-Fi/4G hoặc chạm vào ô xanh bên dưới → bấm Micro 🎤 trên bàn phím!'
+                    : '⏱️ Chưa thấy phản hồi từ Micro. Hãy bấm lại 🎤 để đọc hoặc dùng ô bàn phím bên dưới!';
+            }, ms);
+        };
+
+        armWatchdog(isOfflineNow ? 4000 : 7500);
+
+        recognition.onspeechstart = () => {
+            if (sessionSeq !== _speakingSessionSeq || gotResult) return;
+            armWatchdog(isOfflineNow ? 4200 : 7000);
+        };
+
         recognition.onresult = (event) => {
-            _speakingRecognition = null;
-            micBtn.classList.remove('listening');
-            const transcript = event.results[0][0].transcript.toLowerCase().trim();
-            if (inputField) inputField.value = transcript;
+            if (sessionSeq !== _speakingSessionSeq || fallbackTriggered) return;
+            gotResult = true;
+            if (_speakingWatchdogTimer) { clearTimeout(_speakingWatchdogTimer); _speakingWatchdogTimer = null; }
+            _saveWorkingSpeechRecLang(recLang);
 
-            const matchScore = calculateStringMatch(transcript, targetWord);
-
-            if (matchScore >= 70) {
-                playSound('correct');
-                resultBox.innerText = `🎯 CHÍNH XÁC! Âm nghe được: "${transcript}" | Đáp án: "${targetWord}" (Độ khớp: ${matchScore}%)`;
-                totalAnswered++; score += 20; speakingScore += 5; correctAnswers++;
-                if (item) removeWeakWord(item);
-                saveUserData(); updateStats();
-                scheduleQuizNext(() => {
-                    currentIndex = (currentIndex + 1) % currentCardList.length;
-                    startSpeakingQuiz();
-                }, true, 'speakingNextBar');
-            } else {
-                playSound('wrong');
-                if (item) addWeakWord(item);
-                resultBox.innerText = `❌ CHƯA ĐÚNG! Âm nghe được: "${transcript}" | Đáp án chuẩn: "${targetWord}" (Độ khớp: ${matchScore}%)`;
-                scheduleQuizNext(() => {
-                    currentIndex = (currentIndex + 1) % currentCardList.length;
-                    startSpeakingQuiz();
-                }, false, 'speakingNextBar');
+            let finalParts = [];
+            let interimParts = [];
+            for (let i = 0; i < event.results.length; i++) {
+                const r = event.results[i];
+                if (!r || !r[0] || !r[0].transcript) continue;
+                if (r.isFinal) finalParts.push(r[0].transcript);
+                else interimParts.push(r[0].transcript);
+            }
+            const combined = (finalParts.join(' ') + ' ' + interimParts.join(' ')).trim();
+            if (combined) {
+                latestTranscript = combined;
+                if (inputField) inputField.value = combined;
+                resultBox.innerText = `🗣️ Đang nhận diện: "${combined}"`;
+            }
+            if (finalParts.length > 0 && !scored) {
+                scored = true;
+                if (_speakingRecognition === recognition) _speakingRecognition = null;
+                micBtn.classList.remove('listening');
+                try { recognition.stop(); } catch(e) {}
+                _scoreSpeakingRecognitionTranscript(combined, targetWord, item, inputField, resultBox);
             }
         };
 
         recognition.onnomatch = () => {
-            _speakingRecognition = null;
+            if (sessionSeq !== _speakingSessionSeq || fallbackTriggered) return;
+            if (_speakingWatchdogTimer) { clearTimeout(_speakingWatchdogTimer); _speakingWatchdogTimer = null; }
+            if (_speakingRecognition === recognition) _speakingRecognition = null;
             micBtn.classList.remove('listening');
             resultBox.innerText = '⚠️ Chưa nhận ra từ vừa đọc. Hãy bấm 🎤 và đọc to rõ hơn nhé!';
         };
 
         recognition.onerror = (err) => {
-            _speakingRecognition = null;
+            if (sessionSeq !== _speakingSessionSeq || fallbackTriggered) return;
+            if (_speakingWatchdogTimer) { clearTimeout(_speakingWatchdogTimer); _speakingWatchdogTimer = null; }
+            if (_speakingRecognition === recognition) _speakingRecognition = null;
             micBtn.classList.remove('listening');
             const errCode = (err && err.error) ? err.error : 'quyền';
+            if ((errCode === 'language-not-supported' || (isOfflineNow && _isSpeechOfflineError(errCode))) && !triedAltLang) {
+                fallbackTriggered = true;
+                startSpeechRecognition(_getAltSpeechRecLang(recLang), true);
+                return;
+            }
             if (typeof _isSpeechOfflineError === 'function' && _isSpeechOfflineError(errCode)) {
                 resultBox.innerText = '📶 Thiết bị/trình duyệt này cần Wi-Fi / 4G để nhận diện giọng nói. Khi Offline, hãy chạm vào ô bên dưới → bấm Micro 🎤 trên bàn phím (nếu đã tải gói Offline) hoặc gõ chữ để kiểm tra!';
                 const isMobile = (typeof _dlIsMobileDevice === 'function') && _dlIsMobileDevice();
@@ -298199,12 +298347,19 @@ function startSpeechRecognition() {
         };
 
         recognition.onend = () => {
+            if (sessionSeq !== _speakingSessionSeq || fallbackTriggered) return;
+            if (_speakingWatchdogTimer) { clearTimeout(_speakingWatchdogTimer); _speakingWatchdogTimer = null; }
             if (_speakingRecognition === recognition) _speakingRecognition = null;
             micBtn.classList.remove('listening');
+            if (!scored && latestTranscript) {
+                scored = true;
+                _scoreSpeakingRecognitionTranscript(latestTranscript, targetWord, item, inputField, resultBox);
+            }
         };
 
         recognition.start();
     } catch (err) {
+        if (_speakingWatchdogTimer) { clearTimeout(_speakingWatchdogTimer); _speakingWatchdogTimer = null; }
         _speakingRecognition = null;
         micBtn.classList.remove('listening');
         resultBox.innerText = `🎙️ Không khởi động được Micro. Hãy thử lại!`;
@@ -298652,7 +298807,7 @@ function startMockSpeakingRecognition() {
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     const recognition = new SpeechRecognition();
-    recognition.lang = 'en-US';
+    recognition.lang = (typeof _getPreferredSpeechRecLang === 'function') ? _getPreferredSpeechRecLang() : 'en-US';
     recognition.interimResults = false;
 
     recognition.onresult = (event) => {
@@ -298692,7 +298847,7 @@ function startMockSpeakingRecognition() {
     } catch(e) {}
 
     mockMicWatchdog = setTimeout(() => {
-        try { recognition.stop(); } catch(e){}
+        try { recognition.abort(); } catch(e){}
         micBtn.classList.remove('listening');
         stopAudioVisualizer();
         resultBox.querySelector('span').innerText = '⏱️ Đã hết thời gian chờ micro. Bạn có thể bấm nút 🎤 để đọc lại!';

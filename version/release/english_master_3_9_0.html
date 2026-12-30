@@ -17,7 +17,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="English Master">
-<link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <title>English Master</title>
@@ -2606,6 +2605,48 @@ body[data-theme="midnight"] .dl-tok-err { background: #450a0a; color: #fecaca; b
 .dl-rec-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .dl-shadow-canvas { width: 100%; max-width: 320px; height: 40px; margin: 6px auto; display: none; border-radius: 10px; background: rgba(148,163,184,0.12); }
 .dl-shadow-status { font-size: 0.8rem; font-weight: 700; color: var(--dl-text); margin-top: 6px; min-height: 20px; }
+.desktop-soda-banner {
+    display: none;
+    margin: 8px auto 6px auto;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+    background: rgba(248, 250, 252, 0.92);
+    color: #334155;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: center;
+    width: 100%;
+    max-width: 560px;
+    box-sizing: border-box;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+.desktop-soda-banner.is-ready { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.desktop-soda-banner.is-downloadable { background: #eff6ff; border-color: #93c5fd; color: #1e40af; }
+.desktop-soda-banner.is-warn { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+.desktop-soda-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
+    transition: transform 0.14s ease, filter 0.14s ease;
+}
+.desktop-soda-btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+.desktop-soda-btn:active:not(:disabled) { transform: scale(0.96); }
+.desktop-soda-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+@media (hover: none) and (pointer: coarse) {
+    .desktop-soda-banner { display: none !important; }
+}
 .dl-voice-box {
     margin: 10px 0 8px 0;
     background: var(--dl-tint);
@@ -274604,6 +274645,7 @@ window.grammarData['B1'] = {
             </div>
             <canvas class="dl-shadow-canvas" id="shadowingVisualizer"></canvas>
             <div class="dl-shadow-status" id="shadowingStatus">💻 Desktop: Bấm "🎙️ Thu âm" rồi đọc theo câu mẫu phía trên.</div>
+            <div class="desktop-soda-banner" id="shadowingDesktopSodaBanner" style="display:none;"></div>
             <div class="dl-voice-box" id="shadowingVoiceBox">
                 <div class="dl-voice-title">📱 DÙNG CHO ĐIỆN THOẠI (Android / iPhone — Hoặc nhập tay đối chiếu):</div>
                 <input type="text" id="shadowingVoiceTextInput" class="search-input dl-voice-input"
@@ -274657,6 +274699,7 @@ window.grammarData['B1'] = {
         <button class="audio-btn" style="margin: 0 auto 10px auto;" onclick="speakText(null, currentCardList[currentIndex].en)">🔊</button>
         <button class="mic-btn" id="micBtn" onclick="startSpeechRecognition()">🎤</button>
                         <canvas id="speakingWaveCanvas" style="width:100%; height:36px; display:none; margin:6px 0; border-radius:10px; background:#f0f9ff; border:1px solid #7dd3fc;"></canvas>
+        <div class="desktop-soda-banner" id="speakingDesktopSodaBanner" style="display:none;"></div>
 
         <div style="margin: 14px 0; background: #ffffff; padding: 14px; border-radius: 16px; border: 3px solid #0284c7; box-shadow: 0 4px 12px rgba(2,132,199,0.2); width: 100%; box-sizing: border-box; text-align: center;">
             <div style="font-size: 0.9rem; font-weight: 800; color: #0284c7; margin-bottom: 6px;">📱 NÓI TIẾNG ANH TRÊN ĐIỆN THOẠI (CHUYỂN NÓI THÀNH CHỮ):</div>
@@ -274697,6 +274740,7 @@ window.grammarData['B1'] = {
         
         <button class="mic-btn" id="mockMicBtn" style="display:none;" onclick="startMockSpeakingRecognition()">🎤</button>
                 <canvas id="mockWaveCanvas" style="width:100%; height:36px; display:none; margin:6px 0; border-radius:10px; background:#f0f9ff; border:1px solid #7dd3fc;"></canvas>
+        <div class="desktop-soda-banner" id="mockDesktopSodaBanner" style="display:none;"></div>
         <div class="sentence-hint" id="mockSpeakingPhonetic" style="display:none;"></div>
 
         <div class="writing-input-area" id="mockSpeakingInputArea" style="display:none; width: 100%; text-align: center; margin-top: 8px;">
@@ -296056,6 +296100,7 @@ function showVoiceSettingsModal() {
     }
 
     renderVoiceList();
+    if (typeof _renderLinuxOfflineTtsModalBox === 'function') _renderLinuxOfflineTtsModalBox();
     setTimeout(() => renderVoiceList(), 250);
     setTimeout(() => renderVoiceList(), 700);
 }
@@ -296313,6 +296358,266 @@ function toggleIosTip() {
 
 let _ttsPlaySeq = 0;
 
+// ==========================================
+// LINUX DESKTOP OFFLINE NEURAL TTS (VITS / PIPER WASM + OPFS)
+// Chỉ kích hoạt trên Linux Desktop. Không đụng tới Mobile / Windows / macOS.
+// ==========================================
+const LINUX_TTS_ESM_URL = 'https://cdn.jsdelivr.net/npm/@diffusionstudio/vits-web@1.0.3/+esm';
+const LINUX_TTS_LS_KEY = 'em_linux_offline_tts_voice';
+const LINUX_TTS_CACHE_NAME = 'em-linux-tts-runtime-v1';
+let _linuxTtsModPromise = null;
+let _linuxTtsDownloading = false;
+let _linuxTtsProgressText = '';
+const _linuxTtsAudioCache = new Map();
+
+function _isLinuxDesktopTtsDevice() {
+    if (typeof _isDesktopSodaDevice === 'function' && !_isDesktopSodaDevice()) return false;
+    if (typeof _dlIsMobileDevice === 'function' && _dlIsMobileDevice()) return false;
+    const plat = (typeof navigator !== 'undefined' && navigator.platform) ? navigator.platform.toLowerCase() : '';
+    const ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent.toLowerCase() : '';
+    if (/android|windows|macintosh|iphone|ipad|ipod/i.test(ua)) return false;
+    return /linux|x11/.test(plat) || /linux/.test(ua);
+}
+
+function _getLinuxSavedTtsVoiceId() {
+    try { return localStorage.getItem(LINUX_TTS_LS_KEY) || ''; } catch (e) { return ''; }
+}
+
+function _hasLinuxOfflineTtsInstalled() {
+    return _isLinuxDesktopTtsDevice()
+        && _isDesktopSodaSecureContext()
+        && Boolean(_getLinuxSavedTtsVoiceId());
+}
+
+function _loadLinuxOfflineTtsModule() {
+    if (_linuxTtsModPromise) return _linuxTtsModPromise;
+    _linuxTtsModPromise = import(LINUX_TTS_ESM_URL).catch(err => {
+        _linuxTtsModPromise = null;
+        throw err;
+    });
+    return _linuxTtsModPromise;
+}
+
+async function _pickBestLinuxPiperVoiceId(ttsMod) {
+    const preferredOrder = [
+        'en_US-amy-low',
+        'en_US-lessac-low',
+        'en_US-hfc_female-medium',
+        'en_GB-alba-medium',
+        'en_GB-cori-medium'
+    ];
+    try {
+        if (ttsMod && typeof ttsMod.voices === 'function') {
+            const catalog = await ttsMod.voices();
+            if (catalog && typeof catalog === 'object') {
+                for (const vid of preferredOrder) {
+                    if (Object.prototype.hasOwnProperty.call(catalog, vid)) return vid;
+                }
+                const anyEn = Object.keys(catalog).find(k => /^en[_-](us|gb)/i.test(k));
+                if (anyEn) return anyEn;
+            }
+        }
+    } catch (e) {}
+    return 'en_US-hfc_female-medium';
+}
+
+async function _renderLinuxOfflineTtsModalBox() {
+    const box = document.getElementById('linuxOfflineTtsBox');
+    if (!box) return;
+    if (!_isLinuxDesktopTtsDevice()) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+    }
+
+    const voices = ('speechSynthesis' in window) ? (window.speechSynthesis.getVoices() || []) : [];
+    const hasOsLocalEn = voices.some(v => isEnglishVoice(v) && v.localService === true);
+    const savedVoiceId = _getLinuxSavedTtsVoiceId();
+    const isSecure = _isDesktopSodaSecureContext();
+    const isOfflineNow = (typeof navigator !== 'undefined' && navigator.onLine === false);
+
+    let bg = '#eff6ff';
+    let bd = '#93c5fd';
+    let fg = '#1e40af';
+    let html = '';
+
+    if (!isSecure) {
+        bg = '#fffbeb'; bd = '#fcd34d'; fg = '#92400e';
+        html = `
+            <div style="font-size:0.78rem; font-weight:800; color:${fg}; margin-bottom:4px;">🐧 Giọng đọc Offline trên Linux</div>
+            <div style="font-size:0.72rem; color:${fg}; line-height:1.5;">
+                File HTML mở trực tiếp (<code>file://</code>) không thể lưu bộ nhớ đệm giọng đọc AI (WASM/OPFS). Hãy mở bản <b>PWA (<code>https://</code>)</b> hoặc <code>http://localhost</code> để bấm tải giọng đọc Offline dùng lâu dài${hasOsLocalEn ? ' (hiện tại hệ thống đã có giọng OS local).' : '.'}
+            </div>`;
+    } else if (_linuxTtsDownloading) {
+        html = `
+            <div style="font-size:0.78rem; font-weight:800; color:${fg}; margin-bottom:4px;">⏳ Đang tải gói giọng đọc Offline cho Linux...</div>
+            <div style="font-size:0.72rem; color:${fg}; line-height:1.5;">${_linuxTtsProgressText || 'Đang nạp mô hình Neural TTS vào bộ nhớ thiết bị... Vui lòng giữ kết nối Internet.'}</div>`;
+    } else if (savedVoiceId) {
+        bg = '#ecfdf5'; bd = '#6ee7b7'; fg = '#065f46';
+        html = `
+            <div style="font-size:0.78rem; font-weight:800; color:${fg}; margin-bottom:4px;">🟢 Giọng đọc Neural Offline (Linux) đã sẵn sàng</div>
+            <div style="font-size:0.72rem; color:${fg}; line-height:1.45; margin-bottom:8px;">
+                Gói đã lưu: <code>${savedVoiceId}</code> — Tự động phát âm khi Linux mất Internet.
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" onclick="testLinuxOfflineTts()" style="padding:5px 10px; border-radius:8px; border:1px solid #10b981; background:#ffffff; color:#047857; font-size:0.73rem; font-weight:800; cursor:pointer;">▶️ Nghe thử Offline</button>
+                <button type="button" onclick="deleteLinuxOfflineTts()" style="padding:5px 10px; border-radius:8px; border:1px solid #fca5a5; background:#fff1f2; color:#be123c; font-size:0.73rem; font-weight:800; cursor:pointer;">🗑️ Xóa gói giọng</button>
+            </div>`;
+    } else {
+        html = `
+            <div style="font-size:0.78rem; font-weight:800; color:${fg}; margin-bottom:4px;">🐧 Phát âm Offline trên Linux (Neural TTS)</div>
+            <div style="font-size:0.72rem; color:${fg}; line-height:1.45; margin-bottom:8px;">
+                ${hasOsLocalEn
+                    ? 'Hệ thống Linux của bạn đã có giọng OS cục bộ, hoặc bạn có thể tải thêm giọng AI Neural tự nhiên dùng 100% offline:'
+                    : 'Chrome trên Linux chưa có sẵn giọng đọc Offline (khác với Windows). Tải gói giọng AI Piper (~25–63 MB, <b>chỉ 1 lần</b>) vào trình duyệt/PWA để phát âm bình thường ngay cả khi tắt Wi-Fi.'}
+            </div>
+            ${isOfflineNow
+                ? `<div style="font-size:0.72rem; font-weight:700; color:#b45309;">📶 Hãy bật Internet 1 lần để bấm tải gói giọng đọc Offline nhé!</div>`
+                : `<button type="button" onclick="downloadLinuxOfflineTts(event)" style="padding:6px 12px; border-radius:10px; border:none; background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#ffffff; font-size:0.75rem; font-weight:800; cursor:pointer; box-shadow:0 2px 6px rgba(37,99,235,0.28);">📥 Tải giọng đọc Offline (1 lần)</button>`}`;
+    }
+
+    box.style.display = 'block';
+    box.style.background = bg;
+    box.style.border = `1.5px solid ${bd}`;
+    box.style.borderRadius = '10px';
+    box.style.padding = '10px 12px';
+    box.innerHTML = html;
+}
+
+async function downloadLinuxOfflineTts(ev) {
+    if (!_isLinuxDesktopTtsDevice() || !_isDesktopSodaSecureContext()) return false;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        if (typeof showAppDialog === 'function') {
+            showAppDialog('Cần Internet (1 lần)', 'Hãy kết nối Wi-Fi/Mạng 1 lần để tải mô hình giọng đọc Offline về máy tính Linux nhé!');
+        }
+        return false;
+    }
+    const btn = (ev && ev.currentTarget) ? ev.currentTarget : null;
+    if (btn) btn.disabled = true;
+
+    _linuxTtsDownloading = true;
+    _linuxTtsProgressText = 'Đang nạp thư viện WASM Neural TTS...';
+    _renderLinuxOfflineTtsModalBox();
+
+    try {
+        const ttsMod = await _loadLinuxOfflineTtsModule();
+        const voiceId = await _pickBestLinuxPiperVoiceId(ttsMod);
+        _linuxTtsProgressText = `Đang tải mô hình giọng ${voiceId}... 0%`;
+        _renderLinuxOfflineTtsModalBox();
+
+        await ttsMod.download(voiceId, (prog) => {
+            if (prog && prog.total > 0) {
+                const pct = Math.min(100, Math.round((prog.loaded * 100) / prog.total));
+                const nextTxt = `Đang tải mô hình ${voiceId}... ${pct}%`;
+                if (nextTxt !== _linuxTtsProgressText) {
+                    _linuxTtsProgressText = nextTxt;
+                    _renderLinuxOfflineTtsModalBox();
+                }
+            }
+        });
+
+        // Warmup 1 câu ngắn ngay khi đang có mạng để WASM/ONNX runtime được Service Worker cache đầy đủ
+        _linuxTtsProgressText = 'Đang khởi tạo và lưu cache WASM chạy Offline...';
+        _renderLinuxOfflineTtsModalBox();
+        const warmBlob = await ttsMod.predict({ text: 'Hello.', voiceId });
+        if (warmBlob && warmBlob.size > 0) {
+            try { localStorage.setItem(LINUX_TTS_LS_KEY, voiceId); } catch (e) {}
+            const warmUrl = URL.createObjectURL(warmBlob);
+            _linuxTtsAudioCache.set(`hello.|${voiceId}`, warmUrl);
+        }
+        _linuxTtsDownloading = false;
+        _linuxTtsProgressText = '';
+        await _renderLinuxOfflineTtsModalBox();
+        testLinuxOfflineTts();
+        return true;
+    } catch (err) {
+        _linuxTtsDownloading = false;
+        _linuxTtsProgressText = '';
+        await _renderLinuxOfflineTtsModalBox();
+        if (typeof showAppDialog === 'function') {
+            showAppDialog('Chưa tải được giọng Offline', 'Không tải được gói giọng đọc Neural TTS (kiểm tra lại kết nối mạng hoặc bộ nhớ trình duyệt).');
+        }
+        return false;
+    }
+}
+
+async function testLinuxOfflineTts() {
+    if (!_hasLinuxOfflineTtsInstalled()) return;
+    stopSpeechAudio();
+    const mySeq = _ttsPlaySeq;
+    await _speakViaLinuxOfflineTts('Hello! Linux offline voice is ready.', 1.0, null, mySeq);
+}
+
+async function deleteLinuxOfflineTts() {
+    stopSpeechAudio();
+    const voiceId = _getLinuxSavedTtsVoiceId();
+    try { localStorage.removeItem(LINUX_TTS_LS_KEY); } catch (e) {}
+    for (const url of _linuxTtsAudioCache.values()) {
+        try { URL.revokeObjectURL(url); } catch (e) {}
+    }
+    _linuxTtsAudioCache.clear();
+    try {
+        const ttsMod = await _loadLinuxOfflineTtsModule();
+        if (voiceId && typeof ttsMod.remove === 'function') await ttsMod.remove(voiceId);
+        else if (typeof ttsMod.flush === 'function') await ttsMod.flush();
+    } catch (e) {}
+    try {
+        if ('caches' in window) await caches.delete(LINUX_TTS_CACHE_NAME);
+    } catch (e) {}
+    await _renderLinuxOfflineTtsModalBox();
+}
+
+async function _speakViaLinuxOfflineTts(text, rate, onEndCb, expectedSeq) {
+    const seqAtStart = (typeof expectedSeq === 'number') ? expectedSeq : _ttsPlaySeq;
+    const done = () => {
+        if (seqAtStart === _ttsPlaySeq && typeof onEndCb === 'function') onEndCb();
+    };
+    const voiceId = _getLinuxSavedTtsVoiceId();
+    if (!_hasLinuxOfflineTtsInstalled() || !voiceId) {
+        done();
+        _showTTSOfflineNotice();
+        return false;
+    }
+    try {
+        const cleanTxt = String(text || '').trim();
+        if (!cleanTxt) { done(); return false; }
+        const cacheKey = `${cleanTxt.toLowerCase()}|${voiceId}`;
+        let blobUrl = _linuxTtsAudioCache.get(cacheKey);
+        if (!blobUrl) {
+            const ttsMod = await _loadLinuxOfflineTtsModule();
+            if (seqAtStart !== _ttsPlaySeq) return false;
+            const wavBlob = await ttsMod.predict({ text: cleanTxt, voiceId });
+            if (seqAtStart !== _ttsPlaySeq) return false;
+            if (!wavBlob || !wavBlob.size) throw new Error('empty-wav');
+            blobUrl = URL.createObjectURL(wavBlob);
+            if (_linuxTtsAudioCache.size >= 40) {
+                const oldestKey = _linuxTtsAudioCache.keys().next().value;
+                const oldestUrl = _linuxTtsAudioCache.get(oldestKey);
+                _linuxTtsAudioCache.delete(oldestKey);
+                try { URL.revokeObjectURL(oldestUrl); } catch (e) {}
+            }
+            _linuxTtsAudioCache.set(cacheKey, blobUrl);
+        }
+
+        if (seqAtStart !== _ttsPlaySeq) return false;
+        if (currentTTSAudio) {
+            try { currentTTSAudio.onended = null; currentTTSAudio.onerror = null; currentTTSAudio.pause(); } catch (e) {}
+            currentTTSAudio = null;
+        }
+        const audio = new Audio(blobUrl);
+        if (typeof rate === 'number' && rate > 0) audio.playbackRate = rate;
+        currentTTSAudio = audio;
+        audio.onended = () => { if (currentTTSAudio === audio) currentTTSAudio = null; done(); };
+        audio.onerror = () => { if (currentTTSAudio === audio) currentTTSAudio = null; done(); _showTTSOfflineNotice(); };
+        await audio.play();
+        return true;
+    } catch (e) {
+        done();
+        _showTTSOfflineNotice();
+        return false;
+    }
+}
+
 function stopSpeechAudio() {
     _ttsPlaySeq++;
     if ('speechSynthesis' in window) {
@@ -296364,17 +296669,35 @@ function speakText(e, text, targetRate, onEndCb) {
                 // Kiểm tra voice list đã load chưa
                 const voicesLoaded = window.speechSynthesis.getVoices() || [];
                 const hasAnyVoice = voicesLoaded.length > 0;
+                const isOfflineNow = (typeof navigator !== 'undefined' && navigator.onLine === false);
+                const isLinuxOffline = _isLinuxDesktopTtsDevice() && isOfflineNow;
+
+                if (isLinuxOffline) {
+                    const localEn = voicesLoaded.find(v => isEnglishVoice(v) && v.localService === true);
+                    if (!localEn && _hasLinuxOfflineTtsInstalled()) {
+                        _speakViaLinuxOfflineTts(text, rate, finishCb, mySeq);
+                        return;
+                    }
+                }
 
                 if (!hasAnyVoice) {
                     // Voices chưa load → speechSynthesis sẽ silent-fail
                     // Dùng Google TTS ngay (nếu online) hoặc thông báo offline
+                    if (isLinuxOffline && _hasLinuxOfflineTtsInstalled()) {
+                        _speakViaLinuxOfflineTts(text, rate, finishCb, mySeq);
+                        return;
+                    }
                     playTTSFallback(text, null, rate, finishCb, mySeq);
                     return;
                 }
 
                 // Có voices → Attempt 1: dùng voice đã chọn
                 const utterance = new SpeechSynthesisUtterance(text);
-                const voice = getBestEnglishVoice();
+                let voice = getBestEnglishVoice();
+                if (isLinuxOffline && (!voice || voice.localService === false)) {
+                    const localEnFallback = voicesLoaded.find(v => isEnglishVoice(v) && v.localService === true);
+                    if (localEnFallback) voice = localEnFallback;
+                }
                 if (voice && isEnglishVoice(voice)) {
                     utterance.voice = voice;
                     if (voice.lang) utterance.lang = voice.lang;
@@ -296401,7 +296724,12 @@ function speakText(e, text, targetRate, onEndCb) {
                                    || allVoices.find(v => v.localService === true);
 
                     if (!localVoice) {
-                        // Không có voice offline nào → đi thẳng Google TTS
+                        // Không có voice offline nào → nếu Linux đã tải gói Neural TTS thì dùng ngay, không thì thử Google TTS
+                        if (_hasLinuxOfflineTtsInstalled()) {
+                            fallbackTriggered = true;
+                            _speakViaLinuxOfflineTts(text, rate, finishCb, mySeq);
+                            return;
+                        }
                         fallbackTriggered = true;
                         playTTSFallback(text, null, rate, finishCb, mySeq);
                         return;
@@ -296501,16 +296829,30 @@ function _showTTSOfflineNotice() {
     setTimeout(() => { _ttsOfflineToastShown = false; }, 30000);
     // Dùng toast có sẵn của ứng dụng
     if (typeof showParentToast === 'function') {
-        showParentToast('🔇 Không thể phát âm: mất kết nối Internet. Trên máy tính cần có mạng để nghe giọng đọc.', 4000);
+        let msg = '🔇 Không thể phát âm: mất kết nối Internet. Trên máy tính cần có mạng để nghe giọng đọc.';
+        if (_isLinuxDesktopTtsDevice()) {
+            msg = _isDesktopSodaSecureContext()
+                ? '🔇 Linux đang Offline và chưa tải giọng đọc. Hãy bật mạng rồi mở "⚙️ Giọng Đọc" → "📥 Tải giọng đọc Offline (1 lần)"!'
+                : '🔇 Chrome Linux mở bằng file:// không có giọng Offline. Hãy mở bản PWA (https://) hoặc http://localhost rồi tải giọng trong "⚙️ Giọng Đọc".';
+        }
+        showParentToast(msg, 4500);
     }
 }
 
 function playTTSFallback(text, langCode, targetRate, onEndCb, expectedSeq) {
     // Dùng Google TTS (chất lượng tốt khi online)
-    // Nếu fail (mất mạng) → hiện thông báo thay vì im lặng
+    // Nếu fail (mất mạng) → trên Linux nếu có Neural TTS đã tải thì tự động chuyển qua phát Offline
     const seqAtStart = (typeof expectedSeq === 'number') ? expectedSeq : _ttsPlaySeq;
     const done = () => {
         if (seqAtStart === _ttsPlaySeq && typeof onEndCb === 'function') onEndCb();
+    };
+    const handleFallbackFail = () => {
+        if (seqAtStart === _ttsPlaySeq && _hasLinuxOfflineTtsInstalled()) {
+            _speakViaLinuxOfflineTts(text, targetRate, onEndCb, seqAtStart);
+            return;
+        }
+        done();
+        _showTTSOfflineNotice();
     };
     try {
         if (seqAtStart !== _ttsPlaySeq) return;
@@ -296526,9 +296868,9 @@ function playTTSFallback(text, langCode, targetRate, onEndCb, expectedSeq) {
             currentTTSAudio.playbackRate = targetRate;
         }
         currentTTSAudio.onended = () => { done(); };
-        currentTTSAudio.onerror = () => { done(); _showTTSOfflineNotice(); };
-        currentTTSAudio.play().catch(() => { done(); _showTTSOfflineNotice(); });
-    } catch(e) { done(); _showTTSOfflineNotice(); }
+        currentTTSAudio.onerror = handleFallbackFail;
+        currentTTSAudio.play().catch(handleFallbackFail);
+    } catch(e) { handleFallbackFail(); }
 }
 
 function startTimer(seconds, textId, progressId, onTimeout) {
@@ -296916,6 +297258,296 @@ function _saveWorkingSpeechRecLang(lang) {
     try { localStorage.setItem('em_rec_lang', lang); } catch(e) {}
 }
 
+// ==========================================
+// DESKTOP CHROME ON-DEVICE SPEECH (SODA)
+// Chỉ chạy trên Desktop (!isMobile). Giữ nguyên 100% luồng Mobile PWA.
+// ==========================================
+let _desktopSodaStatus = { 'en-US': null, 'en-GB': null };
+let _desktopSodaProbePromise = null;
+let _desktopSodaInstalling = false;
+let _shadowingSodaCfg = null;
+
+function _isDesktopSodaSecureContext() {
+    return (typeof window !== 'undefined')
+        && Boolean(window.isSecureContext)
+        && (window.location && window.location.protocol !== 'file:');
+}
+
+function _getDesktopSodaApiInfo() {
+    const SpeechRec = (typeof window !== 'undefined') ? (window.SpeechRecognition || window.webkitSpeechRecognition) : null;
+    const hasRec = Boolean(SpeechRec);
+    const hasAvailable = Boolean(SpeechRec && typeof SpeechRec.available === 'function');
+    const hasInstall = Boolean(SpeechRec && typeof SpeechRec.install === 'function');
+    return { SpeechRec, hasRec, hasAvailable, hasInstall };
+}
+
+function _normalizeDesktopSodaState(raw) {
+    const s = String(raw || '').toLowerCase();
+    if (s === 'available') return 'available';
+    if (s === 'downloadable' || s === 'after-download') return 'downloadable';
+    if (s === 'downloading') return 'downloading';
+    if (s === 'unavailable') return 'unavailable';
+    return s || 'unavailable';
+}
+
+function _getAvailableDesktopSodaLang(preferredLang) {
+    const pref = (preferredLang === 'en-GB') ? 'en-GB' : 'en-US';
+    const alt = _getAltSpeechRecLang(pref);
+    if (_desktopSodaStatus[pref] === 'available') return pref;
+    if (_desktopSodaStatus[alt] === 'available') return alt;
+    return null;
+}
+
+function _getDownloadableDesktopSodaLang(preferredLang) {
+    const pref = (preferredLang === 'en-GB') ? 'en-GB' : 'en-US';
+    const alt = _getAltSpeechRecLang(pref);
+    if (_desktopSodaStatus[pref] === 'downloadable') return pref;
+    if (_desktopSodaStatus[alt] === 'downloadable') return alt;
+    return null;
+}
+
+function _isDesktopSodaDevice() {
+    if (typeof _dlIsMobileDevice === 'function' && _dlIsMobileDevice()) return false;
+    try {
+        if (navigator.userAgentData && navigator.userAgentData.mobile === true) return false;
+        if (window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches && (navigator.maxTouchPoints || 0) > 0) return false;
+    } catch (e) {}
+    return true;
+}
+
+function _getDesktopSodaSummaryState() {
+    if (!_isDesktopSodaDevice()) {
+        return { kind: 'mobile', lang: null };
+    }
+    if (!_isDesktopSodaSecureContext()) {
+        return { kind: 'insecure-context', lang: null };
+    }
+    const { hasRec, hasAvailable } = _getDesktopSodaApiInfo();
+    if (!hasRec || !hasAvailable) {
+        return { kind: 'unsupported', lang: null };
+    }
+    const pref = _getPreferredSpeechRecLang();
+    const avail = _getAvailableDesktopSodaLang(pref);
+    if (avail) return { kind: 'available', lang: avail };
+    if (_desktopSodaInstalling || _desktopSodaStatus['en-US'] === 'downloading' || _desktopSodaStatus['en-GB'] === 'downloading') {
+        return { kind: 'downloading', lang: pref };
+    }
+    const downloadable = _getDownloadableDesktopSodaLang(pref);
+    if (downloadable) return { kind: 'downloadable', lang: downloadable };
+    if (_desktopSodaStatus['en-US'] === null && _desktopSodaStatus['en-GB'] === null) {
+        return { kind: 'pending', lang: pref };
+    }
+    return { kind: 'unavailable', lang: pref };
+}
+
+function _renderDesktopSodaBanners() {
+    const bannerIds = ['shadowingDesktopSodaBanner', 'speakingDesktopSodaBanner', 'mockDesktopSodaBanner'];
+    if (!_isDesktopSodaDevice()) {
+        bannerIds.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.style.display = 'none';
+        });
+        return;
+    }
+
+    const summary = _getDesktopSodaSummaryState();
+    const isOfflineNow = (typeof navigator !== 'undefined' && navigator.onLine === false);
+    let cls = 'desktop-soda-banner';
+    let html = '';
+
+    if (summary.kind === 'available') {
+        cls += ' is-ready';
+        html = `🟢 <b>Micro Offline Desktop (${summary.lang}):</b> Đã sẵn sàng — Chấm phát âm hoạt động ngay cả khi tắt Wi-Fi/Mạng!`;
+    } else if (summary.kind === 'insecure-context') {
+        cls += ' is-warn';
+        html = `💻 <b>Micro Offline Desktop:</b> File mở trực tiếp (<code>file://</code>) bị Chrome khóa gói giọng nói Offline (SODA). Để dùng Micro khi mất mạng, hãy mở qua <code>http://localhost</code> hoặc cài bản PWA (<code>https://</code>).`;
+    } else if (summary.kind === 'unsupported') {
+        cls += ' is-warn';
+        html = `💻 <b>Micro Offline Desktop:</b> Trình duyệt hiện tại chưa hỗ trợ API On-Device (SODA, cần <b>Chrome 139+</b>). Khi mất mạng bạn vẫn có thể nhập chữ trực tiếp ở ô bên dưới.`;
+    } else if (summary.kind === 'downloading') {
+        cls += ' is-downloadable';
+        html = `⏳ <b>Đang tải gói Micro Offline (${summary.lang}) của Chrome...</b> Vui lòng giữ kết nối Internet trong giây lát.`;
+    } else if (summary.kind === 'downloadable') {
+        cls += ' is-downloadable';
+        if (isOfflineNow) {
+            html = `📥 <b>Micro Offline Desktop (${summary.lang}):</b> Chưa tải gói giải mã về máy. Hãy bật Internet 1 lần để bấm <b>"📥 Tải gói Micro Offline"</b>, sau đó sẽ nói được khi tắt mạng.`;
+        } else {
+            html = `📥 <b>Micro Offline Desktop (${summary.lang}):</b> Chrome hỗ trợ tải gói nhận diện về máy để nói không cần Internet.<br><button type="button" class="desktop-soda-btn" onclick="installDesktopOfflineSpeech(event)">📥 Tải gói Micro Offline (1 lần)</button>`;
+        }
+    } else if (summary.kind === 'unavailable') {
+        cls += ' is-warn';
+        html = `ℹ️ <b>Micro Offline Desktop:</b> Bản Chrome/HĐH này báo chưa có gói SODA Offline (<code>unavailable</code>). Micro trên máy sẽ cần Internet (Chrome Desktop không tự dùng Voice Pack của Windows 11 khi thiếu SODA), hoặc bạn nhập chữ bên dưới khi Offline.`;
+    } else {
+        bannerIds.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.style.display = 'none';
+        });
+        return;
+    }
+
+    bannerIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === 'mockDesktopSodaBanner') {
+            const mockMic = document.getElementById('mockMicBtn');
+            if (!mockMic || mockMic.style.display === 'none') {
+                el.style.display = 'none';
+                return;
+            }
+        }
+        el.className = cls;
+        el.innerHTML = html;
+        el.style.display = 'block';
+    });
+}
+
+async function _probeDesktopOnDeviceSpeech(force) {
+    if (!_isDesktopSodaDevice()) {
+        _renderDesktopSodaBanners();
+        return null;
+    }
+    if (!_isDesktopSodaSecureContext()) {
+        _renderDesktopSodaBanners();
+        return null;
+    }
+    const { SpeechRec, hasAvailable } = _getDesktopSodaApiInfo();
+    if (!hasAvailable) {
+        _renderDesktopSodaBanners();
+        return null;
+    }
+    if (!force && _desktopSodaProbePromise) return _desktopSodaProbePromise;
+
+    _desktopSodaProbePromise = (async () => {
+        for (const lang of ['en-US', 'en-GB']) {
+            try {
+                const st = await SpeechRec.available({ langs: [lang], processLocally: true });
+                _desktopSodaStatus[lang] = _normalizeDesktopSodaState(st);
+            } catch (e) {
+                try {
+                    const stLegacy = await SpeechRec.available({ langs: [lang] });
+                    _desktopSodaStatus[lang] = _normalizeDesktopSodaState(stLegacy);
+                } catch (e2) {
+                    _desktopSodaStatus[lang] = 'unavailable';
+                }
+            }
+        }
+        _renderDesktopSodaBanners();
+        return _desktopSodaStatus;
+    })();
+
+    try {
+        return await _desktopSodaProbePromise;
+    } finally {
+        _desktopSodaProbePromise = null;
+    }
+}
+
+async function installDesktopOfflineSpeech(ev) {
+    if (!_isDesktopSodaDevice()) return false;
+    if (!_isDesktopSodaSecureContext()) {
+        _renderDesktopSodaBanners();
+        return false;
+    }
+    const { SpeechRec, hasInstall } = _getDesktopSodaApiInfo();
+    if (!hasInstall) {
+        _renderDesktopSodaBanners();
+        return false;
+    }
+    const isOfflineNow = (typeof navigator !== 'undefined' && navigator.onLine === false);
+    if (isOfflineNow) {
+        if (typeof showAppDialog === 'function') {
+            showAppDialog('Cần Internet (1 lần)', 'Hãy bật Wi-Fi/Mạng 1 lần để Chrome tải gói nhận diện giọng nói Offline (SODA) về máy tính nhé!');
+        }
+        return false;
+    }
+
+    const pref = _getPreferredSpeechRecLang();
+    const targetLang = _getDownloadableDesktopSodaLang(pref) || pref;
+    const btn = (ev && ev.currentTarget) ? ev.currentTarget : null;
+    if (btn) { btn.disabled = true; btn.innerText = '⏳ Đang tải gói SODA...'; }
+
+    _desktopSodaInstalling = true;
+    _desktopSodaStatus[targetLang] = 'downloading';
+    _renderDesktopSodaBanners();
+
+    let ok = false;
+    try {
+        ok = await SpeechRec.install({ langs: [targetLang], processLocally: true });
+    } catch (e) {
+        ok = false;
+    } finally {
+        _desktopSodaInstalling = false;
+        await _probeDesktopOnDeviceSpeech(true);
+    }
+
+    const avail = _getAvailableDesktopSodaLang(targetLang);
+    if (!ok && !avail && typeof showAppDialog === 'function') {
+        showAppDialog('Chưa tải được gói SODA', `Chrome chưa cài đặt xong gói Offline (${targetLang}). Hãy kiểm tra kết nối mạng hoặc thử cập nhật Chrome Desktop bản mới nhất (>= 139).`);
+    }
+    return Boolean(ok || avail);
+}
+
+function _configureDesktopLocalSpeech(rec, requestedLang, isOfflineNow, forceLocal) {
+    const reqLang = (requestedLang === 'en-GB') ? 'en-GB' : 'en-US';
+    if (!_isDesktopSodaDevice() || !rec) {
+        return { usedLocal: false, lang: reqLang, reason: '' };
+    }
+    const summary = _getDesktopSodaSummaryState();
+    const availLang = _getAvailableDesktopSodaLang(reqLang);
+    const supportsLocalProp = ('processLocally' in rec);
+
+    if ((isOfflineNow || forceLocal) && availLang && supportsLocalProp) {
+        try {
+            rec.lang = availLang;
+            rec.processLocally = true;
+            return { usedLocal: true, lang: availLang, reason: 'available' };
+        } catch (e) {}
+    }
+
+    if (isOfflineNow || forceLocal) {
+        if (!supportsLocalProp && summary.kind !== 'insecure-context') {
+            return { usedLocal: false, lang: reqLang, reason: 'unsupported' };
+        }
+        return { usedLocal: false, lang: reqLang, reason: summary.kind };
+    }
+    return { usedLocal: false, lang: reqLang, reason: 'online-cloud' };
+}
+
+function _getDesktopOfflineSpeechText(reason, lang) {
+    const showLang = lang || _getPreferredSpeechRecLang();
+    if (reason === 'insecure-context') {
+        return '💻 Đang mở bằng file:// nên Chrome chặn Micro Offline (SODA). Hãy chạy qua http://localhost hoặc cài PWA (https://), hoặc gõ chữ vào ô bên dưới!';
+    }
+    if (reason === 'downloadable') {
+        return `📥 Máy tính chưa tải gói Micro Offline (${showLang}). Khi có mạng, hãy bấm "📥 Tải gói Micro Offline" ngay bên trên (1 lần duy nhất) hoặc nhập chữ bên dưới!`;
+    }
+    if (reason === 'downloading') {
+        return `⏳ Chrome đang tải gói Micro Offline (${showLang})... Vui lòng chờ hoàn tất rồi thử bấm 🎤 lại!`;
+    }
+    if (reason === 'unsupported') {
+        return '💻 Bản Chrome này chưa hỗ trợ nhận diện Micro Offline On-Device (cần Chrome 139+ trên Desktop). Hãy bật Wi-Fi hoặc gõ chữ vào ô bên dưới!';
+    }
+    return '📶 Chrome trên máy tính cần Internet để nhận diện chữ (gói Offline SODA chưa khả dụng trên bản Chrome/HĐH này). Bạn có thể bật mạng hoặc gõ chữ vào ô bên dưới!';
+}
+
+if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', () => {
+        if (_isDesktopSodaDevice()) {
+            _probeDesktopOnDeviceSpeech(false);
+        } else {
+            _renderDesktopSodaBanners();
+        }
+    });
+    window.addEventListener('online', () => {
+        if (_isDesktopSodaDevice()) {
+            _probeDesktopOnDeviceSpeech(true);
+        }
+    });
+    window.addEventListener('offline', () => {
+        _renderDesktopSodaBanners();
+    });
+}
+
 function _stopShadowingSpeechCheck(abortNow) {
     _shadowingSpeechCheckActive = false;
     if (_shadowingWatchdogTimer) { clearTimeout(_shadowingWatchdogTimer); _shadowingWatchdogTimer = null; }
@@ -297015,11 +297647,19 @@ function _renderShadowingCompareBox(metrics) {
         `);
     } else {
         const isOfflineErr = _isSpeechOfflineError(_shadowingRecError);
-        const hintHtml = isOfflineErr
-            ? '📶 <b>Thiết bị/Trình duyệt cần Internet để nhận diện chữ từ giọng nói:</b> Bản thu âm vẫn hoạt động <b>100% offline</b> để bạn nghe <b>▶️ Nghe giọng bạn</b> / <b>🔁 Mẫu → Giọng bạn</b>, hoặc dùng <b>Micro 🎤 bàn phím</b> bên dưới (nếu máy có gói Offline)!'
-            : (_dlIsMobileDevice()
+        let hintHtml = '';
+        if (isOfflineErr) {
+            if (_isDesktopSodaDevice()) {
+                const reason = (_shadowingSodaCfg && _shadowingSodaCfg.reason) ? _shadowingSodaCfg.reason : _getDesktopSodaSummaryState().kind;
+                hintHtml = `💻 <b>${_dlEscapeHtml(_getDesktopOfflineSpeechText(reason, (_shadowingSodaCfg && _shadowingSodaCfg.lang) || _getPreferredSpeechRecLang()))}</b> Bản thu âm vẫn chạy <b>100% offline</b> để bạn nghe <b>▶️ Nghe giọng bạn</b> / <b>🔁 Mẫu → Giọng bạn</b>!`;
+            } else {
+                hintHtml = '📶 <b>Thiết bị/Trình duyệt cần Internet để nhận diện chữ từ giọng nói:</b> Bản thu âm vẫn hoạt động <b>100% offline</b> để bạn nghe <b>▶️ Nghe giọng bạn</b> / <b>🔁 Mẫu → Giọng bạn</b>, hoặc dùng <b>Micro 🎤 bàn phím</b> bên dưới (nếu máy có gói Offline)!';
+            }
+        } else {
+            hintHtml = (_dlIsMobileDevice()
                 ? '📱 Chưa nhận được lời nói rõ từ Micro — hãy bấm lại <b>🎙️ Thu âm</b> hoặc chạm vào ô bên dưới để nói bằng <b>Micro 🎤 bàn phím</b>!'
-                : '💡 Chưa nhận được lời nói tự động từ Micro (kiểm tra kết nối hoặc quyền Mic) — bạn có thể bấm lại <b>🎙️ Thu âm</b> hoặc nhập câu vào ô bên dưới để kiểm tra.');
+                : '💻 Mẹo: Đọc to rõ hơn gần Micro hoặc nhập câu bạn vừa đọc vào ô bên dưới và bấm <b>🚀 Chấm Độ Khớp Phát Âm</b>.');
+        }
         lines.push(`<div style="font-size:0.78rem; font-weight:700; color:var(--dl-text); line-height:1.45;">${hintHtml}</div>`);
     }
 
@@ -297312,6 +297952,10 @@ function startShadowingPractice() {
     if (playMineBtn) playMineBtn.disabled = !_shadowingBlobUrl;
     if (cmpBtn) cmpBtn.disabled = !_shadowingBlobUrl;
 
+    if (!_dlIsMobileDevice() && typeof _probeDesktopOnDeviceSpeech === 'function') {
+        _probeDesktopOnDeviceSpeech(false);
+    }
+
     playShadowingModel(false);
 }
 
@@ -297339,7 +297983,7 @@ function _refreshShadowingCompareFromTranscript(expectedSeq) {
     _renderShadowingCompareBox(_shadowingMetrics);
 }
 
-function _startShadowingSpeechRecognizer(sessionSeq) {
+function _startShadowingSpeechRecognizer(sessionSeq, forceLocalMode) {
     if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
         return null;
     }
@@ -297347,10 +297991,16 @@ function _startShadowingSpeechRecognizer(sessionSeq) {
         _stopShadowingRecognition(true);
         const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
         const rec = new SpeechRec();
-        rec.lang = 'en-US';
-        rec.continuous = !_dlIsMobileDevice();
+        const isMobile = _dlIsMobileDevice();
+        const prefLang = _getPreferredSpeechRecLang();
+        const isOfflineNow = (typeof navigator !== 'undefined' && navigator.onLine === false);
+        rec.lang = prefLang;
+        rec.continuous = !isMobile;
         rec.interimResults = true;
         rec.maxAlternatives = 1;
+        _shadowingSodaCfg = (!isMobile && typeof _configureDesktopLocalSpeech === 'function')
+            ? _configureDesktopLocalSpeech(rec, prefLang, isOfflineNow, Boolean(forceLocalMode))
+            : { usedLocal: false, lang: prefLang, reason: '' };
 
         rec.onresult = (ev) => {
             if (typeof sessionSeq === 'number' && sessionSeq !== _shadowingSessionSeq) return;
@@ -297374,7 +298024,12 @@ function _startShadowingSpeechRecognizer(sessionSeq) {
         };
 
         rec.onerror = (err) => {
-            _shadowingRecError = (err && err.error) ? err.error : 'blocked';
+            const errCode = (err && err.error) ? err.error : 'blocked';
+            if (!isMobile && !forceLocalMode && errCode === 'network' && typeof _getAvailableDesktopSodaLang === 'function' && _getAvailableDesktopSodaLang(prefLang)) {
+                _startShadowingSpeechRecognizer(sessionSeq, true);
+                return;
+            }
+            _shadowingRecError = errCode;
         };
 
         rec.onend = () => {
@@ -298076,7 +298731,10 @@ function startSpeakingQuiz() {
     document.getElementById('speakingPhonetic').innerText = item.phonetic;
     document.getElementById('speakingResult').innerText = "Bấm Micro 🎤 và đọc phát âm từ tiếng Anh trên";
     document.getElementById('micBtn').classList.remove('listening');
-    
+    if (typeof _dlIsMobileDevice === 'function' && !_dlIsMobileDevice() && typeof _probeDesktopOnDeviceSpeech === 'function') {
+        _probeDesktopOnDeviceSpeech(false);
+    }
+
     updateProgress();
     startTimer(QUIZ_TIMEOUT_CONFIG.speaking, 'speakingTimerText', 'speakingTimerProgress', () => handleSpeakingTimeout());
 }
@@ -298213,7 +298871,7 @@ function _scoreSpeakingRecognitionTranscript(rawTranscript, targetWord, item, in
     }
 }
 
-function startSpeechRecognition(forcedLang, triedAltLang) {
+function startSpeechRecognition(forcedLang, triedAltLang, forceLocalMode) {
     clearInterval(timerInterval);
     stopSpeechAudio();
     if (typeof _releaseGlobalMicStream === 'function') _releaseGlobalMicStream();
@@ -298223,7 +298881,7 @@ function startSpeechRecognition(forcedLang, triedAltLang) {
     const item = currentCardList[currentIndex];
     const targetWord = item ? item.en.toLowerCase().trim() : '';
 
-    if (!forcedLang && _speakingRecognition) {
+    if (!forcedLang && !forceLocalMode && _speakingRecognition) {
         _stopSpeakingRecognition();
         if (resultBox) resultBox.innerText = '⏹️ Đã dừng nghe Micro. Bấm lại 🎤 để đọc tiếp!';
         return;
@@ -298231,18 +298889,18 @@ function startSpeechRecognition(forcedLang, triedAltLang) {
 
     if (_speakingWatchdogTimer) { clearTimeout(_speakingWatchdogTimer); _speakingWatchdogTimer = null; }
     const sessionSeq = ++_speakingSessionSeq;
+    const isMobileRec = (typeof _dlIsMobileDevice === 'function') && _dlIsMobileDevice();
     const recLang = forcedLang || _getPreferredSpeechRecLang();
     const isOfflineNow = (typeof navigator !== 'undefined' && navigator.onLine === false);
 
     if (inputField) inputField.value = '';
     micBtn.classList.add('listening');
-    resultBox.innerText = forcedLang
-        ? `🔄 Đang thử nhận diện bằng gói ${recLang}... 🎤 (Hãy đọc từ "${targetWord}")`
-        : `Đang lắng nghe trực tiếp từ Micro (${recLang})... 🎤 (Hãy đọc từ bằng tiếng Anh)`;
 
     if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
         micBtn.classList.remove('listening');
-        resultBox.innerText = `🎙️ Trình duyệt di động: Hãy chạm vào ô màu xanh bên dưới -> Bấm Micro 🎤 trên Bàn phím Điện thoại để đọc từ "${targetWord}"!`;
+        resultBox.innerText = isMobileRec
+            ? `🎙️ Trình duyệt di động: Hãy chạm vào ô màu xanh bên dưới -> Bấm Micro 🎤 trên Bàn phím Điện thoại để đọc từ "${targetWord}"!`
+            : `💻 Trình duyệt Desktop này không hỗ trợ Web Speech API. Hãy dùng Google Chrome hoặc gõ từ "${targetWord}" vào ô bên dưới!`;
         return;
     }
 
@@ -298253,6 +298911,26 @@ function startSpeechRecognition(forcedLang, triedAltLang) {
         recognition.continuous = false;
         recognition.interimResults = true;
         recognition.maxAlternatives = 1;
+        const sodaCfg = (!isMobileRec && typeof _configureDesktopLocalSpeech === 'function')
+            ? _configureDesktopLocalSpeech(recognition, recLang, isOfflineNow, Boolean(forceLocalMode))
+            : { usedLocal: false, lang: recLang, reason: '' };
+        const activeLang = sodaCfg.lang || recLang;
+
+        if (!isMobileRec && _isDesktopSodaDevice() && isOfflineNow && !sodaCfg.usedLocal) {
+            micBtn.classList.remove('listening');
+            _speakingRecognition = null;
+            resultBox.innerText = _getDesktopOfflineSpeechText(sodaCfg.reason, activeLang);
+            if (typeof _probeDesktopOnDeviceSpeech === 'function') _probeDesktopOnDeviceSpeech(false);
+            if (inputField) { try { inputField.focus(); } catch(e) {} }
+            return;
+        }
+
+        resultBox.innerText = sodaCfg.usedLocal
+            ? `🟢 Đang lắng nghe Offline (SODA ${activeLang})... 🎤 (Hãy đọc từ "${targetWord}")`
+            : (forcedLang
+                ? `🔄 Đang thử nhận diện bằng gói ${activeLang}... 🎤 (Hãy đọc từ "${targetWord}")`
+                : `Đang lắng nghe trực tiếp từ Micro (${activeLang})... 🎤 (Hãy đọc từ bằng tiếng Anh)`);
+
         _speakingRecognition = recognition;
 
         let latestTranscript = '';
@@ -298268,13 +298946,19 @@ function startSpeechRecognition(forcedLang, triedAltLang) {
                 if (_speakingRecognition === recognition) _speakingRecognition = null;
                 try { recognition.abort(); } catch(e) {}
                 micBtn.classList.remove('listening');
-                if (isOfflineNow && !triedAltLang) {
-                    startSpeechRecognition(_getAltSpeechRecLang(recLang), true);
+                if (isMobileRec && isOfflineNow && !triedAltLang) {
+                    startSpeechRecognition(_getAltSpeechRecLang(activeLang), true, false);
                     return;
                 }
-                resultBox.innerText = isOfflineNow
-                    ? '📶 Trình duyệt trên máy này không phản hồi gói Offline khi tắt mạng. Hãy bật Wi-Fi/4G hoặc chạm vào ô xanh bên dưới → bấm Micro 🎤 trên bàn phím!'
-                    : '⏱️ Chưa thấy phản hồi từ Micro. Hãy bấm lại 🎤 để đọc hoặc dùng ô bàn phím bên dưới!';
+                if (!isMobileRec && _isDesktopSodaDevice() && isOfflineNow) {
+                    resultBox.innerText = sodaCfg.usedLocal
+                        ? '⏱️ Bộ nhận diện Offline Desktop (SODA) chưa nghe rõ từ. Hãy bấm lại 🎤 và đọc to rõ hơn hoặc nhập chữ bên dưới!'
+                        : _getDesktopOfflineSpeechText(sodaCfg.reason, activeLang);
+                } else {
+                    resultBox.innerText = isOfflineNow
+                        ? '📶 Trình duyệt trên máy này không phản hồi gói Offline khi tắt mạng. Hãy bật Wi-Fi/4G hoặc chạm vào ô xanh bên dưới → bấm Micro 🎤 trên bàn phím!'
+                        : '⏱️ Chưa thấy phản hồi từ Micro. Hãy bấm lại 🎤 để đọc hoặc dùng ô bàn phím bên dưới!';
+                }
             }, ms);
         };
 
@@ -298289,7 +298973,7 @@ function startSpeechRecognition(forcedLang, triedAltLang) {
             if (sessionSeq !== _speakingSessionSeq || fallbackTriggered) return;
             gotResult = true;
             if (_speakingWatchdogTimer) { clearTimeout(_speakingWatchdogTimer); _speakingWatchdogTimer = null; }
-            _saveWorkingSpeechRecLang(recLang);
+            _saveWorkingSpeechRecLang(activeLang);
 
             let finalParts = [];
             let interimParts = [];
@@ -298328,15 +299012,24 @@ function startSpeechRecognition(forcedLang, triedAltLang) {
             if (_speakingRecognition === recognition) _speakingRecognition = null;
             micBtn.classList.remove('listening');
             const errCode = (err && err.error) ? err.error : 'quyền';
-            if ((errCode === 'language-not-supported' || (isOfflineNow && _isSpeechOfflineError(errCode))) && !triedAltLang) {
+            if (!isMobileRec && !forceLocalMode && errCode === 'network' && typeof _getAvailableDesktopSodaLang === 'function' && _getAvailableDesktopSodaLang(activeLang)) {
                 fallbackTriggered = true;
-                startSpeechRecognition(_getAltSpeechRecLang(recLang), true);
+                startSpeechRecognition(null, triedAltLang, true);
+                return;
+            }
+            if (isMobileRec && (errCode === 'language-not-supported' || (isOfflineNow && _isSpeechOfflineError(errCode))) && !triedAltLang) {
+                fallbackTriggered = true;
+                startSpeechRecognition(_getAltSpeechRecLang(activeLang), true, false);
                 return;
             }
             if (typeof _isSpeechOfflineError === 'function' && _isSpeechOfflineError(errCode)) {
-                resultBox.innerText = '📶 Thiết bị/trình duyệt này cần Wi-Fi / 4G để nhận diện giọng nói. Khi Offline, hãy chạm vào ô bên dưới → bấm Micro 🎤 trên bàn phím (nếu đã tải gói Offline) hoặc gõ chữ để kiểm tra!';
-                const isMobile = (typeof _dlIsMobileDevice === 'function') && _dlIsMobileDevice();
-                if (inputField && (!isMobile || !window.isSecureContext || window.location.protocol === 'file:')) {
+                if (!isMobileRec && _isDesktopSodaDevice()) {
+                    resultBox.innerText = _getDesktopOfflineSpeechText(sodaCfg.reason || 'unavailable', activeLang);
+                    if (typeof _probeDesktopOnDeviceSpeech === 'function') _probeDesktopOnDeviceSpeech(false);
+                } else {
+                    resultBox.innerText = '📶 Thiết bị/trình duyệt này cần Wi-Fi / 4G để nhận diện giọng nói. Khi Offline, hãy chạm vào ô bên dưới → bấm Micro 🎤 trên bàn phím (nếu đã tải gói Offline) hoặc gõ chữ để kiểm tra!';
+                }
+                if (inputField && (!isMobileRec || !window.isSecureContext || window.location.protocol === 'file:')) {
                     try { inputField.focus(); } catch(e) {}
                 }
             } else if (errCode === 'no-speech') {
@@ -298375,7 +299068,7 @@ function resetMockExamUI() {
     clearInterval(timerInterval);
     const hideIds = [
         'mockTimerContainer', 'mockAudioBtn', 'mockWritingArea', 
-        'mockMicBtn', 'mockSpeakingPhonetic', 'mockAndroidRecordBtnArea', 
+        'mockMicBtn', 'mockDesktopSodaBanner', 'mockSpeakingPhonetic', 'mockAndroidRecordBtnArea', 
         'mockSpeakingInputArea', 'mockExamResult', 'startMockBtn', 'mockExamNextBar'
     ];
     hideIds.forEach(id => {
@@ -298609,6 +299302,9 @@ function startMockExamNextTask() {
         document.getElementById('mockMicBtn').style.display = 'block';
         document.getElementById('mockSpeakingInputArea').style.display = 'flex';
         document.getElementById('mockSpeakingInput').value = '';
+        if (typeof _dlIsMobileDevice === 'function' && !_dlIsMobileDevice() && typeof _probeDesktopOnDeviceSpeech === 'function') {
+            _probeDesktopOnDeviceSpeech(false);
+        }
 
         startMockTimer(QUIZ_TIMEOUT_CONFIG.mockListening);
     }
@@ -298776,7 +299472,7 @@ function submitMockSpeakingText() {
 
 let mockMicWatchdog = null;
 
-function startMockSpeakingRecognition() {
+function startMockSpeakingRecognition(forceLocalMode) {
     clearInterval(timerInterval);
     stopSpeechAudio();
     if (mockMicWatchdog) clearTimeout(mockMicWatchdog);
@@ -298786,7 +299482,40 @@ function startMockSpeakingRecognition() {
     const inputField = document.getElementById('mockSpeakingInput');
 
     const isMobileRec = (typeof _dlIsMobileDevice === 'function') && _dlIsMobileDevice();
+    const isOfflineNow = (typeof navigator !== 'undefined' && navigator.onLine === false);
     if (typeof _releaseGlobalMicStream === 'function' && isMobileRec) _releaseGlobalMicStream();
+
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+        micBtn.classList.remove('listening');
+        stopAudioVisualizer();
+        resultBox.style.display = 'block';
+        resultBox.querySelector('span').innerText = isMobileRec
+            ? '🎙️ Trình duyệt không hỗ trợ nhận diện tự động. Hãy chạm ô bên dưới -> Bấm Micro trên bàn phím để nói!'
+            : '💻 Trình duyệt Desktop này không hỗ trợ Web Speech API. Hãy gõ câu trả lời vào ô bên dưới!';
+        return;
+    }
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    const prefLang = (typeof _getPreferredSpeechRecLang === 'function') ? _getPreferredSpeechRecLang() : 'en-US';
+    recognition.lang = prefLang;
+    recognition.interimResults = false;
+    const sodaCfg = (!isMobileRec && typeof _configureDesktopLocalSpeech === 'function')
+        ? _configureDesktopLocalSpeech(recognition, prefLang, isOfflineNow, Boolean(forceLocalMode))
+        : { usedLocal: false, lang: prefLang, reason: '' };
+    const activeLang = sodaCfg.lang || prefLang;
+
+    if (!isMobileRec && _isDesktopSodaDevice() && isOfflineNow && !sodaCfg.usedLocal) {
+        micBtn.classList.remove('listening');
+        stopAudioVisualizer();
+        resultBox.style.display = 'block';
+        resultBox.querySelector('span').innerText = _getDesktopOfflineSpeechText(sodaCfg.reason, activeLang);
+        if (typeof _probeDesktopOnDeviceSpeech === 'function') _probeDesktopOnDeviceSpeech(false);
+        if (inputArea) inputArea.style.display = 'flex';
+        if (inputField) { inputField.value = ''; try { inputField.focus(); } catch(e) {} }
+        return;
+    }
+
     if (!isMobileRec) {
         initPersistentMicStream();
         startAudioVisualizer('mockWaveCanvas');
@@ -298794,26 +299523,17 @@ function startMockSpeakingRecognition() {
 
     micBtn.classList.add('listening');
     resultBox.style.display = 'block';
-    resultBox.querySelector('span').innerText = '🎙️ Đang lắng nghe giọng đọc của bạn...';
+    resultBox.querySelector('span').innerText = sodaCfg.usedLocal
+        ? `🟢 Đang lắng nghe Offline (SODA ${activeLang})...`
+        : '🎙️ Đang lắng nghe giọng đọc của bạn...';
     if (inputArea) inputArea.style.display = 'flex';
     if (inputField) inputField.value = '';
-
-    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
-        micBtn.classList.remove('listening');
-        stopAudioVisualizer();
-        resultBox.querySelector('span').innerText = '🎙️ Trình duyệt không hỗ trợ nhận diện tự động. Hãy chạm ô bên dưới -> Bấm Micro trên bàn phím để nói!';
-        return;
-    }
-
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    const recognition = new SpeechRecognition();
-    recognition.lang = (typeof _getPreferredSpeechRecLang === 'function') ? _getPreferredSpeechRecLang() : 'en-US';
-    recognition.interimResults = false;
 
     recognition.onresult = (event) => {
         micBtn.classList.remove('listening');
         stopAudioVisualizer();
         if (mockMicWatchdog) clearTimeout(mockMicWatchdog);
+        if (typeof _saveWorkingSpeechRecLang === 'function') _saveWorkingSpeechRecLang(activeLang);
 
         const transcript = event.results[0][0].transcript.toLowerCase().trim();
         if (inputField) inputField.value = transcript;
@@ -298832,8 +299552,17 @@ function startMockSpeakingRecognition() {
         stopAudioVisualizer();
         if (mockMicWatchdog) clearTimeout(mockMicWatchdog);
         const errCode = (err && err.error) ? err.error : '';
+        if (!isMobileRec && !forceLocalMode && errCode === 'network' && typeof _getAvailableDesktopSodaLang === 'function' && _getAvailableDesktopSodaLang(activeLang)) {
+            startMockSpeakingRecognition(true);
+            return;
+        }
         if (typeof _isSpeechOfflineError === 'function' && _isSpeechOfflineError(errCode)) {
-            resultBox.querySelector('span').innerText = '📶 Thiết bị/trình duyệt này cần Wi-Fi/4G để nhận diện giọng nói! Hãy chạm vào ô bên dưới → bấm Micro 🎤 trên bàn phím (hoặc nhập chữ) để nộp bài.';
+            if (!isMobileRec && _isDesktopSodaDevice()) {
+                resultBox.querySelector('span').innerText = _getDesktopOfflineSpeechText(sodaCfg.reason || 'unavailable', activeLang);
+                if (typeof _probeDesktopOnDeviceSpeech === 'function') _probeDesktopOnDeviceSpeech(false);
+            } else {
+                resultBox.querySelector('span').innerText = '📶 Thiết bị/trình duyệt này cần Wi-Fi/4G để nhận diện giọng nói! Hãy chạm vào ô bên dưới → bấm Micro 🎤 trên bàn phím (hoặc nhập chữ) để nộp bài.';
+            }
             if (inputField && (!isMobileRec || !window.isSecureContext || window.location.protocol === 'file:')) {
                 try { inputField.focus(); } catch(e) {}
             }
@@ -299839,6 +300568,8 @@ window.addEventListener('beforeunload', () => {
 
             </div>
         </div>
+
+        <div id="linuxOfflineTtsBox" style="display:none; margin-bottom:10px;"></div>
 
         <div id="voiceListContainer" style="display:flex; flex-direction:column; gap:6px; margin-bottom:14px; max-height:320px; overflow-y:auto; padding-right:2px;">
             <!-- Voices dynamically rendered here -->

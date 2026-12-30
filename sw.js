@@ -1,5 +1,7 @@
 // English Master Service Worker (Auto-synced by build_single_file.py)
 const CACHE_NAME = 'english-master-pwa-v3.9.0';
+const TTS_RUNTIME_CACHE = 'em-linux-tts-runtime-v1';
+const TTS_CDN_HOSTS = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'unpkg.com'];
 const CORE_SHELL_ASSETS = [
   './',
   './index.html',
@@ -49,7 +51,21 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const reqUrl = new URL(event.request.url);
-  if (reqUrl.origin !== self.location.origin) return;
+  if (reqUrl.origin !== self.location.origin) {
+    if (TTS_CDN_HOSTS.indexOf(reqUrl.hostname) !== -1) {
+      event.respondWith((async () => {
+        const ttsCache = await caches.open(TTS_RUNTIME_CACHE);
+        const cached = await ttsCache.match(event.request);
+        if (cached) return cached;
+        const netRes = await fetch(event.request);
+        if (netRes && netRes.ok) {
+          ttsCache.put(event.request, netRes.clone()).catch(() => {});
+        }
+        return netRes;
+      })());
+    }
+    return;
+  }
 
   if (event.request.mode === 'navigate') {
     event.respondWith((async () => {

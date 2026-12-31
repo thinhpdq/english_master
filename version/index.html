@@ -1355,7 +1355,7 @@
         <!-- STATS OVERVIEW -->
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-number">3.9.0</div>
+                <div class="stat-number">3.9.5</div>
                 <div class="stat-label">Latest Release</div>
             </div>
             <div class="stat-card">
@@ -1376,12 +1376,12 @@
         <div class="controls-bar">
             <div class="search-box">
                 <span class="search-icon">🔍</span>
-                <input type="text" id="searchInput" placeholder="Tìm kiếm phiên bản (VD: 3.9.0, SRS, PWA, IPA, IELTS)..." onkeyup="filterVersions()">
+                <input type="text" id="searchInput" placeholder="Tìm kiếm phiên bản (VD: 3.9.5, PWA, iOS, Offline, SRS, IELTS)..." onkeyup="filterVersions()">
             </div>
             <div class="filter-tags">
                 <button class="tag-btn active" onclick="setFilter('all', this)">All Versions</button>
-                <button class="tag-btn" onclick="setFilter('latest', this)">✨ Latest (3.9.0)</button>
-                <button class="tag-btn" onclick="setFilter('stable', this)">🛡️ Stable (3.8.0 - 3.0.0)</button>
+                <button class="tag-btn" onclick="setFilter('latest', this)">✨ Latest (3.9.5)</button>
+                <button class="tag-btn" onclick="setFilter('stable', this)">🛡️ Stable (3.9.0 - 3.0.0)</button>
                 <button class="tag-btn" onclick="setFilter('archive', this)">📜 Archive (2.0.0 - 1.0.0)</button>
             </div>
         </div>
@@ -1389,12 +1389,44 @@
         <!-- VERSION CARDS LIST -->
         <div class="version-grid" id="versionGrid">
 
-            <!-- VERSION 3.9.0 (LATEST BUILD) -->
-            <div class="version-card latest" data-category="latest" data-keywords="3.9.0 Platform Evolution Dual-Target PWA AppState Refactor service worker manifest offline ios android">
+            <!-- VERSION 3.9.5 (LATEST BUILD) -->
+            <div class="version-card latest" data-category="latest" data-keywords="3.9.5 Cross-Platform Offline Voice iPhone iOS PWA Linux Speech Recognition Micro">
+                <div class="card-header">
+                    <div class="version-title-group">
+                        <div class="version-title">english_master_3_9_5.html</div>
+                        <span class="status-badge badge-latest">✨ Latest Release</span>
+                    </div>
+                    <div class="meta-info">
+                        <span>📅 12/2026</span>
+                        <span>📦 ~13.6 MB</span>
+                    </div>
+                </div>
+
+                <div class="release-notes-box">
+                    <div class="release-notes-title">📋 3.9.5 — Cross-Platform Offline Voice &amp; iPhone PWA:</div>
+                    <ul class="release-notes-list">
+                        <li><span>📲 <b>Cài đặt App trên iPhone / iPad (iOS PWA)</b>: Bổ sung thanh gợi ý &amp; hướng dẫn trực quan từng bước đưa ứng dụng ra Màn hình chính để học Offline 100%.</span></li>
+                        <li><span>🐧 <b>Phát âm Offline trên Linux</b>: Cho phép tải gói giọng đọc AI tự nhiên (1 lần) trong mục <b>⚙️ Giọng Đọc</b> để nghe phát âm ngay cả khi mất Internet.</span></li>
+                        <li><span>🎙️ <b>Cải thiện Luyện Nói &amp; Micro trên Laptop</b>: Hỗ trợ nhận diện giọng nói Offline khi cài PWA trên máy tính, tăng độ nhạy khi đọc từng từ đơn và hiển thị hiệu ứng Micro nhấp nháy rõ ràng hơn khi chờ thu âm.</span></li>
+                    </ul>
+                </div>
+
+                <div class="card-actions">
+                    <button onclick="downloadVersionFile('./release/english_master_3_9_5.html', 'english_master_3_9_5.html', event)" class="btn btn-download">
+                        📥 Tải File HTML (3.9.5)
+                    </button>
+                    <a href="./release/english_master_3_9_5.html" target="_blank" rel="noopener" class="btn btn-launch">
+                        🚀 Chạy Trực Tiếp
+                    </a>
+                </div>
+            </div>
+
+            <!-- VERSION 3.9.0 -->
+            <div class="version-card" data-category="stable" data-keywords="3.9.0 Platform Evolution Dual-Target PWA AppState Refactor service worker manifest offline ios android">
                 <div class="card-header">
                     <div class="version-title-group">
                         <div class="version-title">english_master_3_9_0.html</div>
-                        <span class="status-badge badge-latest">✨ Latest Release</span>
+                        <span class="status-badge badge-stable">🛡️ Stable</span>
                     </div>
                     <div class="meta-info">
                         <span>📅 12/2026</span>

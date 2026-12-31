@@ -1,5 +1,5 @@
 // English Master Service Worker (Auto-synced by build_single_file.py)
-const CACHE_NAME = 'english-master-pwa-v3.9.0';
+const CACHE_NAME = 'english-master-pwa-v3.9.5';
 const TTS_RUNTIME_CACHE = 'em-linux-tts-runtime-v1';
 const TTS_CDN_HOSTS = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'unpkg.com'];
 const CORE_SHELL_ASSETS = [

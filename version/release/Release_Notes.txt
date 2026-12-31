@@ -3,12 +3,17 @@ Release Notes - English Master
 ====================================================================================================
 
    * Build Branch:
-        release/github/20261231_1105_english_master_3_9_0
+        release/github/20261235_english_master_3_9_5
 
    * Build Date:
-        2026-12-31 11:05
+        2026-12-31 12:35
 
    * Release Notes:
+
+        3.9.5 — Cross-Platform Offline Voice & iPhone PWA (12/2026)
+            📲 Cài đặt App trên iPhone / iPad (iOS PWA): Bổ sung thanh gợi ý và hướng dẫn trực quan từng bước đưa ứng dụng ra Màn hình chính để học Offline 100%.
+            🐧 Phát âm Offline trên Linux: Cho phép tải gói giọng đọc AI tự nhiên (1 lần) trong mục ⚙️ Giọng Đọc để nghe phát âm ngay cả khi mất Internet.
+            🎙️ Cải thiện Luyện Nói & Micro trên Laptop: Hỗ trợ nhận diện giọng nói Offline khi cài PWA trên máy tính, tăng độ nhạy khi đọc từng từ đơn và hiển thị hiệu ứng Micro nhấp nháy rõ ràng hơn khi chờ thu âm.
 
         3.9.0 — Platform Evolution: Dual-Target PWA & AppState Refactor (12/2026)
             🧩 Kiến trúc window.AppState: Quy tụ hơn 35 biến trạng thái rời rạc (nav, scores, vocab, timers, audio, features, mockExam) về một namespace thống nhất kèm alias tương thích ngược 100%.

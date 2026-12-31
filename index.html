@@ -274463,7 +274463,7 @@ window.grammarData['B1'] = {
 <header>
     <h1 style="margin:0; font-size:1.6rem; font-weight:800; color:#0f172a; display:flex; align-items:center; gap:8px;">
         🎓 English Master
-        <span style="background: linear-gradient(135deg, #0284c7, #2563eb); color: #ffffff; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.5px; box-shadow: 0 2px 6px rgba(2,132,199,0.25);">3.9.0</span>
+        <span style="background: linear-gradient(135deg, #0284c7, #2563eb); color: #ffffff; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.5px; box-shadow: 0 2px 6px rgba(2,132,199,0.25);">3.9.5</span>
     </h1>
     <div class="subtitle">Tích hợp Nghe, Nói, Đọc, Viết với 15,000+ từ vựng chuẩn CEFR quốc tế & IELTS Academic</div>
 </header>
@@ -293156,7 +293156,7 @@ const readingWritingData = [
     { type: "Part 7: Guided Writing", isWriting: true, question: "Complete the sentence: A person who treats injured animals is called a... (Write the English word)", options: [], answer: "vet", explanation: "Bác sĩ thú y chữa trị cho động vật là 'vet' (hoặc 'veterinarian')." }
 ];
 // ============================================================
-// 🧩 CENTRALIZED APPLICATION STATE (`window.AppState` v3.9.0)
+// 🧩 CENTRALIZED APPLICATION STATE (`window.AppState` v3.9.5)
 // Replaces scattered flat globals while keeping bidirectional
 // window property aliases for 100% backward compatibility.
 // ============================================================
@@ -301339,7 +301339,7 @@ window.addEventListener('beforeunload', () => {
                 <div>
                     <h3 style="margin:0; font-size:1.25rem; font-weight:800; color:#0f172a; line-height:1.2;">English Master</h3>
                     <div style="display:flex; align-items:center; gap:6px; margin-top:4px;">
-                        <span style="background:#fce7f3; color:#be185d; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:12px;">3.9.0</span>
+                        <span style="background:#fce7f3; color:#be185d; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:12px;">3.9.5</span>
                         <span style="color:#64748b; font-size:0.75rem; font-weight:600;">📅 Dec 2026</span>
                     </div>
                 </div>
@@ -301454,6 +301454,19 @@ window.addEventListener('beforeunload', () => {
             </div>
             
             <div style="max-height:180px; overflow-y:auto; padding-right:4px; display:flex; flex-direction:column; gap:10px;">
+
+                <!-- Version 3.9.5 -->
+                <div style="border-left: 3px solid #2563eb; padding-left: 10px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-weight:800; font-size:0.82rem; color:#0f172a;">3.9.5 — Cross-Platform Offline Voice &amp; iPhone PWA</span>
+                        <span style="font-size:0.72rem; color:#94a3b8; font-weight:600;">12/2026</span>
+                    </div>
+                    <ul style="margin:4px 0 0 0; padding-left:16px; font-size:0.78rem; color:#475569; line-height:1.4;">
+                        <li>📲 <b>Cài đặt App trên iPhone / iPad (iOS PWA)</b>: Bổ sung thanh gợi ý &amp; hướng dẫn trực quan từng bước đưa ứng dụng ra Màn hình chính để học Offline 100%.</li>
+                        <li>🐧 <b>Phát âm Offline trên Linux</b>: Cho phép tải gói giọng đọc AI tự nhiên (1 lần) trong mục <b>⚙️ Giọng Đọc</b> để nghe phát âm ngay cả khi mất Internet.</li>
+                        <li>🎙️ <b>Cải thiện Luyện Nói &amp; Micro trên Laptop</b>: Hỗ trợ nhận diện giọng nói Offline khi cài PWA trên máy tính, tăng độ nhạy khi đọc từng từ đơn và hiển thị hiệu ứng Micro nhấp nháy rõ ràng hơn khi chờ thu âm.</li>
+                    </ul>
+                </div>
 
                 <!-- Version 3.9.0 -->
                 <div style="border-left: 3px solid #0ea5e9; padding-left: 10px;">
@@ -304775,7 +304788,7 @@ function executeDataExport() {
     const payload = {
         app: 'English Master',
         formatVersion: 1,
-        appVersion: '3.9.0',
+        appVersion: '3.9.5',
         exportedAt: now.toISOString(),
         selectedGroups: Array.from(selectedGroups),
         selectedItems: selectedIds,

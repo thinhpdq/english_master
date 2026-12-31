@@ -144,9 +144,53 @@ h1 { color: #0284c7; font-size: 1.35rem; display: flex; align-items: center; jus
 .progress-wrapper { width: 100%; background-color: #e2e8f0; border-radius: 10px; height: 8px; margin-top: 4px; overflow: hidden; }
 .progress-fill { height: 100%; background-color: #0284c7; width: 0%; transition: width 0.3s ease; }
 .progress-text { font-size: 0.8rem; color: #475569; font-weight: 800; margin-top: 4px; }
-.mic-btn { background-color: #ef4444; color: white; border: none; width: 60px; height: 60px; border-radius: 50%; font-size: 1.8rem; cursor: pointer; margin: 12px auto; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4); transition: transform 0.2s; }
-.mic-btn.listening { animation: pulse 1.2s infinite; background-color: #16a34a; }
+.mic-btn {
+    position: relative;
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 1.8rem;
+    cursor: pointer;
+    margin: 12px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease, background-color 0.14s ease;
+}
+.mic-btn:hover:not(.listening) { transform: translateY(-2px) scale(1.06); filter: brightness(1.08); box-shadow: 0 6px 18px rgba(239, 68, 68, 0.48); }
+.mic-btn:active { transform: scale(0.92); filter: brightness(0.92); }
+.mic-btn.listening {
+    background-color: #16a34a;
+    border: 3px solid #bbf7d0;
+    animation: micBlinkPulse 0.85s ease-in-out infinite;
+}
+.mic-btn.listening::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ef4444;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.85);
+    animation: micDotBlink 0.7s ease-in-out infinite;
+}
 @keyframes pulse { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7); } 70% { transform: scale(1.1); box-shadow: 0 0 0 14px rgba(22, 163, 74, 0); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); } }
+@keyframes micBlinkPulse {
+    0%   { transform: scale(1);    background-color: #16a34a; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.55); }
+    50%  { transform: scale(1.12); background-color: #22c55e; box-shadow: 0 0 0 15px rgba(34, 197, 94, 0); }
+    100% { transform: scale(1);    background-color: #16a34a; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.55); }
+}
+@keyframes micDotBlink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.2; transform: scale(0.75); }
+}
 .writing-input-area { width: 100%; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 .writing-textbox { width: 100%; height: 80px; padding: 10px; border-radius: 12px; border: 2px solid #38bdf8; font-size: 0.95rem; outline: none; resize: none; }
 .submit-btn { background-color: #0284c7; color: white; padding: 10px; border: none; border-radius: 12px; font-weight: bold; font-size: 0.9rem; cursor: pointer; transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease; }
@@ -2601,7 +2645,7 @@ body[data-theme="midnight"] .dl-tok-err { background: #450a0a; color: #fecaca; b
 }
 .dl-rec-btn:hover:not(:disabled) { transform: translateY(-2px) scale(1.03); filter: brightness(1.08); box-shadow: 0 6px 16px rgba(239, 68, 68, 0.42); }
 .dl-rec-btn:active:not(:disabled) { transform: scale(0.95); filter: brightness(0.92); }
-.dl-rec-btn.recording { background: #16a34a; animation: pulse 1.2s infinite; }
+.dl-rec-btn.recording { background: #16a34a; border: 2px solid #bbf7d0; animation: micBlinkPulse 0.85s ease-in-out infinite; }
 .dl-rec-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .dl-shadow-canvas { width: 100%; max-width: 320px; height: 40px; margin: 6px auto; display: none; border-radius: 10px; background: rgba(148,163,184,0.12); }
 .dl-shadow-status { font-size: 0.8rem; font-weight: 700; color: var(--dl-text); margin-top: 6px; min-height: 20px; }
@@ -296202,6 +296246,7 @@ function reloadSystemVoices(btnEl) {
 function closeVoiceSettingsModal() {
     const modal = document.getElementById('voiceSettingsModal');
     if (modal) modal.style.display = 'none';
+    if (typeof _linuxTtsJustFinished !== 'undefined') _linuxTtsJustFinished = false;
 }
 
 function isEnglishVoice(v) {
@@ -296431,6 +296476,8 @@ const LINUX_TTS_CACHE_NAME = 'em-linux-tts-runtime-v1';
 let _linuxTtsModPromise = null;
 let _linuxTtsDownloading = false;
 let _linuxTtsProgressText = '';
+let _linuxTtsNeedsDownloadPrompt = false;
+let _linuxTtsJustFinished = false;
 const _linuxTtsAudioCache = new Map();
 
 function _isLinuxDesktopTtsDevice() {
@@ -296498,6 +296545,18 @@ async function _renderLinuxOfflineTtsModalBox() {
     const savedVoiceId = _getLinuxSavedTtsVoiceId();
     const isSecure = _isDesktopSodaSecureContext();
     const isOfflineNow = (typeof navigator !== 'undefined' && navigator.onLine === false);
+
+    // Ngữ cảnh hợp lý: Khi đang có Internet (trừ lúc đang tải / vừa tải xong trong phiên / hoặc user vừa gặp lỗi mất mạng cần tải 1 lần)
+    // thì không hiển thị thông báo thư viện Offline để tránh làm rối người dùng.
+    const shouldShowContext = isOfflineNow
+        || _linuxTtsDownloading
+        || _linuxTtsJustFinished
+        || (_linuxTtsNeedsDownloadPrompt && !savedVoiceId);
+    if (!shouldShowContext) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+    }
 
     let bg = '#eff6ff';
     let bd = '#93c5fd';
@@ -296587,6 +296646,8 @@ async function downloadLinuxOfflineTts(ev) {
             try { localStorage.setItem(LINUX_TTS_LS_KEY, voiceId); } catch (e) {}
             const warmUrl = URL.createObjectURL(warmBlob);
             _linuxTtsAudioCache.set(`hello.|${voiceId}`, warmUrl);
+            _linuxTtsNeedsDownloadPrompt = false;
+            _linuxTtsJustFinished = true;
         }
         _linuxTtsDownloading = false;
         _linuxTtsProgressText = '';
@@ -296887,6 +296948,9 @@ function speakText(e, text, targetRate, onEndCb) {
 // Hiển thị thông báo khi không phát âm được (tránh im lặng hoàn toàn gây bối rối)
 function _showTTSOfflineNotice() {
     // Chỉ hiện 1 lần mỗi 30 giây để không làm phiền
+    if (_isLinuxDesktopTtsDevice() && !_hasLinuxOfflineTtsInstalled()) {
+        _linuxTtsNeedsDownloadPrompt = true;
+    }
     if (_ttsOfflineToastShown) return;
     _ttsOfflineToastShown = true;
     setTimeout(() => { _ttsOfflineToastShown = false; }, 30000);
@@ -297328,6 +297392,9 @@ function _saveWorkingSpeechRecLang(lang) {
 let _desktopSodaStatus = { 'en-US': null, 'en-GB': null };
 let _desktopSodaProbePromise = null;
 let _desktopSodaInstalling = false;
+let _desktopSodaContextNeeded = false;
+let _desktopSodaPromptedForInstall = false;
+let _desktopSodaJustInstalled = false;
 let _shadowingSodaCfg = null;
 
 function _isDesktopSodaSecureContext() {
@@ -297403,48 +297470,74 @@ function _getDesktopSodaSummaryState() {
     return { kind: 'unavailable', lang: pref };
 }
 
+function _hideDesktopSodaBanners() {
+    ['shadowingDesktopSodaBanner', 'speakingDesktopSodaBanner', 'mockDesktopSodaBanner'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+    });
+}
+
+function dismissDesktopSodaBanner() {
+    _desktopSodaContextNeeded = false;
+    _desktopSodaPromptedForInstall = false;
+    _desktopSodaJustInstalled = false;
+    _hideDesktopSodaBanners();
+}
+
 function _renderDesktopSodaBanners() {
     const bannerIds = ['shadowingDesktopSodaBanner', 'speakingDesktopSodaBanner', 'mockDesktopSodaBanner'];
     if (!_isDesktopSodaDevice()) {
-        bannerIds.forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.style.display = 'none';
-        });
+        _hideDesktopSodaBanners();
         return;
     }
 
     const summary = _getDesktopSodaSummaryState();
     const isOfflineNow = (typeof navigator !== 'undefined' && navigator.onLine === false);
+    const shouldShowBanner = isOfflineNow
+        || _desktopSodaContextNeeded
+        || _desktopSodaInstalling
+        || _desktopSodaJustInstalled
+        || (_desktopSodaPromptedForInstall && summary.kind === 'downloadable');
+
+    // Khi đang có Internet (trừ lúc đang/vừa tải xong hoặc user vừa từ trạng thái mất mạng bật Wi-Fi lên để tải 1 lần)
+    // thì ẩn hoàn toàn banner Offline SODA vì hệ thống đang ưu tiên dùng API Internet.
+    if (!shouldShowBanner) {
+        _hideDesktopSodaBanners();
+        return;
+    }
+
     let cls = 'desktop-soda-banner';
     let html = '';
 
     if (summary.kind === 'available') {
         cls += ' is-ready';
-        html = `🟢 <b>Micro Offline Desktop (${summary.lang}):</b> Đã sẵn sàng — Chấm phát âm hoạt động ngay cả khi tắt Wi-Fi/Mạng!`;
+        if (_desktopSodaJustInstalled) {
+            html = `🟢 <b>Đã tải xong Micro Offline Desktop (${summary.lang})!</b> Bạn có thể tắt mạng và dùng bình thường. <button type="button" onclick="dismissDesktopSodaBanner()" style="margin-left:6px; border:none; background:transparent; color:inherit; font-weight:900; cursor:pointer;">✕</button>`;
+        } else {
+            html = `🟢 <b>Chế độ Offline (SODA ${summary.lang}):</b> Đã sẵn sàng — chấm phát âm không cần Internet!`;
+        }
     } else if (summary.kind === 'insecure-context') {
         cls += ' is-warn';
-        html = `💻 <b>Micro Offline Desktop:</b> File mở trực tiếp (<code>file://</code>) bị Chrome khóa gói giọng nói Offline (SODA). Để dùng Micro khi mất mạng, hãy mở qua <code>http://localhost</code> hoặc cài bản PWA (<code>https://</code>).`;
+        html = `💻 <b>Chế độ Offline (file://):</b> Chrome chặn gói giọng nói Offline (SODA) khi mở trực tiếp file HTML. Để dùng Micro khi mất mạng, hãy mở qua <code>http://localhost</code> hoặc cài bản PWA (<code>https://</code>).`;
     } else if (summary.kind === 'unsupported') {
         cls += ' is-warn';
-        html = `💻 <b>Micro Offline Desktop:</b> Trình duyệt hiện tại chưa hỗ trợ API On-Device (SODA, cần <b>Chrome 139+</b>). Khi mất mạng bạn vẫn có thể nhập chữ trực tiếp ở ô bên dưới.`;
+        html = `💻 <b>Chế độ Offline:</b> Trình duyệt hiện tại chưa hỗ trợ API On-Device (SODA, cần <b>Chrome 139+</b>). Khi mất mạng bạn có thể nhập chữ trực tiếp ở ô bên dưới.`;
     } else if (summary.kind === 'downloading') {
         cls += ' is-downloadable';
         html = `⏳ <b>Đang tải gói Micro Offline (${summary.lang}) của Chrome...</b> Vui lòng giữ kết nối Internet trong giây lát.`;
     } else if (summary.kind === 'downloadable') {
         cls += ' is-downloadable';
+        _desktopSodaPromptedForInstall = true;
         if (isOfflineNow) {
-            html = `📥 <b>Micro Offline Desktop (${summary.lang}):</b> Chưa tải gói giải mã về máy. Hãy bật Internet 1 lần để bấm <b>"📥 Tải gói Micro Offline"</b>, sau đó sẽ nói được khi tắt mạng.`;
+            html = `📥 <b>Đang mất mạng &amp; chưa có gói Micro Offline (${summary.lang}):</b> Hãy bật Internet 1 lần để bấm tải về máy, sau đó sẽ nói được khi tắt mạng.`;
         } else {
-            html = `📥 <b>Micro Offline Desktop (${summary.lang}):</b> Chrome hỗ trợ tải gói nhận diện về máy để nói không cần Internet.<br><button type="button" class="desktop-soda-btn" onclick="installDesktopOfflineSpeech(event)">📥 Tải gói Micro Offline (1 lần)</button>`;
+            html = `📥 <b>Tải gói Micro Offline (${summary.lang}) về máy:</b> Bấm tải 1 lần duy nhất để nói được khi tắt Wi-Fi.<br><button type="button" class="desktop-soda-btn" onclick="installDesktopOfflineSpeech(event)">📥 Tải gói Micro Offline (1 lần)</button> <button type="button" onclick="dismissDesktopSodaBanner()" style="margin-left:6px; padding:4px 8px; border-radius:999px; border:1px solid #93c5fd; background:#ffffff; color:#1e40af; font-size:0.72rem; font-weight:700; cursor:pointer;">Để sau</button>`;
         }
     } else if (summary.kind === 'unavailable') {
         cls += ' is-warn';
-        html = `ℹ️ <b>Micro Offline Desktop:</b> Bản Chrome/HĐH này báo chưa có gói SODA Offline (<code>unavailable</code>). Micro trên máy sẽ cần Internet (Chrome Desktop không tự dùng Voice Pack của Windows 11 khi thiếu SODA), hoặc bạn nhập chữ bên dưới khi Offline.`;
+        html = `ℹ️ <b>Chế độ Offline:</b> Bản Chrome/HĐH này báo chưa có gói SODA Offline (<code>unavailable</code>). Micro sẽ cần Internet hoặc bạn nhập chữ bên dưới khi mất mạng.`;
     } else {
-        bannerIds.forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.style.display = 'none';
-        });
+        _hideDesktopSodaBanners();
         return;
     }
 
@@ -297544,6 +297637,12 @@ async function installDesktopOfflineSpeech(ev) {
     }
 
     const avail = _getAvailableDesktopSodaLang(targetLang);
+    if (avail || ok) {
+        _desktopSodaPromptedForInstall = false;
+        _desktopSodaContextNeeded = false;
+        _desktopSodaJustInstalled = true;
+        _renderDesktopSodaBanners();
+    }
     if (!ok && !avail && typeof showAppDialog === 'function') {
         showAppDialog('Chưa tải được gói SODA', `Chrome chưa cài đặt xong gói Offline (${targetLang}). Hãy kiểm tra kết nối mạng hoặc thử cập nhật Chrome Desktop bản mới nhất (>= 139).`);
     }
@@ -297736,12 +297835,27 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
         }
     });
     window.addEventListener('online', () => {
+        _desktopSodaContextNeeded = false;
+        _desktopSodaJustInstalled = false;
         if (_isDesktopSodaDevice()) {
             _probeDesktopOnDeviceSpeech(true);
         }
+        if (typeof _renderLinuxOfflineTtsModalBox === 'function') {
+            const vModal = document.getElementById('voiceSettingsModal');
+            if (vModal && vModal.style.display !== 'none') _renderLinuxOfflineTtsModalBox();
+        }
     });
     window.addEventListener('offline', () => {
-        _renderDesktopSodaBanners();
+        if (_isDesktopSodaDevice()) {
+            _desktopSodaContextNeeded = true;
+            _probeDesktopOnDeviceSpeech(false);
+        } else {
+            _renderDesktopSodaBanners();
+        }
+        if (typeof _renderLinuxOfflineTtsModalBox === 'function') {
+            const vModal = document.getElementById('voiceSettingsModal');
+            if (vModal && vModal.style.display !== 'none') _renderLinuxOfflineTtsModalBox();
+        }
     });
 }
 
@@ -298201,7 +298315,7 @@ function _startShadowingSpeechRecognizer(sessionSeq, forceLocalMode) {
         _shadowingSodaCfg = (!isMobile && typeof _configureDesktopLocalSpeech === 'function')
             ? _configureDesktopLocalSpeech(rec, prefLang, isOfflineNow, Boolean(forceLocalMode))
             : { usedLocal: false, lang: prefLang, reason: '' };
-        if (isDesktop && targetSentence && typeof _applyDesktopSpeechContextBias === 'function') {
+        if (isDesktop && _shadowingSodaCfg.usedLocal && targetSentence && typeof _applyDesktopSpeechContextBias === 'function') {
             _applyDesktopSpeechContextBias(rec, targetSentence);
         }
 
@@ -298476,6 +298590,13 @@ async function _startShadowingMediaRecorder(sessionSeq, isMobile, skipRecognitio
         _shadowingMetrics = null;
         if (voiceInp) voiceInp.value = '';
         if (cmpBox) { cmpBox.style.display = 'none'; cmpBox.innerHTML = ''; }
+        if (!isMobile && recBtn) {
+            recBtn.classList.add('recording');
+            recBtn.innerText = '⏹️ Đang thu... (Bấm dừng)';
+        }
+        if (!isMobile && statusEl) {
+            statusEl.innerText = '🎤 Đang mở Micro thu âm... Hãy đọc theo câu mẫu!';
+        }
     }
 
     if (!isMobile && !skipRecognition) {
@@ -298489,6 +298610,7 @@ async function _startShadowingMediaRecorder(sessionSeq, isMobile, skipRecognitio
     }
     if (!stream || typeof MediaRecorder === 'undefined') {
         _stopShadowingRecognition(true);
+        if (recBtn) { recBtn.classList.remove('recording'); recBtn.innerText = '🎙️ Thu âm'; }
         if (statusEl) {
             statusEl.innerText = offlineFallback
                 ? '📶 Nhận diện giọng nói cần Wi-Fi/4G! Hãy chạm vào ô bên dưới → bấm Micro 🎤 trên bàn phím để nói offline.'
@@ -299139,20 +299261,24 @@ function startSpeechRecognition(forcedLang, triedAltLang, forceLocalMode, deskto
         if (!isMobileRec && _isDesktopSodaDevice() && isOfflineNow && !sodaCfg.usedLocal) {
             micBtn.classList.remove('listening');
             _speakingRecognition = null;
+            _desktopSodaContextNeeded = true;
+            _desktopSodaPromptedForInstall = true;
             resultBox.innerText = _getDesktopOfflineSpeechText(sodaCfg.reason, activeLang);
             if (typeof _probeDesktopOnDeviceSpeech === 'function') _probeDesktopOnDeviceSpeech(false);
             if (inputField) { try { inputField.focus(); } catch(e) {} }
             return;
         }
 
-        if (isDesktopRec && targetWord && typeof _applyDesktopSpeechContextBias === 'function') {
+        if (isDesktopRec && sodaCfg.usedLocal && targetWord && typeof _applyDesktopSpeechContextBias === 'function') {
             _applyDesktopSpeechContextBias(recognition, targetWord);
         }
 
         resultBox.innerText = isDesktopRec
             ? (desktopRetried
                 ? `🔄 Micro sẵn sàng lại (${sodaCfg.usedLocal ? 'Offline SODA' : activeLang})! Hãy đọc to, rõ từ "${targetWord}"... 🎤`
-                : `⏳ Đang mở Micro${sodaCfg.usedLocal ? ' Offline (SODA)' : ''}... Chờ 🟢 Sẵn sàng rồi đọc "${targetWord}"`)
+                : (sodaCfg.usedLocal
+                    ? `🟢 Đang chờ thu âm Offline (SODA ${activeLang})... Hãy đọc to "${targetWord}" 🎤`
+                    : `🎙️ Đang chờ thu âm (${activeLang})... Hãy đọc to từ "${targetWord}" 🎤`))
             : (sodaCfg.usedLocal
                 ? `🟢 Đang lắng nghe Offline (SODA ${activeLang})... 🎤 (Hãy đọc từ "${targetWord}")`
                 : (forcedLang
@@ -299287,6 +299413,8 @@ function startSpeechRecognition(forcedLang, triedAltLang, forceLocalMode, deskto
             }
             if (typeof _isSpeechOfflineError === 'function' && _isSpeechOfflineError(errCode)) {
                 if (!isMobileRec && _isDesktopSodaDevice()) {
+                    _desktopSodaContextNeeded = true;
+                    _desktopSodaPromptedForInstall = true;
                     resultBox.innerText = _getDesktopOfflineSpeechText(sodaCfg.reason || 'unavailable', activeLang);
                     if (typeof _probeDesktopOnDeviceSpeech === 'function') _probeDesktopOnDeviceSpeech(false);
                 } else {
@@ -299796,6 +299924,8 @@ function startMockSpeakingRecognition(forceLocalMode, desktopRetried) {
     if (!isMobileRec && _isDesktopSodaDevice() && isOfflineNow && !sodaCfg.usedLocal) {
         micBtn.classList.remove('listening');
         stopAudioVisualizer();
+        _desktopSodaContextNeeded = true;
+        _desktopSodaPromptedForInstall = true;
         resultBox.style.display = 'block';
         resultBox.querySelector('span').innerText = _getDesktopOfflineSpeechText(sodaCfg.reason, activeLang);
         if (typeof _probeDesktopOnDeviceSpeech === 'function') _probeDesktopOnDeviceSpeech(false);
@@ -299804,7 +299934,7 @@ function startMockSpeakingRecognition(forceLocalMode, desktopRetried) {
         return;
     }
 
-    if (isDesktopRec && mockTargetWord && typeof _applyDesktopSpeechContextBias === 'function') {
+    if (isDesktopRec && sodaCfg.usedLocal && mockTargetWord && typeof _applyDesktopSpeechContextBias === 'function') {
         _applyDesktopSpeechContextBias(recognition, mockTargetWord);
     }
 
@@ -299813,7 +299943,9 @@ function startMockSpeakingRecognition(forceLocalMode, desktopRetried) {
     resultBox.querySelector('span').innerText = isDesktopRec
         ? (desktopRetried
             ? `🔄 Micro sẵn sàng lại! Hãy đọc to, rõ "${mockTargetWord}"...`
-            : `⏳ Đang mở Micro${sodaCfg.usedLocal ? ` Offline (SODA ${activeLang})` : ''}... Chờ 🟢 Sẵn sàng rồi đọc "${mockTargetWord}"`)
+            : (sodaCfg.usedLocal
+                ? `🟢 Đang chờ thu âm Offline (SODA ${activeLang})... Hãy đọc to "${mockTargetWord}" 🎤`
+                : `🎙️ Đang chờ thu âm (${activeLang})... Hãy đọc to "${mockTargetWord}" 🎤`))
         : (sodaCfg.usedLocal
             ? `🟢 Đang lắng nghe Offline (SODA ${activeLang})...`
             : '🎙️ Đang lắng nghe giọng đọc của bạn...');
@@ -299925,6 +300057,8 @@ function startMockSpeakingRecognition(forceLocalMode, desktopRetried) {
         }
         if (typeof _isSpeechOfflineError === 'function' && _isSpeechOfflineError(errCode)) {
             if (!isMobileRec && _isDesktopSodaDevice()) {
+                _desktopSodaContextNeeded = true;
+                _desktopSodaPromptedForInstall = true;
                 resultBox.querySelector('span').innerText = _getDesktopOfflineSpeechText(sodaCfg.reason || 'unavailable', activeLang);
                 if (typeof _probeDesktopOnDeviceSpeech === 'function') _probeDesktopOnDeviceSpeech(false);
             } else {

@@ -4,7 +4,7 @@
 
 **Ứng dụng tự học tiếng Anh toàn diện, chạy Offline chỉ với một file HTML duy nhất trên mọi thiết bị.**
 
-![Version](https://img.shields.io/badge/Version-3.9.0-be185d?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-3.9.5-be185d?style=for-the-badge)
 ![Release Date](https://img.shields.io/badge/Release-Dec%202026-6366f1?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/Platform-Single--File%20%2B%20PWA-8b5cf6?style=for-the-badge)
 ![Vocabulary](https://img.shields.io/badge/Vocabulary-15%2C000%2B%20Words-ec4899?style=for-the-badge)
@@ -34,6 +34,11 @@
 ---
 
 ## 📋 Nhật Ký Cập Nhật
+
+### `3.9.5` — Cross-Platform Offline Voice & iPhone PWA *(12/2026)*
+- 📲 **Cài đặt App trên iPhone / iPad (iOS PWA)**: Bổ sung thanh gợi ý & hướng dẫn trực quan từng bước đưa ứng dụng ra Màn hình chính để học Offline 100%.
+- 🐧 **Phát âm Offline trên Linux**: Cho phép tải gói giọng đọc AI tự nhiên (1 lần) trong mục **⚙️ Giọng Đọc** để nghe phát âm ngay cả khi mất Internet.
+- 🎙️ **Cải thiện Luyện Nói & Micro trên Laptop**: Hỗ trợ nhận diện giọng nói Offline khi cài PWA trên máy tính, tăng độ nhạy khi đọc từng từ đơn và hiển thị hiệu ứng Micro nhấp nháy rõ ràng hơn khi chờ thu âm.
 
 ### `3.9.0` — Platform Evolution: Dual-Target PWA & AppState Refactor *(12/2026)*
 - 🧩 **Kiến trúc `window.AppState`**: Quy tụ hơn 35 biến trạng thái rời rạc (`nav`, `scores`, `vocab`, `timers`, `audio`, `features`, `mockExam`) về một namespace thống nhất kèm alias tương thích ngược 100%.

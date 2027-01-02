@@ -3305,6 +3305,158 @@ body[data-theme="midnight"] .cd-mini-btn.danger:hover:not(:disabled) { backgroun
     background: var(--p3-tint);
     border: 1.5px dashed var(--p3-border);
 }
+.ap-modal-box {
+    background: var(--p3-card);
+    color: var(--p3-text);
+    border: 2px solid var(--p3-border);
+    border-radius: 20px;
+    max-width: 420px;
+    width: 92%;
+    padding: 18px 16px;
+    box-shadow: 0 22px 48px rgba(15, 23, 42, 0.28);
+    text-align: left;
+    animation: popIn 0.22s cubic-bezier(0.34,1.56,0.64,1);
+}
+.ap-modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1.5px solid var(--p3-border);
+}
+.ap-modal-title {
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--p3-primary);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+.ap-close-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--p3-border);
+    background: var(--p3-tint);
+    color: var(--p3-muted);
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+.ap-close-btn:hover { background: var(--p3-tint-2); color: var(--p3-text); transform: scale(1.06); }
+.ap-close-btn:active { transform: scale(0.92); }
+.ap-modal-sub {
+    font-size: 0.78rem;
+    color: var(--p3-muted);
+    font-weight: 600;
+    line-height: 1.45;
+    margin-bottom: 12px;
+}
+.ap-mode-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.ap-mode-card {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 13px;
+    border-radius: 14px;
+    border: 2px solid var(--p3-border);
+    background: var(--p3-tint);
+    color: var(--p3-text);
+    text-align: left;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+.ap-mode-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--p3-primary);
+    background: var(--p3-tint-2);
+    box-shadow: 0 6px 16px var(--p3-glow);
+}
+.ap-mode-card:active {
+    transform: scale(0.97);
+}
+.ap-mode-card.is-preferred {
+    border-color: var(--p3-primary);
+    box-shadow: 0 0 0 2px var(--p3-glow);
+}
+.ap-mode-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--p3-card);
+    border: 1.5px solid var(--p3-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+.ap-mode-body {
+    flex: 1;
+    min-width: 0;
+}
+.ap-mode-name {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--p3-text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.ap-mode-badge {
+    display: none;
+    font-size: 0.64rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--p3-primary);
+    color: #ffffff;
+}
+.ap-mode-card.is-preferred .ap-mode-badge {
+    display: inline-flex;
+}
+body[data-theme="midnight"] .ap-mode-badge { color: #0f172a; }
+.ap-mode-desc {
+    font-size: 0.74rem;
+    color: var(--p3-muted);
+    line-height: 1.4;
+    margin-top: 3px;
+    font-weight: 600;
+}
+.ap-mode-arrow {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--p3-primary);
+    flex-shrink: 0;
+    transition: transform 0.16s ease;
+}
+.ap-mode-card:hover .ap-mode-arrow {
+    transform: translateX(3px);
+}
+.ap-modal-foot {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--p3-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.71rem;
+    color: var(--p3-muted);
+    font-weight: 600;
+}
 
 /* ── 📐 Phase 4: Reading Passage, IELTS Builder & 44 IPA Lab ── */
 #ipaLabArea .dl-submode-bar {
@@ -274715,7 +274867,7 @@ window.grammarData['B1'] = {
 
         <div style="display: flex; gap: 8px; margin-bottom: 8px; justify-content: center; flex-wrap: wrap;">
             <button class="tool-btn" id="btnReverseCard" onclick="toggleReverseFlashcard()" title="Đảo chiều Anh ↔ Việt">🔁 Anh → Việt</button>
-            <button class="tool-btn" id="btnAutoPlayCard" onclick="toggleFlashcardAutoPlay()" title="Tự động phát âm, lật thẻ và chuyển thẻ">▶️ Tự động</button>
+            <button class="tool-btn" id="btnAutoPlayCard" onclick="toggleFlashcardAutoPlay()" title="Chọn chế độ Tự động phát (Lặp lại chủ đề hoặc Chuyển chủ đề tiếp theo)">▶️ Tự động ▾</button>
             <button class="tool-btn" onclick="shuffleCards()">🔀 Trộn bài</button>
             <button class="tool-btn" id="btnCustomDecks" onclick="openQuickAddCardToDeckModal()" title="Thêm Flashcard đang xem vào Bộ thẻ tự tạo">➕ Thêm vào bộ thẻ</button>
             <button class="tool-btn" style="border-color:#0369a1; color:#0369a1;" onclick="showTimeoutConfigModal()">⏱️ Timeout</button>
@@ -293186,7 +293338,13 @@ window.AppState = {
         weakWords: [],
         favoriteWords: [],
         reverseMode: (function () { try { return localStorage.getItem('em_fc_reverse') === '1'; } catch(e) { return false; } })(),
-        autoPlayActive: false
+        autoPlayActive: false,
+        autoPlayMode: (function () {
+            try {
+                const m = localStorage.getItem('em_fc_autoplay_mode');
+                return (m === 'next-category') ? 'next-category' : 'loop';
+            } catch(e) { return 'loop'; }
+        })()
     },
     timers: {
         timerInterval: null,
@@ -293270,6 +293428,7 @@ function _bindAppStateAlias(globalName, section, key) {
     ['favoriteWords', 'vocab', 'favoriteWords'],
     ['fcReverseMode', 'vocab', 'reverseMode'],
     ['fcAutoPlayActive', 'vocab', 'autoPlayActive'],
+    ['fcAutoPlayMode', 'vocab', 'autoPlayMode'],
     ['timerInterval', 'timers', 'timerInterval'],
     ['activeQuizTimeout', 'timers', 'activeQuizTimeout'],
     ['currentTTSAudio', 'timers', 'currentTTSAudio'],
@@ -293400,6 +293559,7 @@ function _getTopOpenModalCloser() {
     const themeOv = document.getElementById('em-theme-modal-overlay');
     if (themeOv && themeOv.classList.contains('open')) return () => { if (typeof closeThemeModal === 'function') closeThemeModal(); };
     if (isFlex('aboutModal')) return () => { if (typeof closeAboutModal === 'function') closeAboutModal(); };
+    if (isFlex('autoPlayModeModal')) return () => { if (typeof closeAutoPlayModeModal === 'function') closeAutoPlayModeModal(); };
     if (isFlex('iosPwaInstallModal')) return () => { if (typeof closeIosPwaModal === 'function') closeIosPwaModal(); };
     if (isFlex('voiceSettingsModal')) return () => { if (typeof closeVoiceSettingsModal === 'function') closeVoiceSettingsModal(); };
     if (isFlex('timeoutConfigModal')) return () => { if (typeof closeTimeoutConfigModal === 'function') closeTimeoutConfigModal(); };
@@ -295618,7 +295778,14 @@ function _syncAutoPlayButtonUI() {
     const btn = document.getElementById('btnAutoPlayCard');
     if (!btn) return;
     btn.classList.toggle('is-active', fcAutoPlayActive);
-    btn.innerText = fcAutoPlayActive ? '⏸️ Dừng tự động' : '▶️ Tự động';
+    if (fcAutoPlayActive) {
+        const modeText = (fcAutoPlayMode === 'next-category') ? '⏭️ Chủ đề tiếp' : '🔁 Lặp chủ đề';
+        btn.innerText = `⏸️ Dừng • ${modeText}`;
+        btn.title = 'Bấm để dừng chế độ Tự động phát';
+    } else {
+        btn.innerText = '▶️ Tự động ▾';
+        btn.title = 'Chọn chế độ Tự động phát (Lặp lại chủ đề hoặc Chuyển chủ đề tiếp theo)';
+    }
 }
 
 function stopFlashcardAutoPlay() {
@@ -295630,6 +295797,116 @@ function stopFlashcardAutoPlay() {
         fcAutoPlayActive = false;
         _syncAutoPlayButtonUI();
     }
+}
+
+function openAutoPlayModeModal() {
+    const modal = document.getElementById('autoPlayModeModal');
+    if (!modal) {
+        fcAutoPlayActive = true;
+        _syncAutoPlayButtonUI();
+        _runFlashcardAutoStep();
+        return;
+    }
+    const loopCard = document.getElementById('apModeCardLoop');
+    const nextCard = document.getElementById('apModeCardNext');
+    const activeMode = (fcAutoPlayMode === 'next-category') ? 'next-category' : 'loop';
+    if (loopCard) loopCard.classList.toggle('is-preferred', activeMode === 'loop');
+    if (nextCard) nextCard.classList.toggle('is-preferred', activeMode === 'next-category');
+    modal.style.display = 'flex';
+}
+
+function closeAutoPlayModeModal() {
+    const modal = document.getElementById('autoPlayModeModal');
+    if (modal) modal.style.display = 'none';
+}
+
+function selectFlashcardAutoPlayMode(mode) {
+    const chosen = (mode === 'next-category') ? 'next-category' : 'loop';
+    fcAutoPlayMode = chosen;
+    try { localStorage.setItem('em_fc_autoplay_mode', chosen); } catch(e) {}
+    closeAutoPlayModeModal();
+    if (currentMode !== 'card' || !currentCardList || currentCardList.length === 0) return;
+    fcAutoPlayActive = true;
+    _syncAutoPlayButtonUI();
+    _runFlashcardAutoStep();
+}
+
+function _advanceFlashcardAutoPlayAtEnd() {
+    if (!fcAutoPlayActive || currentMode !== 'card') {
+        stopFlashcardAutoPlay();
+        return;
+    }
+
+    if (fcAutoPlayMode === 'next-category') {
+        // 1. Nếu đang học Bộ Thẻ Tự Tạo riêng (🃏) và có >= 2 bộ có thẻ → xoay vòng qua bộ thẻ tiếp theo
+        if (currentCategory && currentCategory.startsWith('🃏 ') && (!vocabularyData || !vocabularyData[currentCategory])) {
+            const customDecks = (typeof loadCustomDecks === 'function')
+                ? loadCustomDecks().filter(d => Array.isArray(d.items) && d.items.length > 0)
+                : [];
+            if (customDecks.length > 1) {
+                const curDeckIdx = customDecks.findIndex(d => ('🃏 ' + d.title) === currentCategory);
+                const nextDeck = customDecks[(curDeckIdx !== -1 ? curDeckIdx + 1 : 0) % customDecks.length];
+                currentCategory = '🃏 ' + nextDeck.title;
+                currentCardList = [...nextDeck.items];
+                currentIndex = 0;
+                if (typeof resetFlashcardLog === 'function') resetFlashcardLog();
+                renderCategories();
+                loadCard();
+                if (typeof logFlashcardView === 'function') logFlashcardView();
+                _syncAutoPlayButtonUI();
+                if (typeof showParentToast === 'function') {
+                    showParentToast(`⏭️ Chuyển sang bộ thẻ: "${nextDeck.title}"`, 2200);
+                }
+                _runFlashcardAutoStep();
+                return;
+            }
+        }
+
+        // 2. Chuyển qua chủ đề học tiếp theo trong trình độ hiện tại (bỏ qua các mục lọc ảo)
+        const catKeys = Object.keys(vocabularyData || {}).filter(cat =>
+            cat !== "⭐ Từ Vựng Yêu Thích"
+            && cat !== "⚠️ Từ Chưa Thuộc"
+            && cat !== EM_SRS_DUE_CATEGORY
+            && Array.isArray(vocabularyData[cat])
+            && vocabularyData[cat].length > 0
+        );
+        if (catKeys.length > 0) {
+            const curCatIdx = catKeys.indexOf(currentCategory);
+            const nextCat = (curCatIdx !== -1) ? catKeys[(curCatIdx + 1) % catKeys.length] : catKeys[0];
+            currentCategory = nextCat;
+            currentCardList = [...vocabularyData[nextCat]];
+            currentIndex = 0;
+            if (typeof resetFlashcardLog === 'function') resetFlashcardLog();
+
+            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+            const chipAll = document.getElementById('chipAll');
+            if (chipAll) chipAll.classList.add('active');
+
+            renderCategories();
+            const activeCatBtn = document.querySelector('#categoryContainer .cat-btn.active');
+            if (activeCatBtn && typeof activeCatBtn.scrollIntoView === 'function') {
+                try { activeCatBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch(e) {}
+            }
+            loadCard();
+            if (typeof logFlashcardView === 'function') logFlashcardView();
+            _syncAutoPlayButtonUI();
+            if (typeof showParentToast === 'function') {
+                const cleanTitle = nextCat.replace(/\s*\(\d+\)$/, '');
+                showParentToast(`⏭️ Chuyển sang chủ đề: "${cleanTitle}"`, 2200);
+            }
+            _runFlashcardAutoStep();
+            return;
+        }
+    }
+
+    // Chế độ 1 (mặc định): Quay lại Flashcard đầu tiên của chủ đề hiện tại
+    currentIndex = 0;
+    loadCard();
+    if (typeof logFlashcardView === 'function') logFlashcardView();
+    if (typeof showParentToast === 'function') {
+        showParentToast('🔁 Quay lại Flashcard đầu tiên của chủ đề', 1800);
+    }
+    _runFlashcardAutoStep();
 }
 
 function toggleReverseFlashcard() {
@@ -295681,7 +295958,7 @@ function _runFlashcardAutoStep() {
                 if (typeof logFlashcardView === 'function') logFlashcardView();
                 _runFlashcardAutoStep();
             } else {
-                stopFlashcardAutoPlay();
+                _advanceFlashcardAutoPlayAtEnd();
             }
         }, 3600);
     }, 2600);
@@ -295694,9 +295971,7 @@ function toggleFlashcardAutoPlay() {
         return;
     }
     if (currentMode !== 'card' || !currentCardList || currentCardList.length === 0) return;
-    fcAutoPlayActive = true;
-    _syncAutoPlayButtonUI();
-    _runFlashcardAutoStep();
+    openAutoPlayModeModal();
 }
 
 // ============================================================
@@ -301969,6 +302244,47 @@ window.addEventListener('beforeunload', () => {
         <div id="iosPwaInstallSteps" style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;"></div>
         <div id="iosPwaOfflineReadyNote" style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:8px 10px; font-size:0.73rem; color:#166534; line-height:1.45; margin-bottom:12px;"></div>
         <button type="button" class="submit-btn" style="width:100%;" onclick="closeIosPwaModal()">👍 Đã Hiểu</button>
+    </div>
+</div>
+
+<!-- FLASHCARD AUTO-PLAY MODE PICKER MODAL -->
+<div class="overlay" id="autoPlayModeModal" style="display:none; z-index:99999;" onclick="if(event.target===this) closeAutoPlayModeModal()">
+    <div class="ap-modal-box">
+        <div class="ap-modal-head">
+            <div class="ap-modal-title"><span>▶️</span><span>Chọn Chế Độ Tự Động Phát</span></div>
+            <button type="button" class="ap-close-btn" onclick="closeAutoPlayModeModal()" title="Đóng">✕</button>
+        </div>
+        <div class="ap-modal-sub">
+            Chọn cách xử lý khi phát đến <b>Flashcard cuối cùng</b> của chủ đề hiện tại:
+        </div>
+        <div class="ap-mode-list">
+            <button type="button" class="ap-mode-card" id="apModeCardLoop" onclick="selectFlashcardAutoPlayMode('loop')">
+                <div class="ap-mode-icon">🔁</div>
+                <div class="ap-mode-body">
+                    <div class="ap-mode-name">
+                        <span>Lặp lại chủ đề hiện tại</span>
+                        <span class="ap-mode-badge">✓ Đã chọn gần đây</span>
+                    </div>
+                    <div class="ap-mode-desc">Phát hết thẻ cuối sẽ tự động quay lại Flashcard đầu tiên của chủ đề này để ôn vòng lặp.</div>
+                </div>
+                <span class="ap-mode-arrow">➔</span>
+            </button>
+            <button type="button" class="ap-mode-card" id="apModeCardNext" onclick="selectFlashcardAutoPlayMode('next-category')">
+                <div class="ap-mode-icon">⏭️</div>
+                <div class="ap-mode-body">
+                    <div class="ap-mode-name">
+                        <span>Tự động qua chủ đề tiếp theo</span>
+                        <span class="ap-mode-badge">✓ Đã chọn gần đây</span>
+                    </div>
+                    <div class="ap-mode-desc">Phát hết thẻ cuối sẽ tự động chuyển sang chủ đề kế tiếp trong trình độ để học liên tục.</div>
+                </div>
+                <span class="ap-mode-arrow">➔</span>
+            </button>
+        </div>
+        <div class="ap-modal-foot">
+            <span>⏱️ Tự đọc → Lật thẻ → Chuyển thẻ rảnh tay</span>
+            <button type="button" class="cd-mini-btn" onclick="closeAutoPlayModeModal()">Hủy</button>
+        </div>
     </div>
 </div>
 </body>
